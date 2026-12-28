@@ -1074,7 +1074,7 @@ function setupEventListeners() {
 
     if (restoreBtn) {
       const id = restoreBtn.dataset.id;
-      const result = await sendCommand("restore-session", { id, mode: "open" });
+      const result = await sendWindowCommand("restore-session", { id, mode: "open" });
       showToast(result.success ? t("restoredTabs", [result.count]) : result.error);
     }
 

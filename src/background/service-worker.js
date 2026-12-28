@@ -370,7 +370,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     // Open link in suspended tab
     case "open-link-suspended":
       if (info.linkUrl) {
-        await openLinkSuspended(info.linkUrl);
+        await openLinkSuspended(info.linkUrl, tab?.windowId);
       }
       break;
     // Action (toolbar icon) menu handlers
@@ -511,8 +511,9 @@ async function schedulePauseExpiryAlarm() {
 /**
  * Open a link in a new suspended (discarded) tab
  * @param {string} url - URL to open
+ * @param {number} [windowId] - Window to open it in; Chrome's current window when omitted
  */
-async function openLinkSuspended(url) {
+async function openLinkSuspended(url, windowId) {
   // Validate URL (security - only http/https)
   try {
     const parsed = new URL(url);
@@ -524,7 +525,7 @@ async function openLinkSuspended(url) {
   }
 
   // Create tab in background (not active)
-  const tab = await createTabSafe({ url, active: false });
+  const tab = await createTabSafe({ url, active: false }, windowId);
   if (!tab?.id) return false;
 
   let timeoutId = null;
@@ -707,7 +708,7 @@ async function handleMessage(message) {
     case "delete-session":
       return await deleteSession(id);
     case "restore-session":
-      return await restoreSession(id, mode);
+      return await restoreSession(id, mode, windowId);
     case "import-sessions":
       return await importSessions(sessions);
     // Stats commands

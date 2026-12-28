@@ -269,7 +269,7 @@ function buildRouter(handlers) {
       case "delete-session":
         return await handlers.deleteSession(id);
       case "restore-session":
-        return await handlers.restoreSession(id, mode);
+        return await handlers.restoreSession(id, mode, windowId);
       case "import-sessions":
         return await handlers.importSessions(sessions);
       case "get-stats":
@@ -359,9 +359,9 @@ describe("service-worker-contracts: handleMessage routing", () => {
     expect(handlers.snoozeDomain).toHaveBeenCalledWith("x.com", 60);
   });
 
-  it("restore-session forwards id + mode", async () => {
-    await route({ command: "restore-session", id: "s1", mode: "open" });
-    expect(handlers.restoreSession).toHaveBeenCalledWith("s1", "open");
+  it("restore-session forwards id + mode + window id", async () => {
+    await route({ command: "restore-session", id: "s1", mode: "open", windowId: 2 });
+    expect(handlers.restoreSession).toHaveBeenCalledWith("s1", "open", 2);
   });
 
   it("unknown command returns null (don't break the popup)", async () => {

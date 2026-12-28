@@ -182,6 +182,32 @@ describe("createTabSafe", () => {
     await expect(createTabSafe({ url: "https://example.com" })).rejects.toThrow("Tab boom");
     expect(chrome.windows.getLastFocused).not.toHaveBeenCalled();
   });
+
+  it("creates the tab in the given window", async () => {
+    await createTabSafe({ url: "https://example.com" }, 2);
+    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({
+      url: "https://example.com",
+      windowId: 2,
+    });
+  });
+
+  it("lets Chrome choose the window when the given one is closed", async () => {
+    chrome.tabs.create.mockRejectedValueOnce(new Error("No window with id: 2."));
+    chrome.tabs.create.mockResolvedValueOnce({ id: 7 });
+    await expect(createTabSafe({ url: "https://example.com" }, 2)).resolves.toEqual({ id: 7 });
+    expect(chrome.tabs.create).toHaveBeenLastCalledWith({ url: "https://example.com" });
+  });
+
+  it("re-throws other errors for a given window without a second try", async () => {
+    chrome.tabs.create.mockRejectedValueOnce(new Error("Tab boom"));
+    await expect(createTabSafe({ url: "https://example.com" }, 2)).rejects.toThrow("Tab boom");
+    expect(chrome.tabs.create).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([undefined, null, -1, -2])("ignores the window id %s", async (windowId) => {
+    await createTabSafe({ url: "https://example.com" }, windowId);
+    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: "https://example.com" });
+  });
 });
 
 describe("notifyAutoUnload", () => {

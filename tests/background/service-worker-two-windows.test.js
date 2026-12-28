@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { STORAGE_KEYS } from "../../src/shared/constants.js";
 
 // Runs the real service-worker.js with two windows open. Chrome's guess for
@@ -7,9 +7,11 @@ import { STORAGE_KEYS } from "../../src/shared/constants.js";
 
 const GUESSED = 1;
 const OWN = 2;
+const CLOSED = 3;
 const POPUP = { id: "test", url: "chrome-extension://test/src/popup/popup.html" };
 
 let tabs;
+let nextTabId;
 let local;
 let sync;
 let listeners;
@@ -69,6 +71,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   tabs = [...windowTabs(GUESSED), ...windowTabs(OWN)];
+  nextTabId = 100;
   local = {};
   setSettings({});
   backStorage(chrome.storage.local, () => local);
@@ -90,6 +93,19 @@ beforeEach(() => {
     const target = tabs.find((t) => t.id === id);
     for (const t of tabs) if (t.windowId === target.windowId) t.active = t === target;
     return Promise.resolve(target);
+  });
+  // Like Chrome: without a window id the tab goes to the guessed window
+  chrome.tabs.create.mockImplementation(({ windowId = GUESSED, url, active = true }) => {
+    if (!tabs.some((t) => t.windowId === windowId)) {
+      return Promise.reject(new Error(`No window with id: ${windowId}.`));
+    }
+    const tab = { id: nextTabId++, windowId, url, active };
+    tabs.push(tab);
+    return Promise.resolve(tab);
+  });
+  chrome.tabs.remove.mockImplementation((ids) => {
+    tabs = tabs.filter((t) => ![ids].flat().includes(t.id));
+    return Promise.resolve();
   });
 });
 
@@ -232,5 +248,68 @@ describe("shortcuts, menus and the toolbar icon act on the event's window", () =
   it("falls back to Chrome's current window when the event has no tab", async () => {
     await listeners.shortcut("unload-others", undefined);
     expect(discardedIds()).toEqual([11, 12, 14]);
+  });
+});
+
+describe("new tabs open in the window the user acted in", () => {
+  const LINK = "https://link.example/";
+  const RESTORED = ["https://restored-a.example/", "https://restored-b.example/"];
+  const urlsIn = (windowId) => tabs.filter((t) => t.windowId === windowId).map((t) => t.url);
+  const original = (windowId) => windowTabs(windowId).map((t) => t.url);
+
+  beforeEach(() => {
+    // openLinkSuspended waits for the tab to load, or 30s, before it discards it
+    vi.useFakeTimers();
+    chrome.tabs.onUpdated.removeListener = vi.fn();
+    chrome.tabs.onRemoved.removeListener = vi.fn();
+    local.tabrest_sessions = [
+      { id: "s1", name: "Saved", tabs: RESTORED.map((url) => ({ url, pinned: false })) },
+    ];
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const restore = (mode, windowId) =>
+    send({ command: "restore-session", id: "s1", mode, windowId });
+  const openLink = (tab) =>
+    listeners.menu({ menuItemId: "open-link-suspended", linkUrl: LINK }, tab);
+
+  it("restore-session adds the tabs to that window", async () => {
+    await expect(restore("open", OWN)).resolves.toEqual({ success: true, count: 2 });
+    expect(urlsIn(OWN)).toEqual([...original(OWN), ...RESTORED]);
+    expect(urlsIn(GUESSED)).toEqual(original(GUESSED));
+  });
+
+  it("restore-session in replace mode closes only that window's tabs", async () => {
+    await expect(restore("replace", OWN)).resolves.toEqual({ success: true, count: 2 });
+    expect(urlsIn(OWN)).toEqual(RESTORED);
+    expect(urlsIn(GUESSED)).toEqual(original(GUESSED));
+  });
+
+  it("menu item open-link-suspended opens the link in that window", async () => {
+    await openLink(activeTab(OWN));
+    expect(urlsIn(OWN)).toEqual([...original(OWN), LINK]);
+    expect(urlsIn(GUESSED)).toEqual(original(GUESSED));
+  });
+
+  it.each(["open", "replace"])(
+    "restore-session in %s mode still opens the tabs when that window is closed",
+    async (mode) => {
+      await expect(restore(mode, CLOSED)).resolves.toEqual({ success: true, count: 2 });
+      expect(urlsIn(GUESSED)).toEqual([...original(GUESSED), ...RESTORED]);
+      expect(urlsIn(OWN)).toEqual(original(OWN));
+    },
+  );
+
+  it("open-link-suspended still opens the link when that window is closed", async () => {
+    await openLink({ id: 31, windowId: CLOSED });
+    expect(urlsIn(GUESSED)).toEqual([...original(GUESSED), LINK]);
+  });
+
+  it.each([
+    ["no tab", undefined],
+    ["a tab outside any window", { id: -1, windowId: -1 }],
+  ])("open-link-suspended still opens the link when the event has %s", async (_name, tab) => {
+    await openLink(tab);
+    expect(urlsIn(GUESSED)).toEqual([...original(GUESSED), LINK]);
   });
 });

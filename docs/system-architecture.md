@@ -440,7 +440,7 @@ service-worker.js
 { command: "get-pause-info" }
 { command: "get-sessions" }
 { command: "save-session", name: "Research" }
-{ command: "restore-session", id: "abc123", mode: "replace" }
+{ command: "restore-session", id: "abc123", mode: "replace", windowId: 2 }
 { command: "import-sessions", data: [...] }  // Import with merge & dedup
 { command: "toggle-whitelist", hostname: "example.com" }
 ```
