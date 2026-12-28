@@ -6,6 +6,7 @@ import {
   isSafeHttpUrl,
   notifyAutoUnload,
   notifyUnloadBlocked,
+  queryCurrentWindowTabs,
   unwrapHostname,
 } from "../../src/shared/utils.js";
 
@@ -123,6 +124,18 @@ describe("faviconUrlFor", () => {
     for (const pageUrl of ["chrome://extensions", "javascript:alert(1)", "data:image/png,x", "", null]) {
       expect(faviconUrlFor(pageUrl)).toBe("");
     }
+  });
+});
+
+describe("queryCurrentWindowTabs", () => {
+  it("queries the given window and keeps the extra filter", async () => {
+    await queryCurrentWindowTabs({ active: true }, 7);
+    expect(chrome.tabs.query).toHaveBeenCalledWith({ windowId: 7, active: true });
+  });
+
+  it.each([[undefined], [null], [-1]])("uses Chrome's current window for id %s", async (id) => {
+    await queryCurrentWindowTabs({}, id);
+    expect(chrome.tabs.query).toHaveBeenCalledWith({ currentWindow: true });
   });
 });
 

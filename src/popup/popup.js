@@ -124,6 +124,19 @@ async function sendCommand(command, data = {}) {
   return await chrome.runtime.sendMessage({ command, ...data });
 }
 
+// The window this popup or side panel belongs to. Only the page itself knows it:
+// the service worker can only guess, and may pick another window. A side panel
+// stays in one window for life, so the id never goes stale.
+const ownWindowId = chrome.windows
+  .getCurrent()
+  .then((win) => win.id)
+  .catch(() => null);
+
+// Send a command that acts on the tabs of this page's own window
+async function sendWindowCommand(command, data = {}) {
+  return await sendCommand(command, { ...data, windowId: await ownWindowId });
+}
+
 // Heuristic must stay in sync with the @media (min-height: 650px) rule in popup.css
 function isSidePanel() {
   // The side panel loads popup.html with a ?sidepanel=1 marker (see manifest.json),
@@ -600,7 +613,7 @@ function renderFilteredTabs(tabs) {
 
 // Render tab list with status indicators
 async function renderTabList() {
-  const tabs = await sendCommand("get-tabs-with-status");
+  const tabs = await sendWindowCommand("get-tabs-with-status");
   if (!tabs) {
     elements.tabList.innerHTML = '<div class="tab-item-empty">Unable to load tabs</div>';
     return;
@@ -940,7 +953,7 @@ function setupEventListeners() {
 
   // Quick action buttons - unified handler
   const handleUnloadAction = async (command, data = {}) => {
-    const result = await sendCommand(command, data);
+    const result = await sendWindowCommand(command, data);
     if (command === "unload-current") {
       const blockedKey = UNLOAD_BLOCKED_MESSAGE_KEYS[result?.reason] ?? "cannotUnloadActive";
       showToast(t(result?.unloaded ? "tabUnloaded" : blockedKey));
@@ -970,7 +983,7 @@ function setupEventListeners() {
   });
 
   document.getElementById("close-duplicates")?.addEventListener("click", async () => {
-    const result = await sendCommand("close-duplicates");
+    const result = await sendWindowCommand("close-duplicates");
     if (!result || result.closed === 0) {
       showToast(t("noDuplicatesFound"));
     } else {
@@ -1016,7 +1029,7 @@ function setupEventListeners() {
 
   // Session save button
   elements.btnSaveSession.addEventListener("click", async () => {
-    const result = await sendCommand("save-session", {
+    const result = await sendWindowCommand("save-session", {
       name: elements.sessionNameInput.value.trim(),
     });
 
@@ -1232,13 +1245,11 @@ async function init() {
   // when the API exists, and only after the target windowId is cached - so it never
   // flashes in the side panel and is never clickable before it can actually work.
   if (!isSidePanel() && chrome.sidePanel) {
-    chrome.windows
-      .getCurrent()
-      .then((win) => {
-        currentWindowId = win.id;
-        elements.sidePanelBtn.style.display = "";
-      })
-      .catch(() => {});
+    ownWindowId.then((id) => {
+      if (id === null) return;
+      currentWindowId = id;
+      elements.sidePanelBtn.style.display = "";
+    });
   }
 
   // loadSectionState only flips classes; safe to run alongside renderers

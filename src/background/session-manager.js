@@ -44,18 +44,19 @@ export async function getSessions() {
 }
 
 /**
- * Save current window tabs as a session
+ * Save the tabs of one window as a session
  * @param {string} name - Optional session name
+ * @param {number} [windowId] - Window to save; Chrome's current window when omitted
  * @returns {Promise<{success: boolean, session?: object, error?: string}>}
  */
-export async function saveSession(name) {
+export async function saveSession(name, windowId) {
   const sessions = await getSessions();
 
   if (sessions.length >= MAX_SESSIONS) {
     return { success: false, error: "Maximum sessions reached (20)" };
   }
 
-  const tabs = await queryCurrentWindowTabs();
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const validTabs = tabs.filter((t) => t.url && !isInternalUrl(t.url));
 
   if (!validTabs.length) {

@@ -137,10 +137,16 @@ export function faviconUrlFor(pageUrl, size = 32) {
   return `${chrome.runtime.getURL("_favicon/")}?${params}`;
 }
 
-// Service worker has no "current window" when all windows are minimized/unfocused.
-export async function queryCurrentWindowTabs(extraQuery = {}) {
+// Tabs of the window the user acted in. The service worker has no window of its
+// own: there, currentWindow is Chrome's guess, which can be another window (e.g.
+// after a restart restores several). Pass the window id whenever the caller knows it.
+// Without one, the query fails when all windows are minimized/unfocused.
+export async function queryCurrentWindowTabs(extraQuery = {}, windowId = undefined) {
+  // Negative ids are Chrome placeholders (WINDOW_ID_NONE, WINDOW_ID_CURRENT)
+  const target =
+    Number.isInteger(windowId) && windowId >= 0 ? { windowId } : { currentWindow: true };
   try {
-    return await chrome.tabs.query({ currentWindow: true, ...extraQuery });
+    return await chrome.tabs.query({ ...target, ...extraQuery });
   } catch {
     return [];
   }
