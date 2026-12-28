@@ -89,6 +89,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Chuyển sang **Normal**: dùng giá trị mặc định.
 - [ ] Chuyển sang **Performance**: hệ số thời gian 2x, ngưỡng bộ nhớ cao hơn 10%, giải phóng ít tích cực hơn.
 - [ ] Với thời gian chờ 5 phút và `Min inactive tabs before auto-discard` = Disabled, tab không hoạt động được giải phóng sau khoảng 2,5 phút ở Battery Saver và 10 phút ở Performance. Chu kỳ báo thức không đổi (1 phút cho tab, 30 giây cho bộ nhớ).
+- [ ] Với thời gian chờ 5 phút, đồng hồ đếm ngược của tab vừa rời đi bắt đầu từ 3 phút ở Battery Saver (2,5 phút làm tròn lên), 5 phút ở Normal và 10 phút ở Performance.
 
 ## 9. Điều khiển thủ công - Nút trong cửa sổ
 

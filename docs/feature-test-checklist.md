@@ -89,6 +89,7 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 - [ ] Switch to **Normal**: defaults applied.
 - [ ] Switch to **Performance**: 2x delay, memory threshold 10 points higher, so tabs unload later.
 - [ ] With a 5 min delay and `Min inactive tabs before auto-discard` = Disabled, an inactive tab unloads after about 2.5 min in Battery saver and 10 min in Performance. The alarm periods stay the same (1 min for tabs, 30 s for memory).
+- [ ] With a 5 min delay, the popup countdown of a tab just left starts at 3m in Battery saver (2.5 min rounded up), 5m in Normal and 10m in Performance.
 
 ## 9. Manual Controls - Popup Buttons
 

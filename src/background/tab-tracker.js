@@ -142,6 +142,12 @@ export function getLRUSortedTabs() {
     .map(([tabId]) => Number.parseInt(tabId, 10));
 }
 
+// Minutes a tab may stay inactive before it is unloaded, with the power mode applied
+export function getEffectiveDelayMinutes(settings) {
+  const powerConfig = POWER_MODE_CONFIG[settings.powerMode] || POWER_MODE_CONFIG.normal;
+  return settings.unloadDelayMinutes * powerConfig.delayMultiplier;
+}
+
 // Check and unload tabs that exceeded the inactivity delay
 export async function checkAndUnloadInactiveTabs() {
   const settings = await getSettings();
@@ -170,9 +176,7 @@ export async function checkAndUnloadInactiveTabs() {
     }
   }
 
-  // Apply power mode multiplier to delay
-  const powerConfig = POWER_MODE_CONFIG[settings.powerMode] || POWER_MODE_CONFIG.normal;
-  const effectiveDelay = settings.unloadDelayMinutes * powerConfig.delayMultiplier;
+  const effectiveDelay = getEffectiveDelayMinutes(settings);
   const cutoffTime = Date.now() - effectiveDelay * 60 * 1000;
   const tabs = await chrome.tabs.query({});
 

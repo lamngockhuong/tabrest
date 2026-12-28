@@ -218,6 +218,27 @@ describe("service worker woken without onStartup/onInstalled", () => {
     expect(result.find((t) => t.id === 2).timeUntilUnload).toBe(20 * MINUTE);
   });
 
+  it.each([
+    ["battery-saver", 2.5],
+    ["normal", 5],
+    ["performance", 10],
+  ])("popup countdown matches the real delay in %s mode", async (powerMode, minutes) => {
+    const worker = await wakeWorker({
+      settings: { unloadDelayMinutes: 5, powerMode },
+      activity: { 1: now, 2: now },
+    });
+    const result = await worker.send({ command: "get-tabs-with-status" });
+    const left = result.find((t) => t.id === 2).timeUntilUnload;
+    expect(left).toBe(minutes * MINUTE);
+
+    vi.setSystemTime(now + left - 1000);
+    await worker.alarm(ALARM_NAMES.TAB_CHECK);
+    expect(discardedIds()).not.toContain(2);
+    vi.setSystemTime(now + left + 1000);
+    await worker.alarm(ALARM_NAMES.TAB_CHECK);
+    expect(discardedIds()).toContain(2);
+  });
+
   describe("inactivity counts from leaving a tab", () => {
     const settings = { unloadDelayMinutes: 5 };
     const wait = (ms) => vi.advanceTimersByTimeAsync(ms);
