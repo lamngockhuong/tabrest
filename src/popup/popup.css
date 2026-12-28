@@ -377,6 +377,13 @@ footer {
   background: rgba(255, 255, 255, 0.15);
 }
 
+/* The dark --primary is light, so the label is dark to stay readable */
+[data-theme="dark"] .filter-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--background);
+}
+
 .tab-list {
   max-height: 200px;
   overflow-y: auto;

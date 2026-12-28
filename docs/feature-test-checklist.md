@@ -144,6 +144,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** shows only discarded tabs.
 - [ ] **Snoozed** shows tabs/domains under snooze.
 - [ ] **Protected** shows pinned/audio/form/whitelisted tabs with badge icons.
+- [ ] The selected chip is clearly highlighted in the dark theme.
 - [ ] Counts on each chip update live as tabs change state.
 
 ## 15. Persistent Section State
@@ -303,6 +304,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 ## 33. Theme (Dark / Light)
 
 - [ ] Toggle dark mode in popup → applies instantly.
+- [ ] Reopen the popup, side panel and Options in the dark theme → the theme button shows a sun.
 - [ ] Open Options in another window → already in dark mode (cross-page sync).
 - [ ] Toggle in Options → popup follows.
 - [ ] Onboarding & changelog pages match the chosen theme.

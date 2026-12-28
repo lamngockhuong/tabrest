@@ -144,6 +144,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** chỉ tab đã giải phóng.
 - [ ] **Snoozed** chỉ tab/miền đang tạm hoãn.
 - [ ] **Protected** hiển thị tab đã ghim, đang phát âm thanh, có biểu mẫu hoặc thuộc danh sách trắng cùng huy hiệu tương ứng.
+- [ ] Thẻ lọc đang chọn nổi bật rõ ở giao diện tối.
 - [ ] Số đếm trên mỗi chip cập nhật trực tiếp khi tab đổi state.
 
 ## 15. Ghi nhớ trạng thái phần
@@ -300,6 +301,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 ## 33. Giao diện (Tối / Sáng)
 
 - [ ] Bật chế độ tối trong cửa sổ → áp dụng tức thì.
+- [ ] Mở lại cửa sổ bật lên, bảng bên và trang tùy chọn ở giao diện tối → nút giao diện hiện mặt trời.
 - [ ] Mở Tùy chọn ở cửa sổ khác → chế độ tối đã bật nhờ đồng bộ giữa các trang.
 - [ ] Đổi giao diện trong Tùy chọn → cửa sổ TabRest đổi theo.
 - [ ] Trang hướng dẫn ban đầu và nhật ký thay đổi dùng đúng giao diện đã chọn.
