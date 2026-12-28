@@ -289,6 +289,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 - [ ] Options → Toolbar Action → enable `Open in side panel`.
 - [ ] Click toolbar icon → side panel opens (popup does not).
 - [ ] Side panel layout responsive at 360 px and 480 px wide.
+- [ ] In a window shorter than 650 px, widen the panel → the content fills the panel width.
 - [ ] With the panel open, unload a tab (panel button, shortcut or timer) → the numbers at the top update, also with `Track statistics` off.
 - [ ] Side panel stays open while switching tabs and windows.
 - [ ] Disable side panel → toolbar reverts to popup.

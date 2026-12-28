@@ -1253,6 +1253,10 @@ function setupEventListeners() {
 // --- Initialize ---
 
 async function init() {
+  // Lets popup.css drop the fixed popup width. The panel can be any height, so a
+  // media query alone cannot tell it from the popup.
+  document.documentElement.classList.toggle("side-panel", isSidePanel());
+
   // Initialize theme first to prevent flash
   const theme = await initTheme();
   updateThemeIcon(elements.themeIcon, elements.themeToggle, theme);

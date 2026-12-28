@@ -1525,6 +1525,14 @@ footer {
   background: var(--text-muted);
 }
 
+/* Side panel at any height: popup.js sets the class, because a short window does
+ * not match the media query below. The popup itself needs its fixed width. */
+.side-panel body {
+  width: auto;
+  min-width: 350px;
+  max-width: 100%;
+}
+
 /* Side panel mode: viewport is full window height (~700px+), much taller than
  * popup max (~600px). Stretch container and widen body slightly. */
 @media (min-height: 650px) {

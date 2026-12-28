@@ -286,6 +286,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 - [ ] Options → Toolbar Action → bật `Open in side panel`.
 - [ ] Nhấp biểu tượng trên thanh công cụ → bảng bên mở, cửa sổ nhỏ không mở.
 - [ ] Bố cục bảng bên thích ứng ở chiều rộng 360 px và 480 px.
+- [ ] Trong cửa sổ thấp hơn 650 px, kéo rộng bảng bên → nội dung lấp đầy chiều rộng bảng.
 - [ ] Khi bảng bên đang mở, giải phóng một tab (nút trong bảng, phím tắt hoặc hẹn giờ) → các số ở trên cùng cập nhật, kể cả khi tắt `Track statistics`.
 - [ ] Bảng bên vẫn mở khi chuyển tab và cửa sổ.
 - [ ] Tắt bảng bên → thanh công cụ trở lại mở cửa sổ nhỏ.

@@ -33,3 +33,8 @@ it("the selected filter chip stands out from the others in the dark theme", () =
   expect(computed("background", hovered)).toBe("var(--primary)");
   expect(computed("background", other)).not.toBe("var(--primary)");
 });
+
+it("the side panel body follows the panel width whatever its height", () => {
+  expect(computed("width", ["body"])).toBe("350px");
+  expect(computed("width", ["body", ".side-panel body"])).toBe("auto");
+});

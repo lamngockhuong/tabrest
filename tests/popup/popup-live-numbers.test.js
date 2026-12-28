@@ -161,3 +161,11 @@ describe("side panel", () => {
     expect(text("stat-sleeping")).toBe("0");
   });
 });
+
+it.each([
+  ["?sidepanel=1", true],
+  ["", false],
+])("marks the page as a side panel for the stylesheet: %s", async (search, expected) => {
+  await openPage(search);
+  expect(root.classList.contains("side-panel")).toBe(expected);
+});
