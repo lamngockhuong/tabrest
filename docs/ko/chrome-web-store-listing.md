@@ -53,6 +53,7 @@ TabRest는 비활성 브라우저 탭을 자동으로 언로드하여 메모리�
 • 다른 탭 언로드: Alt+Shift+O
 • 오른쪽 탭 언로드: Alt+Shift+Right
 • 왼쪽 탭 언로드: Alt+Shift+Left
+• '현재 탭 언로드' 단축키가 Alt+Shift+U로 변경되었습니다. chrome://extensions/shortcuts에서 바꿀 수 있습니다.
 • 빠른 접근을 위한 컨텍스트 메뉴
 
 🛡️ 보호 기능

@@ -78,6 +78,7 @@ TabRest tự động giải phóng tab trình duyệt không hoạt động đ�
 • Giải phóng các tab khác: Alt+Shift+O
 • Giải phóng tab bên phải: Alt+Shift+Right
 • Giải phóng tab bên trái: Alt+Shift+Left
+• Phím tắt "Giải phóng tab hiện tại" giờ là Alt+Shift+U. Bạn có thể đổi phím tại chrome://extensions/shortcuts.
 • Menu chuột phải giúp thao tác nhanh
 
 🛡️ Tính năng bảo vệ

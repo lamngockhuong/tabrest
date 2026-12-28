@@ -53,6 +53,7 @@ TabRest entlädt inaktive Browser-Tabs automatisch, um Arbeitsspeicher freizugeb
 • Andere Tabs entladen: Alt+Shift+O
 • Tabs rechts davon entladen: Alt+Shift+Right
 • Tabs links davon entladen: Alt+Shift+Left
+• Das Tastenkürzel für „Aktuellen Tab entladen“ ist jetzt Alt+Shift+U. Sie können es unter chrome://extensions/shortcuts ändern.
 • Kontextmenü per Rechtsklick für schnellen Zugriff
 
 🛡️ Schutzfunktionen

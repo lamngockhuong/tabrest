@@ -78,6 +78,7 @@ TabRest automatically unloads inactive browser tabs to free up memory and keep y
 • Unload other tabs: Alt+Shift+O
 • Unload tabs to the right: Alt+Shift+Right
 • Unload tabs to the left: Alt+Shift+Left
+• The "Unload current tab" shortcut is now Alt+Shift+U. You can change it at chrome://extensions/shortcuts.
 • Right-click context menu for quick access
 
 🛡️ Protection Features
