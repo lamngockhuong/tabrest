@@ -68,6 +68,7 @@ import { getStats, initStats, resetStats } from "./stats-collector.js";
 import {
   checkAndUnloadInactiveTabs,
   cleanupStaleActivity,
+  ensureTabActivityLoaded,
   getTabActivityMap,
   initTabTracker,
   removeTabActivity,
@@ -724,6 +725,7 @@ async function checkTabFormData(tabId) {
 async function getTabsWithStatus() {
   const tabs = await queryCurrentWindowTabs();
   const settings = await getSettings();
+  await ensureTabActivityLoaded();
   const tabActivity = getTabActivityMap();
   const now = Date.now();
   const unloadDelay = settings.unloadDelayMinutes * 60 * 1000;

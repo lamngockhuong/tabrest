@@ -87,8 +87,10 @@ const response = await Promise.race([
 // Use chrome.alarms instead of setInterval
 chrome.alarms.create(ALARM_NAMES.TAB_CHECK, { periodInMinutes: 1 });
 
-// In-memory cache with storage backup
-let tabActivity = {};
+// In-memory cache with storage backup. Any event can wake the worker with empty
+// module state (no onStartup/onInstalled), so load before every read or save.
+const tabActivity = {};
+await ensureTabActivityLoaded();
 await saveTabActivity(tabActivity); // Persist on changes
 ```
 
@@ -100,6 +102,7 @@ let saveTimeout = null;
 function debouncedSave() {
   if (saveTimeout) clearTimeout(saveTimeout);
   saveTimeout = setTimeout(async () => {
+    await ensureTabActivityLoaded(); // Never save a partial map
     await saveTabActivity(tabActivity);
   }, 1000);
 }
