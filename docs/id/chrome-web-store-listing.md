@@ -53,6 +53,7 @@ TabRest secara otomatis membongkar tab browser yang tidak aktif untuk membebaska
 • Bongkar tab lain: Alt+Shift+O
 • Bongkar tab di sebelah kanan: Alt+Shift+Right
 • Bongkar tab di sebelah kiri: Alt+Shift+Left
+• Pintasan "Bongkar tab saat ini" sekarang adalah Alt+Shift+U. Anda dapat mengubahnya di chrome://extensions/shortcuts.
 • Menu konteks klik kanan untuk akses cepat
 
 🛡️ Fitur Perlindungan

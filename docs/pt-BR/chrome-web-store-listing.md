@@ -53,6 +53,7 @@ TabRest descarrega automaticamente abas inativas do navegador para liberar memó
 • Descarregar outras abas: Alt+Shift+O
 • Descarregar abas à direita: Alt+Shift+Right
 • Descarregar abas à esquerda: Alt+Shift+Left
+• O atalho "Descarregar aba atual" agora é Alt+Shift+U. Você pode alterá-lo em chrome://extensions/shortcuts.
 • Menu de contexto (clique com o botão direito) para acesso rápido
 
 🛡️ Recursos de Proteção

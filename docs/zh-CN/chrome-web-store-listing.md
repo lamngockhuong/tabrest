@@ -53,6 +53,7 @@ TabRest 自动释放不活跃的浏览器标签页内存，让您的电脑保持
 • 释放其他标签页：Alt+Shift+O
 • 释放右侧标签页：Alt+Shift+Right
 • 释放左侧标签页：Alt+Shift+Left
+• “释放当前标签页”的快捷键现已改为 Alt+Shift+U。您可以在 chrome://extensions/shortcuts 中更改。
 • 右键菜单快速访问
 
 🛡️ 保护功能

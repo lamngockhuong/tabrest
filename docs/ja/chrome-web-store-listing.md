@@ -53,6 +53,7 @@ TabRest は非アクティブなブラウザタブを自動でアンロードし
 • 他のタブをアンロード: Alt+Shift+O
 • 右側のタブをアンロード: Alt+Shift+Right
 • 左側のタブをアンロード: Alt+Shift+Left
+• 「現在のタブをアンロード」のショートカットは Alt+Shift+U に変わりました。chrome://extensions/shortcuts で変更できます。
 • コンテキストメニューからすばやくアクセス
 
 🛡️ 保護機能

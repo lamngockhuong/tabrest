@@ -53,6 +53,7 @@ TabRest descarga automáticamente las pestañas del navegador inactivas para lib
 • Descargar otras pestañas: Alt+Shift+O
 • Descargar pestañas a la derecha: Alt+Shift+Right
 • Descargar pestañas a la izquierda: Alt+Shift+Left
+• El atajo para «Descargar pestaña actual» ahora es Alt+Shift+U. Puede cambiarlo en chrome://extensions/shortcuts.
 • Menú contextual para acceso rápido
 
 🛡️ Funciones de protección

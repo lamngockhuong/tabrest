@@ -53,6 +53,7 @@ TabRest décharge automatiquement les onglets de navigateur inactifs pour libér
 • Décharger les autres onglets : Alt+Shift+O
 • Décharger les onglets à droite : Alt+Shift+Right
 • Décharger les onglets à gauche : Alt+Shift+Left
+• Le raccourci « Décharger l'onglet actuel » est désormais Alt+Shift+U. Vous pouvez le modifier sur chrome://extensions/shortcuts.
 • Menu contextuel au clic droit pour un accès rapide
 
 🛡️ Fonctionnalités de protection
