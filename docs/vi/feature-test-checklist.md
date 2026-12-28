@@ -53,6 +53,8 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Nếu đã cấp quyền máy chủ cho trình kiểm tra biểu mẫu, `chrome.scripting` chèn trình báo cáo vùng nhớ; nếu chưa, cửa sổ hiện thông báo khôi phục quyền.
 - [ ] Mở trang nặng (Figma, Google Sheet lớn) và đợi > 30 giây.
 - [ ] Tab được giải phóng khi vùng nhớ > 100 MB.
+- [ ] Tắt bảo vệ form, mở 6 tab nền không tải được (ví dụ `http://127.0.0.1:1/`), rồi mở một tab nặng sau chúng: tab nặng vẫn bị discard. Mỗi lần kiểm tra (30 giây) chỉ chèn script đo vào tối đa 5 tab, nên cứ 5 tab lỗi thì chờ thêm 30 giây.
+- [ ] Cho một trong các tab lỗi đó chuyển sang trang nặng, vẫn ở nền: tab đó cũng bị discard.
 - [ ] Đặt giới hạn = 0 → tắt giám sát vùng nhớ. Khi `Memory threshold` cũng Disabled, `chrome.alarms.getAll()` trong bảng điều khiển của service worker không có `memory-check-alarm`.
 
 ## 4. Tự động giải phóng - Khi khởi động

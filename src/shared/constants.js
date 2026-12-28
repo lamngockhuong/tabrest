@@ -138,6 +138,10 @@ export const STARTUP_DISCARD_BATCH_SIZE = 5;
 // Per-tab memory staleness threshold (2 minutes)
 export const MEMORY_STALE_THRESHOLD_MS = 120000;
 
+// When the heap reporter was last injected into each tab that had no heap data, kept
+// in storage.session (tab IDs mean nothing after a browser restart)
+export const HEAP_INJECT_ATTEMPTS_KEY = "heap_inject_attempts";
+
 // Memory report interval from content script (30 seconds)
 export const MEMORY_REPORT_INTERVAL_MS = 30000;
 

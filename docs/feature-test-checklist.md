@@ -53,6 +53,8 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 - [ ] If the form-checker host permission was previously granted, `chrome.scripting` injects the heap reporter; otherwise verify the recovery banner appears in the popup.
 - [ ] Open a heavy site (e.g., Figma, large Google Sheet) and wait > 30s.
 - [ ] Tab discards once heap > 100 MB.
+- [ ] With form protection off, open 6 background tabs that fail to load (e.g. `http://127.0.0.1:1/`), then a heavy tab after them: the heavy tab still discards. Each 30 s check injects the reporter into at most 5 tabs, so allow 30 s for every 5 failing tabs.
+- [ ] Take one of the failing tabs to a heavy page, in the background: it discards too.
 - [ ] Set limit = 0 → heap monitoring disabled. With `Memory threshold` also Disabled, `chrome.alarms.getAll()` in the service worker console does not list `memory-check-alarm`.
 
 ## 4. Auto-Unload - Startup
