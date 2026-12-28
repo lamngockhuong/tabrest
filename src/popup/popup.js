@@ -490,6 +490,9 @@ async function loadTabGroups() {
   } catch (err) {
     console.error("[TabRest] loadTabGroups failed:", err);
     elements.tabGroupsSection.classList.add("hidden");
+  } finally {
+    // This section sits above the tab list, so showing or hiding it moves the rows.
+    followSnoozeButton();
   }
 }
 
@@ -599,6 +602,42 @@ function renderSnoozeButton(tab, hostname) {
             <button data-tab-id="${tab.id}" data-domain="${hostname}" data-minutes="60">Site 1h</button>
           </div>
         </div>`;
+}
+
+function closeSnoozeMenus() {
+  for (const d of document.querySelectorAll(".snooze-dropdown.open")) {
+    d.classList.remove("open");
+  }
+}
+
+// The menu is position: fixed so the scrolling tab list cannot clip it, which means
+// its place on screen has to be worked out from its button.
+function placeSnoozeMenu(dropdown) {
+  const menu = dropdown.querySelector(".snooze-menu");
+  const btn = dropdown.querySelector(".tab-snooze-btn").getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = menu;
+  const gapAbove = 4;
+
+  let top = btn.bottom;
+  if (top + height > window.innerHeight) {
+    const above = btn.top - gapAbove - height;
+    // Neither side has room: keep every option on screen, even over the button.
+    top = above >= 0 ? above : Math.max(0, window.innerHeight - height);
+  }
+  menu.style.top = `${top}px`;
+  menu.style.left = `${Math.max(0, btn.right - width)}px`;
+}
+
+// Keep an open menu next to its button, or close it once the button is out of view.
+function followSnoozeButton() {
+  const dropdown = document.querySelector(".snooze-dropdown.open");
+  if (!dropdown) return;
+  const btn = dropdown.querySelector(".tab-snooze-btn").getBoundingClientRect();
+  const list = elements.tabList.getBoundingClientRect();
+  const visibleTop = Math.max(list.top, 0);
+  const visibleBottom = Math.min(list.bottom, window.innerHeight);
+  if (btn.bottom <= visibleTop || btn.top >= visibleBottom) closeSnoozeMenus();
+  else placeSnoozeMenu(dropdown);
 }
 
 // Render filtered tabs to DOM
@@ -870,19 +909,10 @@ function setupEventListeners() {
       e.stopPropagation();
       const dropdown = snoozeBtn.closest(".snooze-dropdown");
       if (dropdown) {
-        for (const d of document.querySelectorAll(".snooze-dropdown.open")) {
-          d.classList.remove("open", "flip-up");
-        }
-        dropdown.classList.remove("flip-up");
-        const btnRect = snoozeBtn.getBoundingClientRect();
-        const containerRect = elements.tabList.getBoundingClientRect();
-        const spaceBelow = containerRect.bottom - btnRect.bottom;
-        const spaceAbove = btnRect.top - containerRect.top;
-        // Menu is ~180px tall - flip up only when below is too tight and above has more room
-        if (spaceBelow < 200 && spaceAbove > spaceBelow) {
-          dropdown.classList.add("flip-up");
-        }
-        dropdown.classList.toggle("open");
+        closeSnoozeMenus();
+        // Open first: a hidden menu has no size to measure.
+        dropdown.classList.add("open");
+        placeSnoozeMenu(dropdown);
       }
       return;
     }
@@ -921,9 +951,7 @@ function setupEventListeners() {
         showToast(t("tabSnoozed") || `Tab snoozed for ${minutes} min`);
       }
 
-      for (const d of document.querySelectorAll(".snooze-dropdown.open")) {
-        d.classList.remove("open");
-      }
+      closeSnoozeMenus();
       await renderTabList();
       return;
     }
@@ -942,14 +970,19 @@ function setupEventListeners() {
     }
   });
 
-  // Close snooze dropdowns when clicking outside
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".snooze-dropdown")) {
-      for (const d of document.querySelectorAll(".snooze-dropdown.open")) {
-        d.classList.remove("open");
-      }
-    }
-  });
+  // Close snooze dropdowns when clicking outside. Capture phase: some header buttons
+  // stop propagation, and the search button moves the list from under an open menu.
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!e.target.closest(".snooze-dropdown")) closeSnoozeMenus();
+    },
+    true,
+  );
+
+  // Capture phase again: scroll events from the tab list do not bubble.
+  document.addEventListener("scroll", followSnoozeButton, true);
+  window.addEventListener("resize", followSnoozeButton);
 
   // Quick action buttons - unified handler
   const handleUnloadAction = async (command, data = {}) => {
