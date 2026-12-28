@@ -162,10 +162,11 @@ export async function discardTab(tabId, options = {}) {
 /**
  * Discard the current active tab (switches to the nearest loaded tab first).
  * A protected tab stays active and loaded, and the reason is returned.
+ * @param {number} [windowId] - Window to act in; Chrome's current window when omitted
  * @returns {Promise<{unloaded: boolean, reason?: "pinned"|"whitelist"|"audio"|"form", title?: string}>}
  */
-export async function discardCurrentTab() {
-  const tabs = await queryCurrentWindowTabs();
+export async function discardCurrentTab(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab) return { unloaded: false };
 
@@ -191,8 +192,8 @@ export async function discardCurrentTab() {
 }
 
 // Discard all tabs to the right of current tab
-export async function discardTabsToRight() {
-  const tabs = await queryCurrentWindowTabs();
+export async function discardTabsToRight(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab) return 0;
 
@@ -208,8 +209,8 @@ export async function discardTabsToRight() {
 }
 
 // Discard all tabs to the left of current tab
-export async function discardTabsToLeft() {
-  const tabs = await queryCurrentWindowTabs();
+export async function discardTabsToLeft(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab) return 0;
 
@@ -225,8 +226,8 @@ export async function discardTabsToLeft() {
 }
 
 // Discard all tabs except current
-export async function discardOtherTabs() {
-  const tabs = await queryCurrentWindowTabs();
+export async function discardOtherTabs(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab) return 0;
   const settings = await getSettings();
@@ -309,8 +310,8 @@ function pickKeeper(group) {
   return group.reduce((a, b) => (a.index <= b.index ? a : b));
 }
 
-export async function closeDuplicateTabs() {
-  const tabs = await queryCurrentWindowTabs();
+export async function closeDuplicateTabs(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const groups = new Map();
 
   for (const tab of tabs) {

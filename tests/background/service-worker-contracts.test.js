@@ -241,30 +241,31 @@ const ROUTED_COMMANDS = [
 
 function buildRouter(handlers) {
   return async (message) => {
-    const { command, groupId, tabId, name, id, mode, minutes, domain, url, sessions } = message;
+    const { command, windowId, groupId, tabId, name, id, mode, minutes, domain, url, sessions } =
+      message;
     switch (command) {
       case "unload-current":
-        return await handlers.discardCurrentTab();
+        return await handlers.discardCurrentTab(windowId);
       case "unload-others":
-        return await handlers.discardOtherTabs();
+        return await handlers.discardOtherTabs(windowId);
       case "unload-right":
-        return await handlers.discardTabsToRight();
+        return await handlers.discardTabsToRight(windowId);
       case "unload-left":
-        return await handlers.discardTabsToLeft();
+        return await handlers.discardTabsToLeft(windowId);
       case "unload-group":
         return await handlers.discardTabGroup(groupId);
       case "unload-tab":
         return await handlers.discardTab(tabId, { force: true });
       case "close-duplicates":
-        return await handlers.closeDuplicateTabs();
+        return await handlers.closeDuplicateTabs(windowId);
       case "get-memory-info":
         return await handlers.getMemoryInfo();
       case "get-tabs-with-status":
-        return await handlers.getTabsWithStatus();
+        return await handlers.getTabsWithStatus(windowId);
       case "get-sessions":
         return await handlers.getSessions();
       case "save-session":
-        return await handlers.saveSession(name);
+        return await handlers.saveSession(name, windowId);
       case "delete-session":
         return await handlers.deleteSession(id);
       case "restore-session":

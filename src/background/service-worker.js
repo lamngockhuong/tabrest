@@ -100,8 +100,8 @@ restrictStorageToTrustedContexts();
 
 // Unload Current from the shortcut, menus and toolbar icon. The popup shows its
 // own toast from the returned reason instead.
-async function unloadCurrentTabOrNotify() {
-  const { reason, title } = await discardCurrentTab();
+async function unloadCurrentTabOrNotify(windowId) {
+  const { reason, title } = await discardCurrentTab(windowId);
   if (reason) notifyUnloadBlocked(title, reason);
 }
 
@@ -123,15 +123,15 @@ async function configureToolbarAction() {
 }
 
 // Toolbar click (only fires when popup is empty AND side-panel auto-open is off).
-chrome.action.onClicked.addListener(async (_tab) => {
+chrome.action.onClicked.addListener(async (tab) => {
   const settings = await getSettings();
   if (settings.useSidePanel) return;
   switch (settings.toolbarClickAction) {
     case "discard-current":
-      await unloadCurrentTabOrNotify();
+      await unloadCurrentTabOrNotify(tab?.windowId);
       break;
     case "discard-others":
-      await discardOtherTabs();
+      await discardOtherTabs(tab?.windowId);
       break;
   }
   updateBadge();
@@ -217,8 +217,8 @@ async function syncHostPermissionState(showBannerIfChanged) {
 }
 
 // Add current site to whitelist
-async function addCurrentSiteToWhitelist() {
-  const [tab] = await queryCurrentWindowTabs({ active: true });
+async function addCurrentSiteToWhitelist(windowId) {
+  const [tab] = await queryCurrentWindowTabs({ active: true }, windowId);
   if (!tab?.url) return;
 
   try {
@@ -324,20 +324,20 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     case "unload-tab":
       if (tab?.id) {
         if (tab.active) {
-          await unloadCurrentTabOrNotify();
+          await unloadCurrentTabOrNotify(tab.windowId);
         } else {
           await discardTab(tab.id);
         }
       }
       break;
     case "unload-others":
-      await discardOtherTabs();
+      await discardOtherTabs(tab?.windowId);
       break;
     case "unload-right":
-      await discardTabsToRight();
+      await discardTabsToRight(tab?.windowId);
       break;
     case "unload-left":
-      await discardTabsToLeft();
+      await discardTabsToLeft(tab?.windowId);
       break;
     // Snooze handlers
     case "snooze-tab-30":
@@ -364,32 +364,32 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       break;
     // Action (toolbar icon) menu handlers
     case "action-unload-current":
-      await unloadCurrentTabOrNotify();
+      await unloadCurrentTabOrNotify(tab?.windowId);
       break;
     case "action-unload-others":
-      await discardOtherTabs();
+      await discardOtherTabs(tab?.windowId);
       break;
     case "action-never-unload-site":
-      await addCurrentSiteToWhitelist();
+      await addCurrentSiteToWhitelist(tab?.windowId);
       break;
   }
   updateBadge();
 });
 
 // Keyboard shortcuts handler
-chrome.commands.onCommand.addListener(async (command) => {
+chrome.commands.onCommand.addListener(async (command, tab) => {
   switch (command) {
     case "unload-current":
-      await unloadCurrentTabOrNotify();
+      await unloadCurrentTabOrNotify(tab?.windowId);
       break;
     case "unload-others":
-      await discardOtherTabs();
+      await discardOtherTabs(tab?.windowId);
       break;
     case "unload-right":
-      await discardTabsToRight();
+      await discardTabsToRight(tab?.windowId);
       break;
     case "unload-left":
-      await discardTabsToLeft();
+      await discardTabsToLeft(tab?.windowId);
       break;
   }
   updateBadge();
@@ -630,33 +630,45 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 // Handle messages from popup
 async function handleMessage(message) {
-  const { command, groupId, tabId, name, id, mode, minutes, domain, url, sessions, hostname } =
-    message;
+  const {
+    command,
+    windowId,
+    groupId,
+    tabId,
+    name,
+    id,
+    mode,
+    minutes,
+    domain,
+    url,
+    sessions,
+    hostname,
+  } = message;
 
   switch (command) {
     case "unload-current":
-      return await discardCurrentTab();
+      return await discardCurrentTab(windowId);
     case "unload-others":
-      return await discardOtherTabs();
+      return await discardOtherTabs(windowId);
     case "unload-right":
-      return await discardTabsToRight();
+      return await discardTabsToRight(windowId);
     case "unload-left":
-      return await discardTabsToLeft();
+      return await discardTabsToLeft(windowId);
     case "unload-group":
       return await discardTabGroup(groupId);
     case "get-memory-info":
       return await getMemoryInfo();
     case "get-tabs-with-status":
-      return await getTabsWithStatus();
+      return await getTabsWithStatus(windowId);
     case "unload-tab":
       return await discardTab(tabId, { force: true });
     case "close-duplicates":
-      return await closeDuplicateTabs();
+      return await closeDuplicateTabs(windowId);
     // Session commands
     case "get-sessions":
       return await getSessions();
     case "save-session":
-      return await saveSession(name);
+      return await saveSession(name, windowId);
     case "delete-session":
       return await deleteSession(id);
     case "restore-session":
@@ -729,9 +741,9 @@ async function checkTabFormData(tabId) {
   }
 }
 
-// Get all tabs in current window with their status info
-async function getTabsWithStatus() {
-  const tabs = await queryCurrentWindowTabs();
+// Get all tabs in the given window with their status info
+async function getTabsWithStatus(windowId) {
+  const tabs = await queryCurrentWindowTabs({}, windowId);
   const settings = await getSettings();
   await ensureTabActivityLoaded();
   const tabActivity = getTabActivityMap();
