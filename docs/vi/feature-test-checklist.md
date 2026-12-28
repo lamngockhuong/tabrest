@@ -2,7 +2,7 @@
 
 Danh sách kiểm tra QA thủ công định kỳ, bao quát mọi tính năng người dùng nhìn thấy. Chạy trước mỗi lần phát hành, sau đợt tái cấu trúc lớn hoặc khi Chrome cập nhật API tiện ích.
 
-- **Phạm vi:** v0.0.4 (đã hoàn thành Sprint 1-3)
+- **Phạm vi:** v0.9.2
 - **Thời lượng ước tính:** 60-90 phút cho một lượt đầy đủ
 - **Trình duyệt:** Chrome (hoặc trình duyệt dùng nhân Chromium) bản ổn định mới nhất
 - **Phạm vi ngôn ngữ:** Kiểm tra cả `en` và `vi` khi chuỗi giao diện thay đổi
@@ -47,7 +47,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 
 ## 3. Tự động giải phóng - Giới hạn vùng nhớ JavaScript từng tab
 
-- [ ] Đặt `Per-tab JS heap limit` = 100 MB (Options).
+- [ ] Đặt `Per-tab JS heap limit` = 100 MB (Options). Vẫn bật `Memory threshold`: khi [#170](https://github.com/lamngockhuong/tabrest/issues/170) chưa sửa, giới hạn này không được kiểm tra nếu ngưỡng RAM là Disabled.
 - [ ] Nếu đã cấp quyền máy chủ cho trình kiểm tra biểu mẫu, `chrome.scripting` chèn trình báo cáo vùng nhớ; nếu chưa, cửa sổ hiện thông báo khôi phục quyền.
 - [ ] Mở trang nặng (Figma, Google Sheet lớn) và đợi > 30 giây.
 - [ ] Tab được giải phóng khi vùng nhớ > 100 MB.
@@ -86,21 +86,24 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Chuyển sang **Battery Saver**: hệ số thời gian 0,5x, ngưỡng bộ nhớ thấp hơn 10%, giải phóng tích cực hơn.
 - [ ] Chuyển sang **Normal**: dùng giá trị mặc định.
 - [ ] Chuyển sang **Performance**: hệ số thời gian 2x, ngưỡng bộ nhớ cao hơn 10%, giải phóng ít tích cực hơn.
-- [ ] Sau mỗi lần chuyển, xác nhận chu kỳ báo thức thay đổi bằng `chrome.alarms.getAll` trong DevTools.
+- [ ] Với thời gian chờ 5 phút và `Min inactive tabs before auto-discard` = Disabled, tab không hoạt động được giải phóng sau khoảng 2,5 phút ở Battery Saver và 10 phút ở Performance. Chu kỳ báo thức không đổi (1 phút cho tab, 30 giây cho bộ nhớ).
 
 ## 9. Điều khiển thủ công - Nút trong cửa sổ
 
 - [ ] **Unload Current** → giải phóng tab đang mở; cửa sổ đóng; tab có tiền tố.
+- [ ] **Unload Current** khi tab bên cạnh đã được giải phóng → Chrome chuyển sang tab còn hoạt động gần nhất bên phải, nếu bên phải không có thì bên trái; tab đã giải phóng không bị đánh thức. Nếu mọi tab khác đều đã giải phóng, tab liền kề được tải lại. Thử lại với hai cửa sổ: chỉ cửa sổ hiện tại thay đổi.
 - [ ] **Unload Others** → mọi tab khác đang hoạt động đều được giải phóng.
 - [ ] **More Actions → Unload Right** → chỉ tab bên phải tab đang mở được giải phóng.
 - [ ] **More Actions → Unload Left** → chỉ tab bên trái.
-- [ ] **More Actions → Close Duplicates** → trong window có ≥ 3 URL trùng, giữ tab cũ nhất, đóng các tab còn lại.
+- [ ] **More Actions → Close Duplicates** → trong cửa sổ có ≥ 3 URL trùng, giữ một tab: ưu tiên tab đã ghim, rồi tab đang mở, rồi tab ngoài cùng bên trái. Các tab trùng khác đã ghim cũng không bị đóng.
 - [ ] Biểu tượng `Unload` trên mỗi dòng chỉ giải phóng đúng tab đó.
+- [ ] Biểu tượng **chép danh sách tab** → tiêu đề và URL của mọi tab trong cửa sổ nằm trong bảng nhớ tạm; hiện thông báo.
 
 ## 10. Phím tắt
 
 Cấu hình tại `chrome://extensions/shortcuts`.
 
+- [ ] Hồ sơ mới → cả bốn lệnh đều được gán phím (Chrome bỏ phím gợi ý mà chính nó đang dùng).
 - [ ] `Alt+Shift+D` - giải phóng tab hiện tại.
 - [ ] `Alt+Shift+O` - giải phóng các tab khác.
 - [ ] `Alt+Shift+→` - giải phóng tab bên phải.
@@ -117,10 +120,11 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 ## 12. Menu chuột phải
 
 - [ ] Nhấp chuột phải trên trang bất kỳ → trình đơn con TabRest hiện ra.
-- [ ] `Unload this tab` hoạt động.
-- [ ] `Add domain to whitelist` thêm tên máy chủ của trang (gồm localhost hoặc IP).
-- [ ] Các lệnh `Snooze this tab (1h)` và `Snooze this site (1h)` hoạt động.
-- [ ] Nhấp chuột phải vào liên kết → `Open link in suspended state` tạo tab đã giải phóng.
+- [ ] `Unload Current`, `Unload Others`, `Unload tabs to right` và `Unload tabs to left` hoạt động.
+- [ ] Các lệnh `Snooze Tab (30 min)`, `Snooze Tab (1 hour)` và `Snooze Site (1 hour)` hoạt động.
+- [ ] Nhấp chuột phải vào liên kết → `Open Link in Suspended Tab` tạo tab đã giải phóng.
+- [ ] Nhấp chuột phải vào biểu tượng TabRest trên thanh công cụ → có `Unload Current`, `Unload Others`, `Never unload` và cả ba đều hoạt động.
+- [ ] `Never unload` (chỉ có ở trình đơn của biểu tượng) thêm tên máy chủ của trang vào danh sách trắng (gồm localhost hoặc IP).
 
 ## 13. Tìm kiếm tab
 - [ ] Nhấp nút tìm kiếm trong cửa sổ → ô nhập hiện ra và tự nhận tiêu điểm.
@@ -151,7 +155,9 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Thêm `::1` (IPv6) → được bảo vệ.
 - [ ] Nhập sai (ví dụ `http://`) → ô nhập báo lỗi, không lưu.
 - [ ] Xóa mục → lần tự động giải phóng kế tiếp có thể giải phóng miền đó.
-- [ ] Menu chuột phải `Add to whitelist` trên tab localhost hoặc IP hoạt động trọn vẹn.
+- [ ] Lệnh `Never unload` trong trình đơn của biểu tượng hoạt động trọn vẹn trên tab localhost hoặc IP.
+- [ ] Thanh trang hiện tại trong cửa sổ hiện đúng trang; nút trên thanh thêm trang vào danh sách trắng, nhấp lần nữa thì xóa.
+- [ ] Khi Tùy chọn đang mở, thêm trang vào danh sách trắng từ cửa sổ TabRest rồi đổi một cài đặt bất kỳ trong Tùy chọn → trang đó vẫn còn trong danh sách trắng.
 - [ ] Thêm miền đã có trong danh sách đen → thông báo báo xung đột, không thêm.
 
 ## 17. Danh sách đen
@@ -171,7 +177,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Tab có biểu mẫu chưa lưu trong trình soạn thảo React/contenteditable (ví dụ phần nội dung issue GitHub) → sau khi gõ, dòng tương ứng hiện huy hiệu `Form` vì tập lệnh chèn sớm bắt được thao tác bàn phím.
 - [ ] Tab vừa thuộc danh sách trắng vừa ghim/phát âm thanh/có biểu mẫu → cửa sổ ưu tiên huy hiệu cụ thể, không hiện `safe`; danh sách trắng có mức ưu tiên thấp nhất.
 - [ ] Tắt một cơ chế bảo vệ → tab phù hợp trở lại đủ điều kiện.
-- [ ] **Buộc giải phóng** trong trình đơn từng tab bỏ qua mọi cơ chế bảo vệ.
+- [ ] **Buộc giải phóng** (biểu tượng mặt trăng trên từng dòng) bỏ qua mọi cơ chế bảo vệ.
 
 ## 19. Quyền máy chủ tùy chọn và tập lệnh kiểm tra biểu mẫu
 - [ ] Cài mới: host permissions KHÔNG cấp mặc định.
@@ -202,7 +208,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Bật `Save YouTube timestamp`.
 - [ ] Phát YouTube đến 1:00 rồi giải phóng tab.
 - [ ] Tải lại tab đã giải phóng → nội dung phát tiếp từ ≥ 0:55.
-- [ ] Sau > 7 ngày → cache hết hạn (kiểm tra thủ công: chỉnh `chrome.storage.sync`).
+- [ ] Sau > 7 ngày → mốc đã lưu hết hạn (kiểm tra thủ công: giải phóng lại tab, rồi trước khi mở lại, lùi `savedAt` trong `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Khôi phục vị trí cuộn
 
@@ -225,6 +231,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Số trên huy hiệu = số tab đã giải phóng khi bật `Show badge count`.
 - [ ] Tiền tố tiêu đề dùng ký hiệu đã cấu hình (mặc định `💤`); ký hiệu tùy chỉnh (≤ 4 ký tự) được lưu và áp dụng sau lời nhắc cấp quyền máy chủ.
 - [ ] Tắt tiền tố → tiêu đề không đổi ở lần giải phóng kế tiếp.
+- [ ] Bật `Mark unloaded tabs with a favicon ring` → biểu tượng trang của tab đã giải phóng có vòng nét đứt; tắt → không có vòng ở lần giải phóng kế tiếp.
 - [ ] Tỷ lệ RAM ở phần đầu cửa sổ cập nhật khoảng mỗi 5 giây.
 
 ## 26. Chú giải ước lượng RAM
@@ -244,6 +251,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
+- [ ] Xóa `reviewPromptCompleted` và `reviewPromptDismissCount` khỏi `chrome.storage.local` trước. Lời mời đánh giá hiện trong cửa sổ sau khi đã giải phóng tổng cộng 10 tab, và không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
 
 ## 29. Sessions
 
@@ -251,7 +259,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Đóng mọi tab.
 - [ ] Restore "test-1" → mở lại đúng danh sách tab (URL khớp, thứ tự giữ nguyên).
 - [ ] Xóa `test-1` → mục tương ứng biến mất.
-- [ ] Hơn 100 phiên đã lưu có thể phân trang hoặc cuộn mà không làm vỡ bố cục cửa sổ.
+- [ ] Với 20 phiên đã lưu, bố cục cửa sổ không vỡ; lưu thêm phiên nữa thì bị từ chối kèm thông báo.
 
 ## 30. Import / Export
 
@@ -325,13 +333,14 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 
 - [ ] Đăng nhập Chrome với tài khoản có sync.
 - [ ] Sửa cài đặt trên Hồ sơ A; trên Hồ sơ B (cùng tài khoản), xác nhận đồng bộ trong khoảng 1 phút.
-- [ ] Sessions và whitelist truyền giữa các thiết bị (sessions lưu trong `chrome.storage.sync`).
-- [ ] Tab activity giữ riêng từng máy (`chrome.storage.local`).
+- [ ] Cài đặt, gồm danh sách trắng và danh sách đen, truyền giữa các thiết bị (`chrome.storage.sync`).
+- [ ] Phiên, thống kê, tạm hoãn và hoạt động của tab giữ riêng từng máy (`chrome.storage.local`).
 
 ## 39. Độ bền của service worker
 
-- [ ] Trong DevTools → Application → Service Workers → nhấp `Stop` để dừng worker.
-- [ ] Đợi > 30s. Mở 1 tab rồi để máy idle.
+- [ ] Đặt `Memory threshold` = Disabled trước; báo thức 30 giây của nó giữ worker chạy và có thể che lỗi.
+- [ ] Mở vài tab rồi dừng worker tại `chrome://serviceworker-internals` (hoặc đóng DevTools của worker và đợi > 30 giây để Chrome tự dừng).
+- [ ] Để yên các tab cho đến khi hết thời gian chờ.
 - [ ] Worker tự thức qua `chrome.alarms`; tự động giải phóng vẫn chạy.
 - [ ] Phiên dài (≥ 4 giờ) không rò rỉ bộ nhớ (`chrome://serviceworker-internals` cho thấy vùng nhớ ổn định).
 
