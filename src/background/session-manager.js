@@ -97,9 +97,10 @@ export async function deleteSession(id) {
  * Restore a session
  * @param {string} id - Session ID
  * @param {string} mode - 'open' (add tabs) or 'replace' (close existing)
+ * @param {number} [windowId] - Window to restore into; Chrome's current window when omitted
  * @returns {Promise<{success: boolean, count?: number, error?: string}>}
  */
-export async function restoreSession(id, mode = "open") {
+export async function restoreSession(id, mode = "open", windowId = undefined) {
   const sessions = await getSessions();
   const session = sessions.find((s) => s.id === id);
 
@@ -114,15 +115,14 @@ export async function restoreSession(id, mode = "open") {
 
   if (mode === "replace") {
     // Close current tabs and open session tabs
-    const currentTabs = await queryCurrentWindowTabs();
+    const currentTabs = await queryCurrentWindowTabs({}, windowId);
 
     // Create first tab
     const firstTab = validTabs[0];
-    const newTab = await createTabSafe({
-      url: firstTab.url,
-      pinned: firstTab.pinned,
-      active: true,
-    });
+    const newTab = await createTabSafe(
+      { url: firstTab.url, pinned: firstTab.pinned, active: true },
+      windowId,
+    );
 
     // Close old tabs
     const oldIds = currentTabs.map((t) => t.id).filter((tabId) => tabId !== newTab?.id);
@@ -130,20 +130,15 @@ export async function restoreSession(id, mode = "open") {
 
     // Create remaining tabs
     for (let i = 1; i < validTabs.length; i++) {
-      await createTabSafe({
-        url: validTabs[i].url,
-        pinned: validTabs[i].pinned,
-        active: false,
-      });
+      await createTabSafe(
+        { url: validTabs[i].url, pinned: validTabs[i].pinned, active: false },
+        windowId,
+      );
     }
   } else {
     // Open mode - just add tabs
     for (const tab of validTabs) {
-      await createTabSafe({
-        url: tab.url,
-        pinned: tab.pinned,
-        active: false,
-      });
+      await createTabSafe({ url: tab.url, pinned: tab.pinned, active: false }, windowId);
     }
   }
 

@@ -157,7 +157,17 @@ export async function queryCurrentWindowTabs(extraQuery = {}, windowId = undefin
 // service worker woke on an event with no focused window - e.g. onInstalled during
 // a background update). Resolve an explicit target so tab creation never rejects
 // on that condition. Non-window errors are re-thrown so genuine bugs still surface.
-export async function createTabSafe(createProps) {
+// Pass the id of the window the user acted in whenever the caller knows it, because
+// the "current window" can be another one (see queryCurrentWindowTabs). If that window
+// has closed, the tab opens as if no id was given.
+export async function createTabSafe(createProps, windowId = undefined) {
+  if (Number.isInteger(windowId) && windowId >= 0) {
+    try {
+      return await chrome.tabs.create({ ...createProps, windowId });
+    } catch (error) {
+      if (!error?.message?.includes("No window with id")) throw error;
+    }
+  }
   try {
     return await chrome.tabs.create(createProps);
   } catch (error) {

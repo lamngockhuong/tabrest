@@ -68,9 +68,12 @@ beforeEach(() => {
   chrome.sidePanel = { open: vi.fn(() => Promise.resolve()) };
   chrome.runtime.sendMessage.mockImplementation(({ command }) =>
     Promise.resolve(
-      { "get-tabs-with-status": [], "get-sessions": [], "save-session": { success: true } }[
-        command
-      ] ?? null,
+      {
+        "get-tabs-with-status": [],
+        "get-sessions": [],
+        "save-session": { success: true },
+        "restore-session": { success: true, count: 1 },
+      }[command] ?? null,
     ),
   );
 });
@@ -103,6 +106,15 @@ describe.each([
   ])("when #%s is clicked", async (buttonId, command) => {
     await el(buttonId).click();
     expect(sent(command)).toEqual([expect.objectContaining({ command, windowId: OWN })]);
+  });
+
+  it("when a session is restored", async () => {
+    const button = { dataset: { id: "s1" } };
+    const target = { closest: (selector) => (selector === ".session-restore" ? button : null) };
+    await Promise.all(el("session-list").listeners.click.map((fn) => fn({ target })));
+    expect(sent("restore-session")).toEqual([
+      { command: "restore-session", id: "s1", mode: "open", windowId: OWN },
+    ]);
   });
 });
 
