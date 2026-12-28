@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "アクティブなタブはアンロードできません"
   },
+  "cannotUnloadPinned": {
+    "message": "アンロードしませんでした: タブが固定されています"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "アンロードしませんでした: サイトがホワイトリストに登録されています"
+  },
+  "cannotUnloadAudio": {
+    "message": "アンロードしませんでした: タブで音声を再生中です"
+  },
+  "cannotUnloadForm": {
+    "message": "アンロードしませんでした: 未保存のフォームデータがあります"
+  },
   "failedToSave": {
     "message": "保存に失敗しました"
   },

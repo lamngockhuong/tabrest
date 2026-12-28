@@ -92,6 +92,7 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 
 - [ ] **Unload Current** → discards focused tab; popup closes; tab shows prefix.
 - [ ] **Unload Current** with a sleeping tab next to it → Chrome switches to the closest loaded tab on the right, or on the left if none is loaded there, and the sleeping tab stays asleep. If every other tab is sleeping, the adjacent one wakes up. Repeat with two windows open: only the current window changes.
+- [ ] **Unload Current** on a tab that is pinned, whitelisted, playing audio or holding unsaved form data (with that protection on) → the tab stays active and loaded, and the reason is shown: a toast in the popup, a system notification for the keyboard shortcut, the page and toolbar context menus, and toolbar click.
 - [ ] **Unload Others** → all tabs except active discard.
 - [ ] **More Actions → Unload Right** → only tabs to right of active discard.
 - [ ] **More Actions → Unload Left** → only tabs to left.

@@ -133,6 +133,18 @@
   "cannotUnloadActive": {
     "message": "Không thể giải phóng tab đang hoạt động"
   },
+  "cannotUnloadPinned": {
+    "message": "Không giải phóng: tab đang được ghim"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Không giải phóng: trang nằm trong danh sách trắng"
+  },
+  "cannotUnloadAudio": {
+    "message": "Không giải phóng: tab đang phát âm thanh"
+  },
+  "cannotUnloadForm": {
+    "message": "Không giải phóng: tab có biểu mẫu chưa lưu"
+  },
   "failedToSave": {
     "message": "Lưu thất bại"
   },

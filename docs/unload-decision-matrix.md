@@ -46,6 +46,10 @@ toast and again right before committing, together with the pinned/whitelist gate
 or whitelist edit made mid-sweep is honored for the remaining tabs, with or without the toast. Manual
 discards (no `auto` flag) and startup discards (`force`) skip this re-check.
 
+**Note:** Unload Current checks pinned, whitelist, audio and unsaved form before it switches tabs. If
+the tab is protected, it stays active and loaded and the user is told why: a toast in the popup, a
+system notification for the keyboard shortcut, context menus and toolbar click.
+
 ## Protection Priority
 
 ```

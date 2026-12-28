@@ -398,7 +398,7 @@ describe("unload-manager", () => {
   describe("discardCurrentTab", () => {
     it("returns false when no active tab", async () => {
       chrome.tabs.query.mockResolvedValue([]);
-      expect(await discardCurrentTab()).toBe(false);
+      expect(await discardCurrentTab()).toEqual({ unloaded: false });
     });
 
     it("switches to next tab and discards previous active", async () => {
@@ -409,7 +409,7 @@ describe("unload-manager", () => {
       ]);
 
       const result = await discardCurrentTab();
-      expect(result).toBe(true);
+      expect(result).toEqual({ unloaded: true });
       expect(chrome.tabs.update).toHaveBeenCalledWith(3, { active: true });
     });
 
@@ -432,7 +432,7 @@ describe("unload-manager", () => {
         { id: 5, url: "https://far.com", active: false, discarded: false },
       ]);
 
-      expect(await discardCurrentTab()).toBe(true);
+      expect(await discardCurrentTab()).toEqual({ unloaded: true });
       expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(4, { active: true });
       expect(chrome.tabs.discard).toHaveBeenCalledExactlyOnceWith(2);
     });
@@ -446,7 +446,7 @@ describe("unload-manager", () => {
         { id: 5, url: "https://asleep2.com", active: false, discarded: true },
       ]);
 
-      expect(await discardCurrentTab()).toBe(true);
+      expect(await discardCurrentTab()).toEqual({ unloaded: true });
       expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(2, { active: true });
     });
 
@@ -457,13 +457,54 @@ describe("unload-manager", () => {
         { id: 3, url: "https://asleep2.com", active: false, discarded: true },
       ]);
 
-      expect(await discardCurrentTab()).toBe(true);
+      expect(await discardCurrentTab()).toEqual({ unloaded: true });
       expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(3, { active: true });
     });
 
     it("returns false when active is the only tab", async () => {
       setupWindowTabs([{ id: 1, url: "https://a.com", active: true, discarded: false }]);
-      expect(await discardCurrentTab()).toBe(false);
+      expect(await discardCurrentTab()).toEqual({ unloaded: false });
+    });
+
+    describe("protected tab", () => {
+      const cases = [
+        ["pinned", { pinned: true }, {}],
+        ["whitelist", {}, { whitelist: ["a.com"] }],
+        ["audio", { audible: true }, {}],
+        ["form", {}, { protectFormTabs: true }],
+      ];
+
+      const setup = (tabProps, settings, others = [{ id: 3, url: "https://next.com" }]) => {
+        const active = { id: 2, url: "https://a.com", title: "A", active: true, discarded: false };
+        const rest = others.map((tab) => ({ active: false, discarded: false, ...tab }));
+        setupWindowTabs([{ ...active, ...tabProps }, ...rest], {
+          settings: { ...baseSettings, ...settings },
+        });
+        chrome.tabs.sendMessage.mockResolvedValue({ hasFormData: true });
+      };
+
+      it.each(cases)("stays on a tab protected by %s", async (reason, tabProps, settings) => {
+        setup(tabProps, settings);
+
+        expect(await discardCurrentTab()).toEqual({ unloaded: false, reason, title: "A" });
+        expect(chrome.tabs.update).not.toHaveBeenCalled();
+        expect(chrome.tabs.discard).not.toHaveBeenCalled();
+      });
+
+      it("reports the reason even when it is the only tab", async () => {
+        setup({ pinned: true }, {}, []);
+        expect(await discardCurrentTab()).toMatchObject({ unloaded: false, reason: "pinned" });
+      });
+
+      it("unloads when the matching protections are turned off", async () => {
+        setup(
+          { pinned: true, audible: true },
+          { unloadPinnedTabs: true, protectAudioTabs: false, protectFormTabs: false },
+        );
+
+        expect(await discardCurrentTab()).toEqual({ unloaded: true });
+        expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(3, { active: true });
+      });
     });
   });
 

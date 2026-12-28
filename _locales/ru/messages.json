@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "Нельзя выгрузить активную вкладку"
   },
+  "cannotUnloadPinned": {
+    "message": "Не выгружена: вкладка закреплена"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Не выгружена: сайт в белом списке"
+  },
+  "cannotUnloadAudio": {
+    "message": "Не выгружена: во вкладке воспроизводится звук"
+  },
+  "cannotUnloadForm": {
+    "message": "Не выгружена: во вкладке есть несохранённые данные формы"
+  },
   "failedToSave": {
     "message": "Ошибка сохранения"
   },

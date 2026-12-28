@@ -413,7 +413,7 @@ service-worker.js
 
 ```javascript
 // Commands
-{ command: "unload-current" }
+{ command: "unload-current" }  // → { unloaded, reason?, title? }; reason: pinned | whitelist | audio | form
 { command: "unload-others" }
 { command: "unload-tab", tabId: 123 }
 { command: "unload-group", groupId: 5 }

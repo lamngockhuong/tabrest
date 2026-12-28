@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "Tidak dapat membongkar tab yang aktif"
   },
+  "cannotUnloadPinned": {
+    "message": "Tidak dibongkar: tab disematkan"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Tidak dibongkar: situs ada di daftar putih"
+  },
+  "cannotUnloadAudio": {
+    "message": "Tidak dibongkar: tab sedang memutar audio"
+  },
+  "cannotUnloadForm": {
+    "message": "Tidak dibongkar: tab memiliki data formulir yang belum disimpan"
+  },
   "failedToSave": {
     "message": "Gagal menyimpan"
   },

@@ -19,6 +19,7 @@ import {
   createTabSafe,
   isMinorOrMajorBump,
   isValidDomainOrIp,
+  notifyUnloadBlocked,
   queryCurrentWindowTabs,
   unwrapHostname,
 } from "../shared/utils.js";
@@ -97,6 +98,13 @@ initErrorReporter().catch((e) => console.error("[ErrorReporter] eager init faile
 // Content scripts reach storage only through the routes below, never directly
 restrictStorageToTrustedContexts();
 
+// Unload Current from the shortcut, menus and toolbar icon. The popup shows its
+// own toast from the returned reason instead.
+async function unloadCurrentTabOrNotify() {
+  const { reason, title } = await discardCurrentTab();
+  if (reason) notifyUnloadBlocked(title, reason);
+}
+
 // Side-panel mode takes precedence over toolbarClickAction.
 async function configureToolbarAction() {
   const settings = await getSettings();
@@ -120,7 +128,7 @@ chrome.action.onClicked.addListener(async (_tab) => {
   if (settings.useSidePanel) return;
   switch (settings.toolbarClickAction) {
     case "discard-current":
-      await discardCurrentTab();
+      await unloadCurrentTabOrNotify();
       break;
     case "discard-others":
       await discardOtherTabs();
@@ -316,7 +324,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     case "unload-tab":
       if (tab?.id) {
         if (tab.active) {
-          await discardCurrentTab();
+          await unloadCurrentTabOrNotify();
         } else {
           await discardTab(tab.id);
         }
@@ -356,7 +364,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       break;
     // Action (toolbar icon) menu handlers
     case "action-unload-current":
-      await discardCurrentTab();
+      await unloadCurrentTabOrNotify();
       break;
     case "action-unload-others":
       await discardOtherTabs();
@@ -372,7 +380,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 chrome.commands.onCommand.addListener(async (command) => {
   switch (command) {
     case "unload-current":
-      await discardCurrentTab();
+      await unloadCurrentTabOrNotify();
       break;
     case "unload-others":
       await discardOtherTabs();
