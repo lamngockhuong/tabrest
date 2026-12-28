@@ -86,12 +86,12 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Chuyển sang **Battery Saver**: hệ số thời gian 0,5x, ngưỡng bộ nhớ thấp hơn 10%, giải phóng tích cực hơn.
 - [ ] Chuyển sang **Normal**: dùng giá trị mặc định.
 - [ ] Chuyển sang **Performance**: hệ số thời gian 2x, ngưỡng bộ nhớ cao hơn 10%, giải phóng ít tích cực hơn.
-- [ ] Với thời gian chờ 5 phút, tab không hoạt động được giải phóng sau khoảng 2,5 phút ở Battery Saver và 10 phút ở Performance. Chu kỳ báo thức không đổi (1 phút cho tab, 30 giây cho bộ nhớ).
+- [ ] Với thời gian chờ 5 phút và `Min inactive tabs before auto-discard` = Disabled, tab không hoạt động được giải phóng sau khoảng 2,5 phút ở Battery Saver và 10 phút ở Performance. Chu kỳ báo thức không đổi (1 phút cho tab, 30 giây cho bộ nhớ).
 
 ## 9. Điều khiển thủ công - Nút trong cửa sổ
 
 - [ ] **Unload Current** → giải phóng tab đang mở; cửa sổ đóng; tab có tiền tố.
-- [ ] **Unload Current** khi tab bên cạnh đã được giải phóng → Chrome chuyển sang tab gần nhất còn hoạt động (ưu tiên bên phải), tab đã giải phóng không bị đánh thức. Thử lại với hai cửa sổ: chỉ cửa sổ hiện tại thay đổi.
+- [ ] **Unload Current** khi tab bên cạnh đã được giải phóng → Chrome chuyển sang tab còn hoạt động gần nhất bên phải, nếu bên phải không có thì bên trái; tab đã giải phóng không bị đánh thức. Nếu mọi tab khác đều đã giải phóng, tab liền kề được tải lại. Thử lại với hai cửa sổ: chỉ cửa sổ hiện tại thay đổi.
 - [ ] **Unload Others** → mọi tab khác đang hoạt động đều được giải phóng.
 - [ ] **More Actions → Unload Right** → chỉ tab bên phải tab đang mở được giải phóng.
 - [ ] **More Actions → Unload Left** → chỉ tab bên trái.
@@ -208,7 +208,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Bật `Save YouTube timestamp`.
 - [ ] Phát YouTube đến 1:00 rồi giải phóng tab.
 - [ ] Tải lại tab đã giải phóng → nội dung phát tiếp từ ≥ 0:55.
-- [ ] Sau > 7 ngày → mốc đã lưu hết hạn (kiểm tra thủ công: lùi `savedAt` trong `youtube_timestamps`, `chrome.storage.local`).
+- [ ] Sau > 7 ngày → mốc đã lưu hết hạn (kiểm tra thủ công: giải phóng lại tab, rồi trước khi mở lại, lùi `savedAt` trong `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Khôi phục vị trí cuộn
 
@@ -251,7 +251,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
-- [ ] Lời mời đánh giá hiện trong cửa sổ sau khi đã giải phóng tổng cộng 10 tab, và không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
+- [ ] Xóa `reviewPromptCompleted` và `reviewPromptDismissCount` khỏi `chrome.storage.local` trước. Lời mời đánh giá hiện trong cửa sổ sau khi đã giải phóng tổng cộng 10 tab, và không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
 
 ## 29. Sessions
 

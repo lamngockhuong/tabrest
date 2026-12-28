@@ -86,12 +86,12 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 - [ ] Switch to **Battery saver**: 0.5x delay, memory threshold 10 points lower, so tabs unload sooner.
 - [ ] Switch to **Normal**: defaults applied.
 - [ ] Switch to **Performance**: 2x delay, memory threshold 10 points higher, so tabs unload later.
-- [ ] With a 5 min delay, an inactive tab unloads after about 2.5 min in Battery saver and 10 min in Performance. The alarm periods stay the same (1 min for tabs, 30 s for memory).
+- [ ] With a 5 min delay and `Min inactive tabs before auto-discard` = Disabled, an inactive tab unloads after about 2.5 min in Battery saver and 10 min in Performance. The alarm periods stay the same (1 min for tabs, 30 s for memory).
 
 ## 9. Manual Controls - Popup Buttons
 
 - [ ] **Unload Current** → discards focused tab; popup closes; tab shows prefix.
-- [ ] **Unload Current** with a sleeping tab next to it → Chrome switches to the nearest loaded tab (right side first) and the sleeping tab stays asleep. Repeat with two windows open: only the current window changes.
+- [ ] **Unload Current** with a sleeping tab next to it → Chrome switches to the closest loaded tab on the right, or on the left if none is loaded there, and the sleeping tab stays asleep. If every other tab is sleeping, the adjacent one wakes up. Repeat with two windows open: only the current window changes.
 - [ ] **Unload Others** → all tabs except active discard.
 - [ ] **More Actions → Unload Right** → only tabs to right of active discard.
 - [ ] **More Actions → Unload Left** → only tabs to left.
@@ -208,7 +208,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Save YouTube timestamp` ON.
 - [ ] Play a YouTube video to 1:00 then unload the tab.
 - [ ] Reload the discarded tab → playback resumes ≥ 0:55.
-- [ ] Visit > 7 days later → cache expired (manual: set `savedAt` back in `youtube_timestamps`, `chrome.storage.local`).
+- [ ] Visit > 7 days later → cache expired (manual: unload the tab again, then, before reopening it, set `savedAt` back in `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Scroll Position Restore
 
@@ -251,7 +251,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] "RAM saved" estimate increases.
 - [ ] "Member since" reflects install date.
 - [ ] "Reset stats" zeroes counters and confirms via toast.
-- [ ] Review prompt appears in the popup after 10 unloaded tabs in total, and stops after two dismissals or after "Leave a review".
+- [ ] Clear `reviewPromptCompleted` and `reviewPromptDismissCount` from `chrome.storage.local` first. Review prompt appears in the popup after 10 unloaded tabs in total, and stops after two dismissals or after "Leave a review".
 
 ## 29. Sessions
 
