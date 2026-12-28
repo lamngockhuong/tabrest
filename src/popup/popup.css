@@ -505,11 +505,11 @@ footer {
   min-width: 90px;
 }
 
-/* Flip up when not enough space below */
-.snooze-dropdown.flip-up .snooze-menu {
+/* Fixed, so the scrolling tab list cannot clip it. popup.js sets top and left. */
+.snooze-menu {
+  position: fixed;
+  right: auto;
   top: auto;
-  bottom: 100%;
-  margin-bottom: 4px;
 }
 
 .snooze-dropdown.open .snooze-menu,
@@ -969,7 +969,7 @@ footer {
   background: rgba(245, 158, 11, 0.2);
 }
 
-/* Shares base rules with .snooze-menu; only these two differ. */
+/* Shares base rules with .snooze-menu; only the menus' own rules differ. */
 .pause-menu {
   margin-top: 4px;
   min-width: 120px;

@@ -42,6 +42,7 @@ async function openPage(search) {
   vi.stubGlobal("window", {
     location: { search },
     matchMedia: () => ({ matches: false, addEventListener() {} }),
+    addEventListener() {},
     close: vi.fn(),
   });
   await import("../../src/popup/popup.js");
