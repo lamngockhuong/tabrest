@@ -3,6 +3,7 @@ import {
   REPORT_REASONS,
   REPORTER_COMMANDS,
   SETTINGS_DEFAULTS,
+  STORAGE_KEYS,
   UNLOAD_BLOCKED_MESSAGE_KEYS,
 } from "../shared/constants.js";
 import { sanitizeString } from "../shared/error-reporter.js";
@@ -307,27 +308,18 @@ async function loadSettings() {
   elements.thresholdSelect.value = settings.memoryThresholdPercent;
 }
 
-// Update stats strip display
+// Update stats strip display, except PROTECTED (see updateFilterCounts)
 async function updateStats() {
   // Batch all async operations
-  const [allTabs, currentWindowTabs, statsResult, settings, memoryInfo] = await Promise.all([
+  const [allTabs, statsResult, settings, memoryInfo] = await Promise.all([
     chrome.tabs.query({}),
-    chrome.tabs.query({ currentWindow: true }),
-    chrome.storage.local.get("stats"),
+    chrome.storage.local.get(STORAGE_KEYS.STATS),
     getSettings(),
     sendCommand("get-memory-info"),
   ]);
 
   const discardedCount = allTabs.filter((t) => t.discarded).length;
-  const protectedCount = currentWindowTabs.filter(
-    (t) =>
-      t.active ||
-      (t.pinned && !settings.unloadPinnedTabs) ||
-      (settings.protectAudioTabs && t.audible),
-  ).length;
-
   elements.statSleeping.textContent = discardedCount;
-  elements.statProtected.textContent = protectedCount;
 
   // Use formatBytes from utils.js
   if (statsResult.stats?.memorySaved) {
@@ -511,7 +503,7 @@ function getTabCategory(tab) {
   return "active";
 }
 
-// Update filter counts
+// Update filter counts, and PROTECTED in the stats strip, which is the same number
 function updateFilterCounts(tabs) {
   const counts = { all: tabs.length, sleeping: 0, snoozed: 0, protected: 0 };
   for (const tab of tabs) {
@@ -524,6 +516,7 @@ function updateFilterCounts(tabs) {
   elements.filterCountSleeping.textContent = counts.sleeping;
   elements.filterCountSnoozed.textContent = counts.snoozed;
   elements.filterCountProtected.textContent = counts.protected;
+  elements.statProtected.textContent = counts.protected;
 
   setChipDisabled("sleeping", counts.sleeping === 0);
   setChipDisabled("snoozed", counts.snoozed === 0);
@@ -1285,6 +1278,11 @@ async function init() {
     });
   }
 
+  // Unloads also happen in the background, and one click can record many of them
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes[STORAGE_KEYS.STATS]) scheduleStatsRefresh();
+  });
+
   // loadSectionState only flips classes; safe to run alongside renderers
   await Promise.allSettled([
     loadSectionState(),
@@ -1319,6 +1317,11 @@ function leadingDebounce(fn, delay = SYNC_DEBOUNCE_MS) {
   };
 }
 
+const scheduleStatsRefresh = leadingDebounce(() => {
+  updateStats();
+  renderDetailedStats();
+});
+
 let tabEventSyncBound = false;
 function setupTabEventSync() {
   if (tabEventSyncBound) return;
@@ -1336,8 +1339,13 @@ function setupTabEventSync() {
     if ("discarded" in changeInfo || "title" in changeInfo || "favIconUrl" in changeInfo) {
       scheduleRefresh();
     }
+    // Not covered by the stats listener: statistics can be off, and tabs wake up too
+    if ("discarded" in changeInfo) scheduleStatsRefresh();
   });
-  chrome.tabs.onRemoved.addListener(scheduleRefresh);
+  chrome.tabs.onRemoved.addListener(() => {
+    scheduleRefresh();
+    scheduleStatsRefresh();
+  });
   chrome.tabs.onCreated.addListener(scheduleRefresh);
 
   // Reflect pause changes made elsewhere (expiry from the service worker, another surface).

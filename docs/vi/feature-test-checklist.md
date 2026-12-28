@@ -144,6 +144,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** chỉ tab đã giải phóng.
 - [ ] **Snoozed** chỉ tab/miền đang tạm hoãn.
 - [ ] **Protected** hiển thị tab đã ghim, đang phát âm thanh, có biểu mẫu hoặc thuộc danh sách trắng cùng huy hiệu tương ứng.
+- [ ] Số ĐƯỢC BẢO VỆ ở trên cùng bằng số trên thẻ lọc **Protected**.
 - [ ] Thẻ lọc đang chọn nổi bật rõ ở giao diện tối.
 - [ ] Số đếm trên mỗi chip cập nhật trực tiếp khi tab đổi state.
 
@@ -255,6 +256,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 ## 28. Thống kê
 
 - [ ] Sau khi giải phóng vài tab, phần `Stats` hiển thị đúng tổng hôm nay và từ trước đến nay.
+- [ ] Để mở `Stats` rồi giải phóng tab → số liệu cập nhật mà không cần mở lại cửa sổ bật lên hay bảng bên.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
@@ -284,6 +286,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 - [ ] Options → Toolbar Action → bật `Open in side panel`.
 - [ ] Nhấp biểu tượng trên thanh công cụ → bảng bên mở, cửa sổ nhỏ không mở.
 - [ ] Bố cục bảng bên thích ứng ở chiều rộng 360 px và 480 px.
+- [ ] Khi bảng bên đang mở, giải phóng một tab (nút trong bảng, phím tắt hoặc hẹn giờ) → các số ở trên cùng cập nhật, kể cả khi tắt `Track statistics`.
 - [ ] Bảng bên vẫn mở khi chuyển tab và cửa sổ.
 - [ ] Tắt bảng bên → thanh công cụ trở lại mở cửa sổ nhỏ.
 - [ ] Mọi thao tác (tìm kiếm, lọc, tạm hoãn, lưu phiên, nhập/xuất) hoạt động trong bảng bên.

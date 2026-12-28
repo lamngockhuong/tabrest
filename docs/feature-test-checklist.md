@@ -144,6 +144,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** shows only discarded tabs.
 - [ ] **Snoozed** shows tabs/domains under snooze.
 - [ ] **Protected** shows pinned/audio/form/whitelisted tabs with badge icons.
+- [ ] The PROTECTED number at the top is the same as the number on the **Protected** chip.
 - [ ] The selected chip is clearly highlighted in the dark theme.
 - [ ] Counts on each chip update live as tabs change state.
 
@@ -258,6 +259,7 @@ Configurable at `chrome://extensions/shortcuts`.
 ## 28. Statistics
 
 - [ ] After unloading several tabs, popup `Stats` shows correct today + all-time totals.
+- [ ] Keep `Stats` open and unload tabs → the card updates without reopening the popup or side panel.
 - [ ] "RAM saved" estimate increases.
 - [ ] "Member since" reflects install date.
 - [ ] "Reset stats" zeroes counters and confirms via toast.
@@ -287,6 +289,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 - [ ] Options → Toolbar Action → enable `Open in side panel`.
 - [ ] Click toolbar icon → side panel opens (popup does not).
 - [ ] Side panel layout responsive at 360 px and 480 px wide.
+- [ ] With the panel open, unload a tab (panel button, shortcut or timer) → the numbers at the top update, also with `Track statistics` off.
 - [ ] Side panel stays open while switching tabs and windows.
 - [ ] Disable side panel → toolbar reverts to popup.
 - [ ] All popup interactions (search, filter, snooze, save session, import/export) work in side panel.
