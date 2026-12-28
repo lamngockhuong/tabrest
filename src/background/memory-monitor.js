@@ -10,7 +10,7 @@ import { notifyAutoUnload } from "../shared/utils.js";
 import { ensureFormCheckerInjected } from "./form-injector.js";
 import { isPaused } from "./pause-manager.js";
 import { getSnoozeData, isTabSnoozed } from "./snooze-manager.js";
-import { getLRUSortedTabs } from "./tab-tracker.js";
+import { ensureTabActivityLoaded, getLRUSortedTabs } from "./tab-tracker.js";
 import { discardTab } from "./unload-manager.js";
 
 let lastMemoryInfo = null;
@@ -84,6 +84,7 @@ export async function checkMemoryAndUnload() {
   }
 
   // Get LRU sorted tabs and unload oldest ones
+  await ensureTabActivityLoaded();
   const lruTabs = getLRUSortedTabs();
   let unloadedCount = 0;
 

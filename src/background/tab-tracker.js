@@ -6,12 +6,37 @@ import { getSnoozeData, isTabSnoozed } from "./snooze-manager.js";
 import { discardTab, isUrlBlacklisted, isUrlWhitelisted } from "./unload-manager.js";
 
 // In-memory cache of tab activity: { tabId: lastActiveTimestamp }
-let tabActivity = {};
+const tabActivity = {};
 let saveTimeout = null;
+let loadPromise = null;
+let loaded = false;
+// Tabs closed before the load finished, so the load does not bring them back
+const removedBeforeLoad = new Set();
+
+// Load persisted activity once per service worker start. Chrome can wake the
+// worker for any event without firing onStartup/onInstalled, so everything that
+// reads or saves the map must await this first. Changes made before the load
+// finished win over the stored values.
+export function ensureTabActivityLoaded() {
+  loadPromise ??= getTabActivity()
+    .then((stored) => {
+      for (const [tabId, lastActive] of Object.entries(stored)) {
+        if (tabId in tabActivity || removedBeforeLoad.has(tabId)) continue;
+        tabActivity[tabId] = lastActive;
+      }
+      removedBeforeLoad.clear();
+      loaded = true;
+    })
+    .catch((error) => {
+      loadPromise = null; // Let the next caller retry
+      throw error;
+    });
+  return loadPromise;
+}
 
 // Initialize tab tracker - load persisted data and setup alarm
 export async function initTabTracker() {
-  tabActivity = await getTabActivity();
+  await ensureTabActivityLoaded();
   await setupTabCheckAlarm();
 }
 
@@ -37,6 +62,7 @@ export function updateTabActivity(tabId) {
 // Remove activity entry when tab is closed
 export function removeTabActivity(tabId) {
   delete tabActivity[tabId];
+  if (!loaded) removedBeforeLoad.add(String(tabId));
   debouncedSave();
 }
 
@@ -100,6 +126,8 @@ export async function checkAndUnloadInactiveTabs() {
   // Load snooze data once before loop to avoid N+1 storage reads
   const snoozeData = await getSnoozeData();
 
+  await ensureTabActivityLoaded();
+
   let unloadedCount = 0;
 
   for (const [tabIdStr, lastActive] of Object.entries(tabActivity)) {
@@ -142,7 +170,13 @@ export async function checkAndUnloadInactiveTabs() {
 function debouncedSave() {
   if (saveTimeout) clearTimeout(saveTimeout);
   saveTimeout = setTimeout(async () => {
-    await saveTabActivity(tabActivity);
+    try {
+      // Saving before the load would replace every stored time with a partial map
+      await ensureTabActivityLoaded();
+      await saveTabActivity(tabActivity);
+    } catch (error) {
+      console.warn("[TabRest] Saving tab activity failed:", error);
+    }
   }, 1000);
 }
 

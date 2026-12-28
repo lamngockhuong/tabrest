@@ -23,6 +23,7 @@ vi.mock("../../src/background/snooze-manager.js", () => ({
 }));
 
 vi.mock("../../src/background/tab-tracker.js", () => ({
+  ensureTabActivityLoaded: vi.fn(() => Promise.resolve()),
   getLRUSortedTabs: vi.fn(),
 }));
 
