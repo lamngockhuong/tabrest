@@ -159,15 +159,17 @@ export async function discardTab(tabId, options = {}) {
   }
 }
 
-// Discard the current active tab (switches to adjacent tab first)
+// Discard the current active tab (switches to the nearest loaded tab first)
 export async function discardCurrentTab() {
   const tabs = await queryCurrentWindowTabs();
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab) return false;
 
-  // Switch to adjacent tab first
+  // Activating a discarded tab reloads it, so prefer the nearest loaded tab
+  // (right side first). Fall back to the adjacent tab when all are discarded.
   const currentIndex = tabs.indexOf(activeTab);
-  const nextTab = tabs[currentIndex + 1] || tabs[currentIndex - 1];
+  const candidates = [...tabs.slice(currentIndex + 1), ...tabs.slice(0, currentIndex).reverse()];
+  const nextTab = candidates.find((t) => !t.discarded) || candidates[0];
 
   if (nextTab) {
     await chrome.tabs.update(nextTab.id, { active: true });
