@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "No se puede descargar la pestaña activa"
   },
+  "cannotUnloadPinned": {
+    "message": "No se descargó: la pestaña está fijada"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "No se descargó: el sitio está en la lista blanca"
+  },
+  "cannotUnloadAudio": {
+    "message": "No se descargó: la pestaña está reproduciendo audio"
+  },
+  "cannotUnloadForm": {
+    "message": "No se descargó: la pestaña tiene datos de formulario sin guardar"
+  },
   "failedToSave": {
     "message": "Error al guardar"
   },

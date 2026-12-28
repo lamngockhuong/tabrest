@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "无法释放当前活动标签页"
   },
+  "cannotUnloadPinned": {
+    "message": "未释放：标签页已固定"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "未释放：网站在白名单中"
+  },
+  "cannotUnloadAudio": {
+    "message": "未释放：标签页正在播放音频"
+  },
+  "cannotUnloadForm": {
+    "message": "未释放：标签页含未保存的表单数据"
+  },
   "failedToSave": {
     "message": "保存失败"
   },

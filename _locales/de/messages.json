@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "Aktiver Tab kann nicht entladen werden"
   },
+  "cannotUnloadPinned": {
+    "message": "Nicht entladen: Tab ist angeheftet"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Nicht entladen: Website steht auf der Whitelist"
+  },
+  "cannotUnloadAudio": {
+    "message": "Nicht entladen: Tab spielt Audio ab"
+  },
+  "cannotUnloadForm": {
+    "message": "Nicht entladen: Tab enthält ungespeicherte Formulardaten"
+  },
   "failedToSave": {
     "message": "Speichern fehlgeschlagen"
   },

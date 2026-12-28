@@ -181,6 +181,22 @@
     "message": "Cannot unload active tab",
     "description": "Toast message when trying to unload the current active tab"
   },
+  "cannotUnloadPinned": {
+    "message": "Not unloaded: tab is pinned",
+    "description": "Toast or notification when Unload Current keeps a protected tab"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Not unloaded: site is whitelisted",
+    "description": "Toast or notification when Unload Current keeps a protected tab"
+  },
+  "cannotUnloadAudio": {
+    "message": "Not unloaded: tab is playing audio",
+    "description": "Toast or notification when Unload Current keeps a protected tab"
+  },
+  "cannotUnloadForm": {
+    "message": "Not unloaded: tab has unsaved form data",
+    "description": "Toast or notification when Unload Current keeps a protected tab"
+  },
   "failedToSave": {
     "message": "Failed to save",
     "description": "Toast message when session save fails"

@@ -159,11 +159,23 @@ export async function discardTab(tabId, options = {}) {
   }
 }
 
-// Discard the current active tab (switches to the nearest loaded tab first)
+/**
+ * Discard the current active tab (switches to the nearest loaded tab first).
+ * A protected tab stays active and loaded, and the reason is returned.
+ * @returns {Promise<{unloaded: boolean, reason?: "pinned"|"whitelist"|"audio"|"form", title?: string}>}
+ */
 export async function discardCurrentTab() {
   const tabs = await queryCurrentWindowTabs();
   const activeTab = tabs.find((t) => t.active);
-  if (!activeTab) return false;
+  if (!activeTab) return { unloaded: false };
+
+  // Check before switching, so a refused unload never moves the user away
+  const settings = await getSettings();
+  const protection =
+    passesStaticGates(activeTab, settings) ?? (await shouldProtectTab(activeTab, settings));
+  if (protection.protected) {
+    return { unloaded: false, reason: protection.reason, title: activeTab.title };
+  }
 
   // Activating a discarded tab reloads it, so prefer the nearest loaded tab
   // (right side first). Fall back to the adjacent tab when all are discarded.
@@ -173,9 +185,9 @@ export async function discardCurrentTab() {
 
   if (nextTab) {
     await chrome.tabs.update(nextTab.id, { active: true });
-    return await discardTab(activeTab.id);
+    return { unloaded: await discardTab(activeTab.id, { settings }) };
   }
-  return false;
+  return { unloaded: false };
 }
 
 // Discard all tabs to the right of current tab

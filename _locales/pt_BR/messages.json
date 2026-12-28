@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "Não é possível descarregar a aba ativa"
   },
+  "cannotUnloadPinned": {
+    "message": "Não descarregada: a aba está fixada"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Não descarregada: o site está na lista branca"
+  },
+  "cannotUnloadAudio": {
+    "message": "Não descarregada: a aba está reproduzindo áudio"
+  },
+  "cannotUnloadForm": {
+    "message": "Não descarregada: a aba tem dados de formulário não salvos"
+  },
   "failedToSave": {
     "message": "Falha ao salvar"
   },

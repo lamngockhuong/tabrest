@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "Impossible de décharger l'onglet actif"
   },
+  "cannotUnloadPinned": {
+    "message": "Non déchargé : l'onglet est épinglé"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "Non déchargé : le site est sur la liste blanche"
+  },
+  "cannotUnloadAudio": {
+    "message": "Non déchargé : l'onglet lit de l'audio"
+  },
+  "cannotUnloadForm": {
+    "message": "Non déchargé : l'onglet contient un formulaire non enregistré"
+  },
   "failedToSave": {
     "message": "Echec de l'enregistrement"
   },

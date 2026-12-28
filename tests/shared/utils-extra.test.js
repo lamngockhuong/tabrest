@@ -5,6 +5,7 @@ import {
   faviconUrlFor,
   isSafeHttpUrl,
   notifyAutoUnload,
+  notifyUnloadBlocked,
   unwrapHostname,
 } from "../../src/shared/utils.js";
 
@@ -197,5 +198,21 @@ describe("notifyAutoUnload", () => {
     notifyAutoUnload(undefined, "timer", "detail");
     const [, opts] = chrome.notifications.create.mock.calls[0];
     expect(opts.message.startsWith("Tab")).toBe(true);
+  });
+});
+
+describe("notifyUnloadBlocked", () => {
+  it.each([
+    ["pinned", "cannotUnloadPinned"],
+    ["whitelist", "cannotUnloadWhitelist"],
+    ["audio", "cannotUnloadAudio"],
+    ["form", "cannotUnloadForm"],
+  ])("shows the localized %s reason with the tab title", (reason, key) => {
+    chrome.i18n.getMessage.mockImplementationOnce((k) => `localized ${k}`);
+    notifyUnloadBlocked("My Tab", reason);
+
+    const [, opts] = chrome.notifications.create.mock.calls[0];
+    expect(opts.title).toBe(`localized ${key}`);
+    expect(opts.message).toBe("My Tab");
   });
 });

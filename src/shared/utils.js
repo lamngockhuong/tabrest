@@ -1,3 +1,6 @@
+import { UNLOAD_BLOCKED_MESSAGE_KEYS } from "./constants.js";
+import { t } from "./i18n.js";
+
 export function getBrowserInfo() {
   const ua = navigator.userAgent;
 
@@ -174,12 +177,11 @@ export function formatBytes(bytes) {
 
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Show notification for auto-unloaded tab
-export function notifyAutoUnload(tabTitle, reason, detail) {
-  const title = reason === "timer" ? "💤 Tab unloaded (Timer)" : "💤 Tab unloaded (RAM)";
-  const shortTitle = tabTitle?.slice(0, 40) || "Tab";
-  const message = `${shortTitle}${tabTitle?.length > 40 ? "..." : ""} - ${detail}`;
+function shortenTabTitle(tabTitle) {
+  return `${tabTitle?.slice(0, 40) || "Tab"}${tabTitle?.length > 40 ? "..." : ""}`;
+}
 
+function showNotification(title, message) {
   chrome.notifications.create(`tabrest-${Date.now()}`, {
     type: "basic",
     iconUrl: chrome.runtime.getURL("icons/icon-48.png"),
@@ -187,4 +189,15 @@ export function notifyAutoUnload(tabTitle, reason, detail) {
     message,
     silent: true,
   });
+}
+
+// Show notification for auto-unloaded tab
+export function notifyAutoUnload(tabTitle, reason, detail) {
+  const title = reason === "timer" ? "💤 Tab unloaded (Timer)" : "💤 Tab unloaded (RAM)";
+  showNotification(title, `${shortenTabTitle(tabTitle)} - ${detail}`);
+}
+
+// Tell the user why a protected tab was not unloaded, for actions without a popup
+export function notifyUnloadBlocked(tabTitle, reason) {
+  showNotification(t(UNLOAD_BLOCKED_MESSAGE_KEYS[reason]), shortenTabTitle(tabTitle));
 }

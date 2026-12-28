@@ -3,6 +3,7 @@ import {
   REPORT_REASONS,
   REPORTER_COMMANDS,
   SETTINGS_DEFAULTS,
+  UNLOAD_BLOCKED_MESSAGE_KEYS,
 } from "../shared/constants.js";
 import { sanitizeString } from "../shared/error-reporter.js";
 import { localizeHtml, t } from "../shared/i18n.js";
@@ -941,7 +942,8 @@ function setupEventListeners() {
   const handleUnloadAction = async (command, data = {}) => {
     const result = await sendCommand(command, data);
     if (command === "unload-current") {
-      showToast(result ? t("tabUnloaded") : t("cannotUnloadActive"));
+      const blockedKey = UNLOAD_BLOCKED_MESSAGE_KEYS[result?.reason] ?? "cannotUnloadActive";
+      showToast(t(result?.unloaded ? "tabUnloaded" : blockedKey));
     } else {
       showToast(t("tabsUnloaded", [result || 0]));
     }

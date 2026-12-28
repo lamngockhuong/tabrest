@@ -208,3 +208,11 @@ export const REPORT_REASONS = Object.freeze({
 // US-region ingest endpoint.
 export const SENTRY_DSN =
   "https://2b6ab992bad3bb998e5026532fabccb3@o4511298350612480.ingest.us.sentry.io/4511298353496064";
+
+// i18n keys telling why Unload Current left a protected tab loaded, by protection reason
+export const UNLOAD_BLOCKED_MESSAGE_KEYS = {
+  pinned: "cannotUnloadPinned",
+  whitelist: "cannotUnloadWhitelist",
+  audio: "cannotUnloadAudio",
+  form: "cannotUnloadForm",
+};

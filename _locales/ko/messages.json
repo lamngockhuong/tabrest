@@ -137,6 +137,18 @@
   "cannotUnloadActive": {
     "message": "활성 탭은 언로드할 수 없습니다"
   },
+  "cannotUnloadPinned": {
+    "message": "언로드하지 않음: 고정된 탭입니다"
+  },
+  "cannotUnloadWhitelist": {
+    "message": "언로드하지 않음: 허용 목록에 있는 사이트입니다"
+  },
+  "cannotUnloadAudio": {
+    "message": "언로드하지 않음: 탭에서 오디오를 재생 중입니다"
+  },
+  "cannotUnloadForm": {
+    "message": "언로드하지 않음: 저장되지 않은 양식 데이터가 있습니다"
+  },
   "failedToSave": {
     "message": "저장에 실패했습니다"
   },

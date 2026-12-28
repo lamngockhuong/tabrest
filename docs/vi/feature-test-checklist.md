@@ -92,6 +92,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 
 - [ ] **Unload Current** → giải phóng tab đang mở; cửa sổ đóng; tab có tiền tố.
 - [ ] **Unload Current** khi tab bên cạnh đã được giải phóng → Chrome chuyển sang tab còn hoạt động gần nhất bên phải, nếu bên phải không có thì bên trái; tab đã giải phóng không bị đánh thức. Nếu mọi tab khác đều đã giải phóng, tab liền kề được tải lại. Thử lại với hai cửa sổ: chỉ cửa sổ hiện tại thay đổi.
+- [ ] **Unload Current** với tab đang ghim, nằm trong danh sách trắng, đang phát âm thanh hoặc có biểu mẫu chưa lưu (khi bật bảo vệ tương ứng) → vẫn ở lại tab đó, tab không bị giải phóng và có báo lý do: toast trong popup, thông báo hệ thống với phím tắt, menu chuột phải (trang và biểu tượng) và khi bấm biểu tượng.
 - [ ] **Unload Others** → mọi tab khác đang hoạt động đều được giải phóng.
 - [ ] **More Actions → Unload Right** → chỉ tab bên phải tab đang mở được giải phóng.
 - [ ] **More Actions → Unload Left** → chỉ tab bên trái.
