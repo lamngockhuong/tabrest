@@ -202,6 +202,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Show suspend warning` ON; delay = 3000 ms.
 - [ ] Open a tab and let it become eligible for auto-unload.
 - [ ] Toast appears in-page 3 s before the discard fires.
+- [ ] Switch to a long, scrolled page while the toast shows → it is fixed at the top right of the window.
 - [ ] Switching to the tab cancels the discard.
 - [ ] Starting audio/video, modifying a form, or snoozing within the 3 s also cancels.
 - [ ] Toggle OFF → no toast; tab discards silently.

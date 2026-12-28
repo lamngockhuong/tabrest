@@ -201,6 +201,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Bật `Show suspend warning`; thời gian chờ = 3000 ms.
 - [ ] Mở một tab và để nó đủ điều kiện tự động giải phóng.
 - [ ] Thông báo xuất hiện trong trang 3 giây trước khi giải phóng.
+- [ ] Chuyển sang một trang dài đã cuộn khi thông báo đang hiện → thông báo cố định ở góc trên bên phải cửa sổ.
 - [ ] Chuyển sang tab → hủy giải phóng.
 - [ ] Phát âm thanh/hình ảnh, sửa biểu mẫu hoặc tạm hoãn trong 3 giây cũng hủy giải phóng.
 - [ ] Tắt cài đặt → không có thông báo; tab được giải phóng im lặng.
