@@ -120,7 +120,7 @@ Configurable at `chrome://extensions/shortcuts`.
 ## 12. Context Menu
 
 - [ ] Right-click on any page → TabRest submenu visible.
-- [ ] "Unload Current", "Unload Others", "Unload Right" and "Unload Left" work.
+- [ ] "Unload Current", "Unload Others", "Unload tabs to right" and "Unload tabs to left" work.
 - [ ] "Snooze Tab (30 min)", "Snooze Tab (1 hour)" and "Snooze Site (1 hour)" entries fire correctly.
 - [ ] Right-click on a link → "Open Link in Suspended Tab" creates a discarded tab.
 - [ ] Right-click the TabRest toolbar icon → "Unload Current", "Unload Others" and "Never unload" are listed and work.

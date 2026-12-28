@@ -120,7 +120,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 ## 12. Menu chuột phải
 
 - [ ] Nhấp chuột phải trên trang bất kỳ → trình đơn con TabRest hiện ra.
-- [ ] `Unload Current`, `Unload Others`, `Unload Right` và `Unload Left` hoạt động.
+- [ ] `Unload Current`, `Unload Others`, `Unload tabs to right` và `Unload tabs to left` hoạt động.
 - [ ] Các lệnh `Snooze Tab (30 min)`, `Snooze Tab (1 hour)` và `Snooze Site (1 hour)` hoạt động.
 - [ ] Nhấp chuột phải vào liên kết → `Open Link in Suspended Tab` tạo tab đã giải phóng.
 - [ ] Nhấp chuột phải vào biểu tượng TabRest trên thanh công cụ → có `Unload Current`, `Unload Others`, `Never unload` và cả ba đều hoạt động.
