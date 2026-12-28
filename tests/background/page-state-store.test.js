@@ -133,6 +133,17 @@ describe("page-state-store: YouTube timestamps", () => {
     expect(Object.keys(store[YOUTUBE_TIMESTAMPS_KEY])).toEqual(["new"]);
   });
 
+  it("removes an entry older than the max age instead of handing it back", async () => {
+    const savedAt = Date.now() - YOUTUBE_TIMESTAMP_MAX_AGE_MS;
+    store[YOUTUBE_TIMESTAMPS_KEY] = {
+      old: { timestamp: 95, duration: 600, savedAt: savedAt - 1 },
+      recent: { timestamp: 95, duration: 600, savedAt: savedAt + 60_000 },
+    };
+    expect(await takeYouTubeTimestamp(watch("old"))).toBeNull();
+    expect(Object.keys(store[YOUTUBE_TIMESTAMPS_KEY])).toEqual(["recent"]);
+    expect(await takeYouTubeTimestamp(watch("recent"))).toEqual({ timestamp: 95, duration: 600 });
+  });
+
   it("youTubeVideoId reads only the v parameter", () => {
     expect(youTubeVideoId(watch("dQw4w9WgXcQ"))).toBe("dQw4w9WgXcQ");
     expect(youTubeVideoId("not a url")).toBeNull();
