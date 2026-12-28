@@ -2,7 +2,7 @@
 
 Periodic manual QA checklist covering every user-visible feature. Run before each release, after major refactors, or whenever Chrome updates the extension APIs.
 
-- **Scope:** v0.0.4 (Sprint 1–3 complete)
+- **Scope:** v0.9.2
 - **Estimated time:** 60–90 minutes for a full pass
 - **Browser:** Chrome (or Chromium-based) latest stable
 - **Locale coverage:** Verify both `en` and `vi` for any UI string changes
@@ -47,7 +47,7 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 
 ## 3. Auto-Unload - Per-Tab JS Heap Limit
 
-- [ ] Set `Per-tab JS heap limit` = 100 MB (Options).
+- [ ] Set `Per-tab JS heap limit` = 100 MB (Options). Keep `Memory threshold` on: until [#170](https://github.com/lamngockhuong/tabrest/issues/170) is fixed, the limit is not checked when the threshold is Disabled.
 - [ ] If the form-checker host permission was previously granted, `chrome.scripting` injects the heap reporter; otherwise verify the recovery banner appears in the popup.
 - [ ] Open a heavy site (e.g., Figma, large Google Sheet) and wait > 30s.
 - [ ] Tab discards once heap > 100 MB.
@@ -83,24 +83,27 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 
 ## 8. Power Mode
 
-- [ ] Switch to **Battery saver**: aggressive thresholds; longer delays.
+- [ ] Switch to **Battery saver**: 0.5x delay, memory threshold 10 points lower, so tabs unload sooner.
 - [ ] Switch to **Normal**: defaults applied.
-- [ ] Switch to **Performance**: shortest intervals, highest priority discard.
-- [ ] After each switch, verify alarm period changes (DevTools `chrome.alarms.getAll`).
+- [ ] Switch to **Performance**: 2x delay, memory threshold 10 points higher, so tabs unload later.
+- [ ] With a 5 min delay, an inactive tab unloads after about 2.5 min in Battery saver and 10 min in Performance. The alarm periods stay the same (1 min for tabs, 30 s for memory).
 
 ## 9. Manual Controls - Popup Buttons
 
 - [ ] **Unload Current** → discards focused tab; popup closes; tab shows prefix.
+- [ ] **Unload Current** with a sleeping tab next to it → Chrome switches to the nearest loaded tab (right side first) and the sleeping tab stays asleep. Repeat with two windows open: only the current window changes.
 - [ ] **Unload Others** → all tabs except active discard.
 - [ ] **More Actions → Unload Right** → only tabs to right of active discard.
 - [ ] **More Actions → Unload Left** → only tabs to left.
-- [ ] **More Actions → Close Duplicates** → in a window with 3+ duplicate URLs, the oldest is kept and the rest close.
+- [ ] **More Actions → Close Duplicates** → in a window with 3+ duplicate URLs, one tab is kept: a pinned one first, then the active one, then the leftmost. Other pinned duplicates stay open too.
 - [ ] Per-tab "Unload" icon in tab list discards only that row.
+- [ ] **Copy tab list** icon → title and URL of every tab in the window are on the clipboard; toast shown.
 
 ## 10. Keyboard Shortcuts
 
 Configurable at `chrome://extensions/shortcuts`.
 
+- [ ] Fresh profile → all four commands have a key assigned (Chrome drops a suggested key it already uses itself).
 - [ ] `Alt+Shift+D` - unload current tab.
 - [ ] `Alt+Shift+O` - unload other tabs.
 - [ ] `Alt+Shift+→` - unload tabs to the right.
@@ -117,10 +120,11 @@ Configurable at `chrome://extensions/shortcuts`.
 ## 12. Context Menu
 
 - [ ] Right-click on any page → TabRest submenu visible.
-- [ ] "Unload this tab" works.
-- [ ] "Add domain to whitelist" adds the page's hostname (incl. localhost or IP).
-- [ ] "Snooze this tab (1h)" + "Snooze this site (1h)" entries fire correctly.
-- [ ] Right-click on a link → "Open link in suspended state" creates a discarded tab.
+- [ ] "Unload Current", "Unload Others", "Unload Right" and "Unload Left" work.
+- [ ] "Snooze Tab (30 min)", "Snooze Tab (1 hour)" and "Snooze Site (1 hour)" entries fire correctly.
+- [ ] Right-click on a link → "Open Link in Suspended Tab" creates a discarded tab.
+- [ ] Right-click the TabRest toolbar icon → "Unload Current", "Unload Others" and "Never unload" are listed and work.
+- [ ] "Never unload" (toolbar icon menu only) adds the page's hostname to the whitelist (incl. localhost or IP).
 
 ## 13. Tab Search
 - [ ] Click search toggle in popup → input appears, focused.
@@ -151,7 +155,9 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Add `::1` (IPv6) → protected.
 - [ ] Invalid entry (e.g., `http://`) → input shows error, not saved.
 - [ ] Remove an entry → next auto-unload may discard that domain.
-- [ ] Context menu "Add to whitelist" on a localhost or IP tab works end-to-end.
+- [ ] Toolbar icon menu "Never unload" on a localhost or IP tab works end-to-end.
+- [ ] Popup site bar shows the current site; its button adds the site to the whitelist, and clicking again removes it.
+- [ ] With Options open, whitelist a site from the popup, then change any setting in Options → the site stays in the whitelist.
 - [ ] Add a domain that already exists in blacklist → toast shows conflict message, not added.
 
 ## 17. Blacklist
@@ -171,7 +177,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Tab with unsaved form on a React/contenteditable editor (e.g., GitHub issue body) → after typing, popup row shows "Form" badge (eager-injection captures keystrokes).
 - [ ] Whitelisted tab that is also pinned/audio/form → popup shows the more specific badge (pin/audio/form), not "safe" - whitelist is the lowest-priority reason.
 - [ ] Disable a protection → matching tabs become eligible.
-- [ ] **Force unload** (per-tab menu in popup) overrides all protections.
+- [ ] **Force unload** (moon icon on the popup row) overrides all protections.
 
 ## 19. Optional Host Permissions + Form Injector
 - [ ] On a fresh install, host permissions NOT granted by default.
@@ -202,7 +208,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Save YouTube timestamp` ON.
 - [ ] Play a YouTube video to 1:00 then unload the tab.
 - [ ] Reload the discarded tab → playback resumes ≥ 0:55.
-- [ ] Visit > 7 days later → cache expired (manual: edit `chrome.storage.sync` to confirm).
+- [ ] Visit > 7 days later → cache expired (manual: set `savedAt` back in `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Scroll Position Restore
 
@@ -225,6 +231,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Badge count = number of discarded tabs (toggle `Show badge count`).
 - [ ] Discarded tab title prefix shows configured glyph (default `💤`); custom glyph (max 4 chars) saves and applies after the host permission prompt.
 - [ ] Toggle prefix OFF → titles unchanged on next discard.
+- [ ] Toggle `Mark unloaded tabs with a favicon ring` ON → the favicon of an unloaded tab gets a dashed ring; OFF → no ring on next discard.
 - [ ] Popup header RAM percentage updates every ~5 s.
 
 ## 26. Memory Estimate Tooltip
@@ -244,6 +251,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] "RAM saved" estimate increases.
 - [ ] "Member since" reflects install date.
 - [ ] "Reset stats" zeroes counters and confirms via toast.
+- [ ] Review prompt appears in the popup after 10 unloaded tabs in total, and stops after two dismissals or after "Leave a review".
 
 ## 29. Sessions
 
@@ -251,7 +259,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Close all tabs.
 - [ ] Restore "test-1" → exact tab list reopens (URLs match, order preserved).
 - [ ] Delete "test-1" → entry disappears.
-- [ ] 100+ saved sessions paginate or scroll without breaking the popup layout.
+- [ ] With 20 saved sessions the popup layout holds; saving one more is refused with a message.
 
 ## 30. Import / Export
 
@@ -325,13 +333,14 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 
 - [ ] Sign in to Chrome with a sync-enabled account.
 - [ ] Modify settings on Profile A; on Profile B (signed in same account) verify sync within ~1 min.
-- [ ] Sessions and whitelist propagate across devices (sessions stored in `chrome.storage.sync`).
-- [ ] Tab activity stays per-device (`chrome.storage.local`).
+- [ ] Settings, including the whitelist and blacklist, propagate across devices (`chrome.storage.sync`).
+- [ ] Sessions, statistics, snoozes and tab activity stay per-device (`chrome.storage.local`).
 
 ## 39. Service Worker Resilience
 
-- [ ] In DevTools → Application → Service Workers → click "Stop" to terminate the worker.
-- [ ] Wait > 30s. Open a tab, then idle.
+- [ ] Set `Memory threshold` = Disabled first; its 30 s alarm keeps the worker alive and can hide problems.
+- [ ] Open a few tabs, then stop the worker at `chrome://serviceworker-internals` (or close its DevTools and wait > 30 s for Chrome to stop it).
+- [ ] Leave the tabs alone until the delay has passed.
 - [ ] Worker auto-wakes via `chrome.alarms`; auto-unload still fires.
 - [ ] Long sessions (≥ 4 h) do not leak memory (`chrome://serviceworker-internals` shows stable heap).
 
