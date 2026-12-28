@@ -84,7 +84,7 @@
 
 | Pintasan      | Tindakan                        |
 | ------------- | ------------------------------- |
-| `Alt+Shift+D` | Membongkar tab saat ini         |
+| `Alt+Shift+U` | Membongkar tab saat ini         |
 | `Alt+Shift+O` | Membongkar tab lainnya          |
 | `Alt+Shift+→` | Membongkar tab di sebelah kanan |
 | `Alt+Shift+←` | Membongkar tab di sebelah kiri  |

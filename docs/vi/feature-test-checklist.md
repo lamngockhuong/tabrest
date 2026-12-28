@@ -104,7 +104,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 Cấu hình tại `chrome://extensions/shortcuts`.
 
 - [ ] Hồ sơ mới → cả bốn lệnh đều được gán phím (Chrome bỏ phím gợi ý mà chính nó đang dùng).
-- [ ] `Alt+Shift+D` - giải phóng tab hiện tại.
+- [ ] `Alt+Shift+U` - giải phóng tab hiện tại.
 - [ ] `Alt+Shift+O` - giải phóng các tab khác.
 - [ ] `Alt+Shift+→` - giải phóng tab bên phải.
 - [ ] `Alt+Shift+←` - giải phóng tab bên trái.

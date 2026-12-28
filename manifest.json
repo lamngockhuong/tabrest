@@ -43,7 +43,7 @@
   "commands": {
     "unload-current": {
       "suggested_key": {
-        "default": "Alt+Shift+D"
+        "default": "Alt+Shift+U"
       },
       "description": "Unload current tab"
     },

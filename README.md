@@ -84,7 +84,7 @@
 
 | Shortcut      | Action                   |
 | ------------- | ------------------------ |
-| `Alt+Shift+D` | Unload current tab       |
+| `Alt+Shift+U` | Unload current tab       |
 | `Alt+Shift+O` | Unload other tabs        |
 | `Alt+Shift+→` | Unload tabs to the right |
 | `Alt+Shift+←` | Unload tabs to the left  |

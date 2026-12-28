@@ -74,7 +74,7 @@ TabRest tự động giải phóng tab trình duyệt không hoạt động đ�
 • Bỏ qua khi ngoại tuyến - không giải phóng tab lúc mất mạng
 
 ⌨️ Điều khiển thủ công và phím tắt
-• Giải phóng tab hiện tại: Alt+Shift+D
+• Giải phóng tab hiện tại: Alt+Shift+U
 • Giải phóng các tab khác: Alt+Shift+O
 • Giải phóng tab bên phải: Alt+Shift+Right
 • Giải phóng tab bên trái: Alt+Shift+Left
@@ -320,7 +320,7 @@ Cách chụp 5 ảnh cần thiết cho trang Chrome Web Store.
 
 1. Tạo ảnh 1280x800 với nền chuyển sắc màu chàm (tái sử dụng SVG `promo-banner`)
 2. Vẽ 4 cụm phím:
-   - `Alt + Shift + D` -> Giải phóng tab hiện tại
+   - `Alt + Shift + U` -> Giải phóng tab hiện tại
    - `Alt + Shift + O` -> Giải phóng các tab khác
    - `Alt + Shift + Right` -> Giải phóng tab bên phải
    - `Alt + Shift + Left` -> Giải phóng tab bên trái

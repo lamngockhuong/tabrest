@@ -84,7 +84,7 @@
 
 | Atalho        | Ação                        |
 | ------------- | --------------------------- |
-| `Alt+Shift+D` | Descarregar a aba atual     |
+| `Alt+Shift+U` | Descarregar a aba atual     |
 | `Alt+Shift+O` | Descarregar outras abas     |
 | `Alt+Shift+→` | Descarregar abas à direita  |
 | `Alt+Shift+←` | Descarregar abas à esquerda |

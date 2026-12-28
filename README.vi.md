@@ -84,7 +84,7 @@
 
 | Phím tắt      | Hành động              |
 | ------------- | ---------------------- |
-| `Alt+Shift+D` | Giải phóng tab hiện tại |
+| `Alt+Shift+U` | Giải phóng tab hiện tại |
 | `Alt+Shift+O` | Giải phóng các tab khác |
 | `Alt+Shift+→` | Giải phóng tab bên phải |
 | `Alt+Shift+←` | Giải phóng tab bên trái |

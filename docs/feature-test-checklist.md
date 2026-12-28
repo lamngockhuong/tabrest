@@ -104,7 +104,7 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 Configurable at `chrome://extensions/shortcuts`.
 
 - [ ] Fresh profile → all four commands have a key assigned (Chrome drops a suggested key it already uses itself).
-- [ ] `Alt+Shift+D` - unload current tab.
+- [ ] `Alt+Shift+U` - unload current tab.
 - [ ] `Alt+Shift+O` - unload other tabs.
 - [ ] `Alt+Shift+→` - unload tabs to the right.
 - [ ] `Alt+Shift+←` - unload tabs to the left.

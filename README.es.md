@@ -84,7 +84,7 @@
 
 | Atajo         | Acción                            |
 | ------------- | --------------------------------- |
-| `Alt+Shift+D` | Descargar la pestaña actual       |
+| `Alt+Shift+U` | Descargar la pestaña actual       |
 | `Alt+Shift+O` | Descargar las otras pestañas      |
 | `Alt+Shift+→` | Descargar pestañas a la derecha   |
 | `Alt+Shift+←` | Descargar pestañas a la izquierda |

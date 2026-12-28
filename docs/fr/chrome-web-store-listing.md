@@ -49,7 +49,7 @@ TabRest décharge automatiquement les onglets de navigateur inactifs pour libér
 • Ignorer hors connexion - ne pas décharger les onglets en l'absence de réseau
 
 ⌨️ Contrôles manuels et raccourcis clavier
-• Décharger l'onglet actuel : Alt+Shift+D
+• Décharger l'onglet actuel : Alt+Shift+U
 • Décharger les autres onglets : Alt+Shift+O
 • Décharger les onglets à droite : Alt+Shift+Right
 • Décharger les onglets à gauche : Alt+Shift+Left
