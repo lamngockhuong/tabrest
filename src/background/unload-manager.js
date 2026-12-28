@@ -57,14 +57,29 @@ async function shouldProtectTab(tab, settings) {
   return { protected: false };
 }
 
+// Starts watching whether the user opens a tab. The returned function stops the
+// watch and tells if they did, also when they have left the tab again.
+function watchTabOpened(tabId) {
+  let opened = false;
+  const onActivated = (activeInfo) => {
+    if (activeInfo.tabId === tabId) opened = true;
+  };
+  chrome.tabs.onActivated.addListener(onActivated);
+  return () => {
+    chrome.tabs.onActivated.removeListener(onActivated);
+    return opened;
+  };
+}
+
 // Discard a single tab by ID
 // @param {number} tabId - Tab ID to discard
-// @param {object} options - { settings, force, auto }
+// @param {object} options - { settings, force, auto, onProtected }
 //   - settings: Pre-fetched settings to avoid refetching in batch
 //   - force: Bypass protection checks (for user-initiated unloads)
 //   - auto: From alarm/memory-monitor - eligible for warning toast + recheck window
+//   - onProtected: Called with the reason when protection refuses the unload up front (not after the toast)
 export async function discardTab(tabId, options = {}) {
-  const { settings: providedSettings = null, force = false, auto = false } = options;
+  const { settings: providedSettings = null, force = false, auto = false, onProtected } = options;
 
   try {
     const tab = await chrome.tabs.get(tabId);
@@ -76,9 +91,12 @@ export async function discardTab(tabId, options = {}) {
 
     // Skip protection checks if force unload
     if (!force) {
-      if (passesStaticGates(tab, settings)) return false;
-      const protection = await shouldProtectTab(tab, settings);
-      if (protection.protected) return false;
+      const protection =
+        passesStaticGates(tab, settings) ?? (await shouldProtectTab(tab, settings));
+      if (protection.protected) {
+        onProtected?.(protection.reason);
+        return false;
+      }
     }
 
     // Sweeps snapshot pause/snooze once, then discard tabs one by one. Check
@@ -92,8 +110,11 @@ export async function discardTab(tabId, options = {}) {
       const message =
         chrome.i18n.getMessage("suspendWarningMessage") ||
         "TabRest will suspend this tab to free memory…";
+      const stopWatching = watchTabOpened(tabId);
       await injectSuspendWarning(tabId, settings.suspendWarningDelayMs, message);
       await delay(settings.suspendWarningDelayMs);
+      // The user just used the tab, even if they are on another one by now
+      if (stopWatching()) return false;
 
       const refreshed = await chrome.tabs.get(tabId).catch(() => null);
       if (!refreshed || refreshed.active || refreshed.discarded) return false;
@@ -161,13 +182,14 @@ export async function discardTab(tabId, options = {}) {
 
 /**
  * Discard the current active tab (switches to the nearest loaded tab first).
- * A protected tab stays active and loaded, and the reason is returned.
+ * A protected tab stays loaded and the user stays on it, or is taken back to it if
+ * the protection only shows after the switch. The reason is returned, with
+ * `tabSwitched` when the user or this function switched tabs in the meantime.
  * @param {number} [windowId] - Window to act in; Chrome's current window when omitted
- * @returns {Promise<{unloaded: boolean, reason?: "pinned"|"whitelist"|"audio"|"form", title?: string}>}
+ * @returns {Promise<{unloaded: boolean, reason?: "pinned"|"whitelist"|"audio"|"form", title?: string, tabSwitched?: true}>}
  */
 export async function discardCurrentTab(windowId) {
-  const tabs = await queryCurrentWindowTabs({}, windowId);
-  const activeTab = tabs.find((t) => t.active);
+  const activeTab = (await queryCurrentWindowTabs({}, windowId)).find((t) => t.active);
   if (!activeTab) return { unloaded: false };
 
   // Check before switching, so a refused unload never moves the user away
@@ -178,17 +200,47 @@ export async function discardCurrentTab(windowId) {
     return { unloaded: false, reason: protection.reason, title: activeTab.title };
   }
 
-  // Activating a discarded tab reloads it, so prefer the nearest loaded tab
-  // (right side first). Fall back to the adjacent tab when all are discarded.
-  const currentIndex = tabs.indexOf(activeTab);
-  const candidates = [...tabs.slice(currentIndex + 1), ...tabs.slice(0, currentIndex).reverse()];
-  const nextTab = candidates.find((t) => !t.discarded) || candidates[0];
+  // The form check takes time: the user may have switched, closed or moved tabs since
+  const tabs = await queryCurrentWindowTabs({}, activeTab.windowId);
+  const currentIndex = tabs.findIndex((t) => t.id === activeTab.id);
+  if (currentIndex === -1) return { unloaded: false };
 
-  if (nextTab) {
+  // Move the user only if they are still on the tab
+  let nextTab = null;
+  if (tabs[currentIndex].active) {
+    // Activating a discarded tab reloads it, so prefer the nearest loaded tab
+    // (right side first). Fall back to the adjacent tab when all are discarded.
+    const candidates = [...tabs.slice(currentIndex + 1), ...tabs.slice(0, currentIndex).reverse()];
+    nextTab = candidates.find((t) => !t.discarded) || candidates[0];
+    if (!nextTab) return { unloaded: false };
     await chrome.tabs.update(nextTab.id, { active: true });
-    return { unloaded: await discardTab(activeTab.id, { settings }) };
   }
-  return { unloaded: false };
+
+  let reason;
+  const unloaded = await discardTab(activeTab.id, {
+    settings,
+    onProtected: (protectedBy) => {
+      reason = protectedBy;
+    },
+  });
+  if (unloaded) return { unloaded };
+
+  if (nextTab) await returnToTab(activeTab.id, nextTab.id);
+  return reason ? { unloaded, reason, title: activeTab.title, tabSwitched: true } : { unloaded };
+}
+
+// Take the user back to a tab after an unload that did not happen, unless they
+// have moved on from the tab they were switched to or closed the first one. A tab
+// that is unloaded after all (only its stats failed to save) must not be woken.
+async function returnToTab(tabId, switchedToId) {
+  try {
+    const [tab, switchedTo] = await Promise.all(
+      [tabId, switchedToId].map((id) => chrome.tabs.get(id)),
+    );
+    if (switchedTo.active && !tab.discarded) await chrome.tabs.update(tabId, { active: true });
+  } catch {
+    // One of the two tabs is closed
+  }
 }
 
 // Discard all tabs to the right of current tab

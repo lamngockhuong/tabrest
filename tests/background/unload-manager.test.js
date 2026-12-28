@@ -508,6 +508,156 @@ describe("unload-manager", () => {
     });
   });
 
+  describe("discardCurrentTab while the form check runs", () => {
+    const settings = { ...baseSettings, protectFormTabs: true };
+    const noFormData = { hasFormData: false };
+    const formData = { hasFormData: true };
+    let tabs;
+
+    // Answers each form check in turn; `null` lets it time out. A function runs
+    // first, to act as the user while the check is pending.
+    function answerFormChecks(...answers) {
+      chrome.tabs.sendMessage.mockImplementation(() => {
+        const answer = answers.shift();
+        if (answer === null) return new Promise(() => {});
+        return Promise.resolve(typeof answer === "function" ? answer() : answer);
+      });
+    }
+
+    const userOpens = (id) => {
+      for (const tab of tabs) tab.active = tab.id === id;
+    };
+    const activeId = () => tabs.find((tab) => tab.active)?.id;
+
+    beforeEach(() => {
+      tabs = [1, 2, 3, 4].map((id) => ({
+        id,
+        windowId: 7,
+        url: `https://site${id}.com`,
+        title: `Tab ${id}`,
+        active: id === 2,
+        discarded: false,
+      }));
+      setupWindowTabs(tabs, { settings });
+      // Chrome returns copies, which do not follow later tab switches
+      chrome.tabs.query.mockImplementation(async () => structuredClone(tabs));
+      chrome.tabs.get.mockImplementation(async (id) => {
+        const tab = tabs.find((t) => t.id === id);
+        if (!tab) throw new Error(`No tab with id: ${id}.`);
+        return structuredClone(tab);
+      });
+    });
+
+    afterEach(() => chrome.tabs.sendMessage.mockReset().mockResolvedValue({}));
+
+    it("leaves the user on the tab they switched to and unloads the requested one", async () => {
+      answerFormChecks(() => {
+        userOpens(4);
+        return noFormData;
+      }, noFormData);
+
+      expect(await discardCurrentTab()).toEqual({ unloaded: true });
+      expect(chrome.tabs.update).not.toHaveBeenCalled();
+      expect(chrome.tabs.discard).toHaveBeenCalledExactlyOnceWith(2);
+      expect(activeId()).toBe(4);
+    });
+
+    it("reads the active tab again in the window of the requested tab", async () => {
+      answerFormChecks(noFormData, noFormData);
+      await discardCurrentTab();
+      expect(chrome.tabs.query).toHaveBeenLastCalledWith({ windowId: 7 });
+    });
+
+    it("does not switch tabs when the requested tab was closed", async () => {
+      answerFormChecks(() => {
+        tabs.splice(1, 1);
+        tabs[2].active = true;
+        return noFormData;
+      });
+
+      expect(await discardCurrentTab()).toEqual({ unloaded: false });
+      expect(chrome.tabs.update).not.toHaveBeenCalled();
+      expect(chrome.tabs.discard).not.toHaveBeenCalled();
+    });
+
+    it("does not switch to a tab that was unloaded meanwhile", async () => {
+      answerFormChecks(() => {
+        tabs.find((tab) => tab.id === 3).discarded = true;
+        return noFormData;
+      }, noFormData);
+
+      expect(await discardCurrentTab()).toEqual({ unloaded: true });
+      expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(4, { active: true });
+    });
+
+    it("returns to the tab with the reason when the second check finds form data", async () => {
+      answerFormChecks(null, formData);
+
+      expect(await discardCurrentTab()).toMatchObject({
+        unloaded: false,
+        reason: "form",
+        title: "Tab 2",
+      });
+      expect(chrome.tabs.discard).not.toHaveBeenCalled();
+      expect(activeId()).toBe(2);
+    });
+
+    it("returns to the tab when Chrome fails to unload it", async () => {
+      vi.spyOn(console, "error").mockImplementationOnce(() => {});
+      answerFormChecks(noFormData, noFormData);
+      chrome.tabs.discard.mockRejectedValueOnce(new Error("Cannot discard tab"));
+
+      expect(await discardCurrentTab()).toMatchObject({ unloaded: false });
+      expect(activeId()).toBe(2);
+    });
+
+    it("does not wake the unloaded tab when saving the stats fails", async () => {
+      vi.spyOn(console, "error").mockImplementationOnce(() => {});
+      getSettings.mockResolvedValue({ ...settings, enableStats: true });
+      recordUnload.mockRejectedValueOnce(new Error("storage full"));
+      answerFormChecks(noFormData, noFormData);
+
+      await discardCurrentTab();
+      expect(chrome.tabs.discard).toHaveBeenCalledExactlyOnceWith(2);
+      expect(activeId()).toBe(3);
+    });
+
+    it("does not pull the user back from a tab they opened during the second check", async () => {
+      answerFormChecks(null, () => {
+        userOpens(4);
+        return formData;
+      });
+
+      expect(await discardCurrentTab()).toMatchObject({ unloaded: false, reason: "form" });
+      expect(activeId()).toBe(4);
+    });
+
+    it("reports the reason without switching when the user had already left the tab", async () => {
+      answerFormChecks(() => {
+        userOpens(4);
+        return noFormData;
+      }, formData);
+
+      expect(await discardCurrentTab()).toMatchObject({ unloaded: false, reason: "form" });
+      expect(chrome.tabs.update).not.toHaveBeenCalled();
+      expect(activeId()).toBe(4);
+    });
+
+    it("survives the tab being closed during the second check", async () => {
+      answerFormChecks(noFormData, () => {
+        tabs.splice(1, 1);
+        return formData;
+      });
+      chrome.tabs.update.mockImplementation(async (id) => {
+        if (!tabs.some((tab) => tab.id === id)) throw new Error(`No tab with id: ${id}.`);
+        userOpens(id);
+      });
+
+      expect(await discardCurrentTab()).toMatchObject({ unloaded: false });
+      expect(activeId()).toBe(3);
+    });
+  });
+
   describe("discardTabsToRight / discardTabsToLeft", () => {
     const fourTabsActiveSecond = () => [
       { id: 1, url: "https://a.com", active: false, discarded: false },
