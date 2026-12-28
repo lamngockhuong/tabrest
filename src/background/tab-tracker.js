@@ -1,33 +1,35 @@
 import { ALARM_NAMES, POWER_MODE_CONFIG } from "../shared/constants.js";
-import { getSettings, getTabActivity, saveTabActivity } from "../shared/storage.js";
+import { getActiveTabs, getSettings, getTabActivity, saveTabActivity } from "../shared/storage.js";
 import { notifyAutoUnload } from "../shared/utils.js";
 import { isPaused } from "./pause-manager.js";
 import { getSnoozeData, isTabSnoozed } from "./snooze-manager.js";
 import { discardTab, isUrlBlacklisted, isUrlWhitelisted } from "./unload-manager.js";
 
-// In-memory cache of tab activity: { tabId: lastActiveTimestamp }
+// In-memory cache of tab activity: { tabId: timestamp }. The time is when the user
+// left the tab, or when it was first seen or loaded again after an unload if that
+// is later. The active tab has the time it was entered, replaced on leaving it.
 const tabActivity = {};
+// Active tab of each window: { windowId: tabId }. Chrome reports only the tab being
+// entered, so this is how the tab being left is known. Stored with the activity,
+// because the switch itself can be what wakes the worker.
+const activeTabs = {};
 let saveTimeout = null;
 let loadPromise = null;
 let loaded = false;
-// Closed and replaced tabs seen before the load finished: each entry applies the
-// same change to the stored map, so the load does not bring back an old state
+// Changes made before the load finished, applied in order on top of the stored state
 const changesBeforeLoad = [];
 
 // Load persisted activity once per service worker start. Chrome can wake the
 // worker for any event without firing onStartup/onInstalled, so everything that
-// reads or saves the map must await this first. Changes made before the load
-// finished win over the stored values.
+// reads or saves the maps must await this first.
 export function ensureTabActivityLoaded() {
-  loadPromise ??= getTabActivity()
-    .then((stored) => {
-      for (const change of changesBeforeLoad) change(stored);
-      changesBeforeLoad.length = 0;
-      for (const [tabId, lastActive] of Object.entries(stored)) {
-        if (tabId in tabActivity) continue;
-        tabActivity[tabId] = lastActive;
-      }
+  loadPromise ??= Promise.all([getTabActivity(), getActiveTabs()])
+    .then(([storedActivity, storedActiveTabs]) => {
+      Object.assign(tabActivity, storedActivity);
+      Object.assign(activeTabs, storedActiveTabs);
       loaded = true;
+      for (const change of changesBeforeLoad) change();
+      changesBeforeLoad.length = 0;
     })
     .catch((error) => {
       loadPromise = null; // Let the next caller retry
@@ -55,31 +57,76 @@ export async function setupTabCheckAlarm() {
   }
 }
 
-// Update activity timestamp for a tab
-export function updateTabActivity(tabId) {
-  tabActivity[tabId] = Date.now();
-  debouncedSave();
+// The user switched to a tab: the inactivity time of the tab they left starts now
+export function recordTabActivated(tabId, windowId) {
+  const now = Date.now();
+  changeActivity(() => {
+    setActiveTab(windowId, tabId, now);
+    tabActivity[tabId] = now;
+  });
+}
+
+// A tab was moved out of a window. If it was the active one, the user left it: it
+// can land in the background of another window with no onActivated for this one.
+export function recordTabDetached(tabId, windowId) {
+  const now = Date.now();
+  changeActivity(() => {
+    if (activeTabs[windowId] !== tabId) return;
+    tabActivity[tabId] = now;
+    delete activeTabs[windowId];
+  });
+}
+
+// Start the time of a tab not seen before. Loading a page in a known tab is not
+// use of that tab, so it keeps its time.
+export function recordTabLoaded(tabId) {
+  const now = Date.now();
+  changeActivity(() => {
+    tabActivity[tabId] ??= now;
+  });
+}
+
+// An unloaded tab was loaded again, for example with Reload in its context menu.
+// Its old time is past the delay, so keeping it would unload the tab right away.
+export function recordTabRestored(tabId) {
+  const now = Date.now();
+  changeActivity(() => {
+    tabActivity[tabId] = now;
+  });
 }
 
 // Remove activity entry when tab is closed
 export function removeTabActivity(tabId) {
-  changeActivity((activity) => {
-    delete activity[tabId];
+  changeActivity(() => {
+    delete tabActivity[tabId];
+    for (const [windowId, activeId] of Object.entries(activeTabs)) {
+      if (activeId === tabId) delete activeTabs[windowId];
+    }
   });
 }
 
 // Move the activity entry to the id Chrome gave the tab when it was replaced
 export function moveTabActivity(newId, oldId) {
-  changeActivity((activity) => {
-    if (!(oldId in activity)) return;
-    activity[newId] = Math.max(activity[oldId], activity[newId] ?? 0);
-    delete activity[oldId];
+  changeActivity(() => {
+    for (const [windowId, activeId] of Object.entries(activeTabs)) {
+      if (activeId === oldId) activeTabs[windowId] = newId;
+    }
+    if (!(oldId in tabActivity)) return;
+    tabActivity[newId] = Math.max(tabActivity[oldId], tabActivity[newId] ?? 0);
+    delete tabActivity[oldId];
   });
 }
 
+function setActiveTab(windowId, tabId, now) {
+  const leftId = activeTabs[windowId];
+  // A closed tab has no entry anymore and must not get a new one
+  if (leftId !== tabId && leftId in tabActivity) tabActivity[leftId] = now;
+  activeTabs[windowId] = tabId;
+}
+
 function changeActivity(change) {
-  change(tabActivity);
-  if (!loaded) changesBeforeLoad.push(change);
+  if (loaded) change();
+  else changesBeforeLoad.push(change);
   debouncedSave();
 }
 
@@ -134,7 +181,9 @@ export async function checkAndUnloadInactiveTabs() {
 
   // Skip if not enough inactive tabs
   if (settings.minTabsBeforeAutoDiscard > 0) {
-    const eligibleCount = tabs.filter((t) => !t.active && !t.discarded).length;
+    const eligibleCount = tabs.filter(
+      (t) => !t.active && !t.discarded && t.status !== "unloaded",
+    ).length;
     if (eligibleCount <= settings.minTabsBeforeAutoDiscard) {
       return 0;
     }
@@ -147,8 +196,11 @@ export async function checkAndUnloadInactiveTabs() {
 
   let unloadedCount = 0;
 
-  for (const [tabIdStr, lastActive] of Object.entries(tabActivity)) {
+  for (const tabIdStr of Object.keys(tabActivity)) {
     const tabId = Number.parseInt(tabIdStr, 10);
+    // Read here, not before the loop: the user can leave a tab while others unload
+    const lastActive = tabActivity[tabId];
+    if (lastActive === undefined) continue;
 
     // Verify tab still exists and is eligible (O(1) lookup)
     const tab = tabMap.get(tabId);
@@ -190,7 +242,7 @@ function debouncedSave() {
     try {
       // Saving before the load would replace every stored time with a partial map
       await ensureTabActivityLoaded();
-      await saveTabActivity(tabActivity);
+      await saveTabActivity(tabActivity, activeTabs);
     } catch (error) {
       console.warn("[TabRest] Saving tab activity failed:", error);
     }
@@ -211,23 +263,35 @@ export async function cleanupStaleActivity() {
       cleaned++;
     }
   }
+  for (const [windowId, tabId] of Object.entries(activeTabs)) {
+    if (!validTabIds.has(tabId)) {
+      delete activeTabs[windowId];
+      cleaned++;
+    }
+  }
 
   if (cleaned > 0) {
-    await saveTabActivity(tabActivity);
+    await saveTabActivity(tabActivity, activeTabs);
   }
 }
 
-// Initialize activity for all existing tabs
+// Initialize activity and the active tab of each window for all existing tabs
 export async function syncAllTabs() {
   const tabs = await chrome.tabs.query({});
   const now = Date.now();
 
   for (const tab of tabs) {
+    if (tab.active) setActiveTab(tab.windowId, tab.id, now);
+    // Restored by Chrome but never loaded: nothing to unload, its time starts when it loads
+    if (tab.status === "unloaded" && !tab.active) {
+      delete tabActivity[tab.id];
+      continue;
+    }
     if (!tabActivity[tab.id]) {
       // New tab: active tabs get current time, others start 1 min old
       tabActivity[tab.id] = tab.active ? now : now - 60000;
     }
   }
 
-  await saveTabActivity(tabActivity);
+  await saveTabActivity(tabActivity, activeTabs);
 }

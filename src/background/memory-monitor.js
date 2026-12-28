@@ -83,9 +83,7 @@ export async function checkMemoryAndUnload() {
     return 0; // Under threshold
   }
 
-  // Get LRU sorted tabs and unload oldest ones
   await ensureTabActivityLoaded();
-  const lruTabs = getLRUSortedTabs();
   let unloadedCount = 0;
 
   // Load snooze data once before loop to avoid N+1 storage reads
@@ -95,8 +93,13 @@ export async function checkMemoryAndUnload() {
     `[TabRest] MEMORY check: RAM ${usagePercent}% (threshold: ${effectiveThreshold}%), unloading up to ${MAX_TABS_PER_MEMORY_CHECK} tabs`,
   );
 
-  for (const tabId of lruTabs) {
-    if (unloadedCount >= MAX_TABS_PER_MEMORY_CHECK) break;
+  // Unload the oldest tabs first. Take the order again for each tab: the user can
+  // leave a tab while others unload, which makes it the most recent one.
+  const checkedTabs = new Set();
+  while (unloadedCount < MAX_TABS_PER_MEMORY_CHECK) {
+    const tabId = getLRUSortedTabs().find((id) => !checkedTabs.has(id));
+    if (tabId === undefined) break;
+    checkedTabs.add(tabId);
 
     // Get tab info for snooze check and notification
     let tab = null;
@@ -177,7 +180,7 @@ export async function checkPerTabMemory() {
   let bootstrapBudget = MAX_BOOTSTRAP_INJECTS_PER_TICK;
 
   for (const tab of tabs) {
-    if (tab.active || tab.discarded) continue;
+    if (tab.active || tab.discarded || tab.status === "unloaded") continue;
 
     // Skip if tab or domain is snoozed
     if (await isTabSnoozed(tab.id, tab.url, snoozeData)) continue;

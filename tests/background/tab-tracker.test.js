@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ALARM_NAMES } from "../../src/shared/constants.js";
 
 vi.mock("../../src/shared/storage.js", () => ({
+  getActiveTabs: vi.fn(() => Promise.resolve({})),
   getSettings: vi.fn(),
   getTabActivity: vi.fn(),
   saveTabActivity: vi.fn(),
@@ -33,7 +34,12 @@ import {
   isUrlBlacklisted,
   isUrlWhitelisted,
 } from "../../src/background/unload-manager.js";
-import { getSettings, getTabActivity, saveTabActivity } from "../../src/shared/storage.js";
+import {
+  getActiveTabs,
+  getSettings,
+  getTabActivity,
+  saveTabActivity,
+} from "../../src/shared/storage.js";
 import { notifyAutoUnload } from "../../src/shared/utils.js";
 
 const importTracker = () => import("../../src/background/tab-tracker.js");
@@ -86,19 +92,19 @@ describe("tab-tracker", () => {
     });
   });
 
-  describe("updateTabActivity / removeTabActivity / debounced save", () => {
+  describe("recordTabActivated / removeTabActivity / debounced save", () => {
     it("debounces saves to storage on update", async () => {
       vi.useFakeTimers();
       try {
         getTabActivity.mockResolvedValue({});
         getSettings.mockResolvedValue(baseSettings);
         saveTabActivity.mockResolvedValue();
-        const { initTabTracker, updateTabActivity } = await importTracker();
+        const { initTabTracker, recordTabActivated } = await importTracker();
         await initTabTracker();
 
-        updateTabActivity(1);
-        updateTabActivity(1);
-        updateTabActivity(2);
+        recordTabActivated(1, 1);
+        recordTabActivated(1, 1);
+        recordTabActivated(2, 1);
         expect(saveTabActivity).not.toHaveBeenCalled();
 
         await vi.advanceTimersByTimeAsync(1100);
@@ -340,6 +346,20 @@ describe("tab-tracker", () => {
       expect(saveTabActivity).toHaveBeenCalled();
     });
 
+    it("forgets the active tab of windows that no longer exist", async () => {
+      getTabActivity.mockResolvedValue({ 1: 1 });
+      getActiveTabs.mockResolvedValueOnce({ 10: 1, 20: 99 });
+      getSettings.mockResolvedValue(baseSettings);
+      saveTabActivity.mockResolvedValue();
+      chrome.tabs.query.mockResolvedValue([{ id: 1 }]);
+
+      const { initTabTracker, cleanupStaleActivity } = await importTracker();
+      await initTabTracker();
+      await cleanupStaleActivity();
+
+      expect(saveTabActivity).toHaveBeenLastCalledWith({ 1: 1 }, { 10: 1 });
+    });
+
     it("does not write when nothing was cleaned", async () => {
       getTabActivity.mockResolvedValue({ 1: 1 });
       getSettings.mockResolvedValue(baseSettings);
@@ -377,6 +397,30 @@ describe("tab-tracker", () => {
         const map = getTabActivityMap();
         expect(map[1]).toBe(fixedNow);
         expect(map[2]).toBe(fixedNow - 60000);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("counts from now for a tab left while no switch was reported", async () => {
+      vi.useFakeTimers();
+      try {
+        const now = Date.now();
+        getTabActivity.mockResolvedValue({ 1: 100, 2: 200, 3: 300 });
+        getActiveTabs.mockResolvedValueOnce({ 10: 1 });
+        getSettings.mockResolvedValue(baseSettings);
+        saveTabActivity.mockResolvedValue();
+        chrome.tabs.query.mockResolvedValue([
+          { id: 1, windowId: 10, active: false },
+          { id: 2, windowId: 10, active: true },
+          { id: 3, windowId: 10, active: false },
+        ]);
+
+        const { initTabTracker, syncAllTabs } = await importTracker();
+        await initTabTracker();
+        await syncAllTabs();
+
+        expect(saveTabActivity).toHaveBeenLastCalledWith({ 1: now, 2: 200, 3: 300 }, { 10: 2 });
       } finally {
         vi.useRealTimers();
       }
