@@ -1,13 +1,29 @@
 // Snooze manager - temporarily protect tabs/domains from auto-discard
 import { SNOOZE_KEY } from "../shared/constants.js";
+import { createWriteQueue } from "../shared/write-queue.js";
+
+const writes = createWriteQueue();
+
+async function readSnoozeData() {
+  const result = await chrome.storage.local.get(SNOOZE_KEY);
+  return result[SNOOZE_KEY] || { tabs: {}, domains: {} };
+}
+
+// Change the stored data; nothing is written when mutate returns false
+function updateSnoozeData(mutate) {
+  return writes.run(async () => {
+    const data = await readSnoozeData();
+    if (mutate(data)) await chrome.storage.local.set({ [SNOOZE_KEY]: data });
+  });
+}
 
 /**
- * Get all snooze entries from storage
+ * Get all snooze entries from storage, after any change already under way
  * @returns {Promise<{tabs: Object, domains: Object}>}
  */
 export async function getSnoozeData() {
-  const result = await chrome.storage.local.get(SNOOZE_KEY);
-  return result[SNOOZE_KEY] || { tabs: {}, domains: {} };
+  await writes.settled();
+  return readSnoozeData();
 }
 
 /**
@@ -16,10 +32,25 @@ export async function getSnoozeData() {
  * @param {number} minutes - Duration in minutes (-1 for forever)
  */
 export async function snoozeTab(tabId, minutes) {
-  const data = await getSnoozeData();
   const until = minutes === -1 ? -1 : Date.now() + minutes * 60 * 1000;
-  data.tabs[tabId] = { until };
-  await chrome.storage.local.set({ [SNOOZE_KEY]: data });
+  await updateSnoozeData((data) => {
+    data.tabs[tabId] = { until };
+    return true;
+  });
+}
+
+/**
+ * Move a tab's snooze to the id Chrome gave the tab when it was replaced
+ * @param {number} newId
+ * @param {number} oldId
+ */
+export async function moveTabSnooze(newId, oldId) {
+  await updateSnoozeData((data) => {
+    if (!data.tabs[oldId]) return false;
+    data.tabs[newId] = data.tabs[oldId];
+    delete data.tabs[oldId];
+    return true;
+  });
 }
 
 /**
@@ -28,10 +59,11 @@ export async function snoozeTab(tabId, minutes) {
  * @param {number} minutes - Duration in minutes (-1 for forever)
  */
 export async function snoozeDomain(domain, minutes) {
-  const data = await getSnoozeData();
   const until = minutes === -1 ? -1 : Date.now() + minutes * 60 * 1000;
-  data.domains[domain] = { until };
-  await chrome.storage.local.set({ [SNOOZE_KEY]: data });
+  await updateSnoozeData((data) => {
+    data.domains[domain] = { until };
+    return true;
+  });
 }
 
 /**
@@ -97,29 +129,28 @@ export async function getTabSnoozeInfo(tabId, url, preloadedData = null) {
  * Remove expired snooze entries
  */
 export async function cleanupExpiredSnooze() {
-  const data = await getSnoozeData();
-  const now = Date.now();
-  let changed = false;
+  await updateSnoozeData((data) => {
+    const now = Date.now();
+    let changed = false;
 
-  // Clean expired tab snoozes
-  for (const [tabId, snooze] of Object.entries(data.tabs)) {
-    if (snooze.until !== -1 && snooze.until <= now) {
-      delete data.tabs[tabId];
-      changed = true;
+    // Clean expired tab snoozes
+    for (const [tabId, snooze] of Object.entries(data.tabs)) {
+      if (snooze.until !== -1 && snooze.until <= now) {
+        delete data.tabs[tabId];
+        changed = true;
+      }
     }
-  }
 
-  // Clean expired domain snoozes
-  for (const [domain, snooze] of Object.entries(data.domains)) {
-    if (snooze.until !== -1 && snooze.until <= now) {
-      delete data.domains[domain];
-      changed = true;
+    // Clean expired domain snoozes
+    for (const [domain, snooze] of Object.entries(data.domains)) {
+      if (snooze.until !== -1 && snooze.until <= now) {
+        delete data.domains[domain];
+        changed = true;
+      }
     }
-  }
 
-  if (changed) {
-    await chrome.storage.local.set({ [SNOOZE_KEY]: data });
-  }
+    return changed;
+  });
 }
 
 /**
@@ -127,10 +158,11 @@ export async function cleanupExpiredSnooze() {
  * @param {number} tabId - Tab ID
  */
 export async function cancelTabSnooze(tabId) {
-  const data = await getSnoozeData();
-  if (!data.tabs[tabId]) return; // No-op if not snoozed
-  delete data.tabs[tabId];
-  await chrome.storage.local.set({ [SNOOZE_KEY]: data });
+  await updateSnoozeData((data) => {
+    if (!data.tabs[tabId]) return false; // No-op if not snoozed
+    delete data.tabs[tabId];
+    return true;
+  });
 }
 
 /**
@@ -138,10 +170,11 @@ export async function cancelTabSnooze(tabId) {
  * @param {string} domain - Domain to unsnooze
  */
 export async function cancelDomainSnooze(domain) {
-  const data = await getSnoozeData();
-  if (!data.domains[domain]) return; // No-op if not snoozed
-  delete data.domains[domain];
-  await chrome.storage.local.set({ [SNOOZE_KEY]: data });
+  await updateSnoozeData((data) => {
+    if (!data.domains[domain]) return false; // No-op if not snoozed
+    delete data.domains[domain];
+    return true;
+  });
 }
 
 /**

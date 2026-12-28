@@ -58,6 +58,7 @@ service-worker.js
 │   ├── chrome.tabs.onActivated
 │   ├── chrome.tabs.onUpdated
 │   ├── chrome.tabs.onRemoved
+│   ├── chrome.tabs.onReplaced
 │   ├── chrome.alarms.onAlarm
 │   ├── chrome.commands.onCommand
 │   ├── chrome.contextMenus.onClicked
@@ -266,7 +267,9 @@ service-worker.js
     until: 1712350000000  // epoch ms deadline, or -1 for "until resumed"
   },
 
-  // Scroll positions, keyed by tab ID (written and read by page-state-store.js)
+  // Scroll positions, keyed by tab ID (written and read by page-state-store.js).
+  // Removed when read, when the tab closes, and by a cleanup (startup, update, every 5 minutes)
+  // once no tab with that ID shows that URL
   tabrest_scroll_positions: {
     "42": { x: 0, y: 500, url: "https://example.com/page", savedAt: 1712345678000 },
     // ... (max 100 entries)
@@ -293,7 +296,8 @@ service-worker.js
 | `runtime.onInstalled`    | Same as startup + show onboarding/changelog      | Install/Update           |
 | `tabs.onActivated`       | Update tab activity timestamp                    | Tab focus                |
 | `tabs.onUpdated`         | Update activity, refresh badge                   | Tab navigation           |
-| `tabs.onRemoved`         | Cleanup activity & memory entries                | Tab close                |
+| `tabs.onRemoved`         | Cleanup activity, memory & scroll entries        | Tab close                |
+| `tabs.onReplaced`        | Move activity, snooze & scroll entries to the new tab ID; drop memory, injection & form-flag entries of the old document | Unload that changes the tab ID (Chrome does not fire `onRemoved` for the old ID; some Chrome builds keep the ID and fire nothing) |
 | `windows.onFocusChanged` | Update badge across windows (side panel mode)    | Window focus change      |
 | `alarms.onAlarm`         | Route to appropriate check function              | Timer tick               |
 | `commands.onCommand`     | Execute keyboard shortcut action                 | Hotkey                   |
@@ -307,7 +311,7 @@ service-worker.js
 | ---------------------- | ---------- | ---------------------- |
 | `tab-check-alarm`      | 1 minute   | Check inactive tabs    |
 | `memory-check-alarm`   | 30 seconds | Check RAM usage        |
-| `snooze-cleanup-alarm` | 5 minutes  | Remove expired snoozes |
+| `snooze-cleanup-alarm` | 5 minutes  | Remove expired snoozes and stale scroll positions |
 | `pause-expiry-alarm` (`ALARM_NAMES.PAUSE_EXPIRY`) | One-shot, at pause deadline | Refresh badge when a timed pause expires (periodic tab-check alarm is the backstop) |
 
 ## Advanced Features (v0.0.4+)

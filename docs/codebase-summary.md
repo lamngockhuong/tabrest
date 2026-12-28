@@ -168,7 +168,7 @@ service-worker.js (orchestrator)
 - `tabrest_lastVersion` - Current version for changelog gating
 - `tabrest_snooze` - Active snooze timers
 - `tabrest_pause` - Global pause state (device-local, not synced)
-- `tabrest_scroll_positions` - Cached scroll positions by tab ID (max 100), kept by `page-state-store.js`
+- `tabrest_scroll_positions` - Cached scroll positions by tab ID (max 100, removed when read, when the tab closes, and by a periodic cleanup once the tab shows another URL), kept by `page-state-store.js`
 - `youtube_timestamps` - YouTube playback positions by video ID (7-day max age), kept by `page-state-store.js`
 
 ## External Dependencies

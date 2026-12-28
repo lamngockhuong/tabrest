@@ -5,6 +5,7 @@ import {
   cleanupExpiredSnooze,
   getActiveSnoozes,
   getSnoozeData,
+  moveTabSnooze,
   snoozeDomain,
   snoozeTab,
 } from "../../src/background/snooze-manager.js";
@@ -155,6 +156,26 @@ describe("snooze-manager (mutations)", () => {
       chrome.storage.local.get.mockResolvedValue({ [SNOOZE_KEY]: { tabs: {}, domains: {} } });
       await cancelDomainSnooze("a.com");
       expect(chrome.storage.local.set).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("moveTabSnooze", () => {
+    it("does not write when the old id was not snoozed", async () => {
+      chrome.storage.local.get.mockResolvedValue({ [SNOOZE_KEY]: { tabs: {}, domains: {} } });
+      await moveTabSnooze(10, 1);
+      expect(chrome.storage.local.set).not.toHaveBeenCalled();
+    });
+
+    it("a read right after the move already sees the new id", async () => {
+      const store = { [SNOOZE_KEY]: { tabs: { 1: { until: -1 } }, domains: {} } };
+      chrome.storage.local.get.mockImplementation(async () => structuredClone(store));
+      chrome.storage.local.set.mockImplementation(async (items) => {
+        Object.assign(store, structuredClone(items));
+      });
+
+      moveTabSnooze(10, 1);
+
+      expect((await getSnoozeData()).tabs).toEqual({ 10: { until: -1 } });
     });
   });
 

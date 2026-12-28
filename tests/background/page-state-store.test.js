@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  cleanupStaleScrollPositions,
+  moveScrollPosition,
+  removeScrollPosition,
   saveScrollPosition,
   saveYouTubeTimestamp,
   takeScrollPosition,
@@ -41,6 +44,52 @@ describe("page-state-store: scroll positions", () => {
       await saveScrollPosition(3, "https://a.com/p", position);
     }
     expect(store[SCROLL_POSITIONS_KEY]).toBeUndefined();
+  });
+
+  it("keeps every entry when tabs are saved and moved at the same time", async () => {
+    await Promise.all([
+      saveScrollPosition(1, "https://a.com/1", { x: 0, y: 1 }),
+      saveScrollPosition(2, "https://a.com/2", { x: 0, y: 2 }),
+      moveScrollPosition(10, 1),
+      moveScrollPosition(20, 2),
+    ]);
+    expect(Object.keys(store[SCROLL_POSITIONS_KEY])).toEqual(["10", "20"]);
+    expect(await takeScrollPosition(10, "https://a.com/1")).toEqual({ x: 0, y: 1 });
+  });
+
+  it("cleanup keeps an entry moved while Chrome was answering the tab query", async () => {
+    const url = "https://a.com/p";
+    store[SCROLL_POSITIONS_KEY] = { 1: { x: 0, y: 5, url, savedAt: 1 } };
+    let answer;
+    chrome.tabs.query.mockReturnValueOnce(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+
+    const cleanup = cleanupStaleScrollPositions();
+    await new Promise((resolve) => setTimeout(resolve));
+    const move = moveScrollPosition(10, 1); // the event arrives before the answer
+    answer([{ id: 10, url }]);
+    await Promise.all([cleanup, move]);
+
+    expect(Object.keys(store[SCROLL_POSITIONS_KEY])).toEqual(["10"]);
+  });
+
+  it("cleanup keeps an entry saved after the tab query was sent", async () => {
+    chrome.tabs.query.mockImplementationOnce(async () => {
+      await saveScrollPosition(1, "https://a.com/new", { x: 0, y: 5 });
+      return [{ id: 1, url: "https://a.com/old" }];
+    });
+    await cleanupStaleScrollPositions();
+    expect(store[SCROLL_POSITIONS_KEY][1]).toBeDefined();
+  });
+
+  it("does not write when there is nothing to move, remove or clean", async () => {
+    await moveScrollPosition(10, 1);
+    await removeScrollPosition(1);
+    await cleanupStaleScrollPositions();
+    expect(chrome.storage.local.set).not.toHaveBeenCalled();
   });
 
   it("prunes the oldest entries beyond the cap", async () => {
