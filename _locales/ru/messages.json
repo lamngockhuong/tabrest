@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "Автовыгрузка возобновлена"
+  },
+  "localeCode": {
+    "message": "ru"
+  },
+  "filterAll": {
+    "message": "Все"
+  },
+  "badgeActive": {
+    "message": "активна"
+  },
+  "badgePinned": {
+    "message": "закреплена"
+  },
+  "badgeWhitelisted": {
+    "message": "защищена"
+  },
+  "badgeAudio": {
+    "message": "звук"
+  },
+  "badgeForm": {
+    "message": "форма"
+  },
+  "badgeSnoozed": {
+    "message": "отложена"
+  },
+  "tooltipPinned": {
+    "message": "Закреплена"
+  },
+  "tooltipWhitelisted": {
+    "message": "В белом списке"
+  },
+  "tooltipAudio": {
+    "message": "Воспроизводит звук"
+  },
+  "tooltipForm": {
+    "message": "Несохранённая форма"
+  },
+  "tooltipSnoozed": {
+    "message": "Отложена"
+  },
+  "tooltipTimeLeft": {
+    "message": "Время до автовыгрузки"
+  },
+  "unloadTab": {
+    "message": "Выгрузить"
+  },
+  "forceUnloadTab": {
+    "message": "Выгрузить принудительно"
+  },
+  "snooze": {
+    "message": "Отложить"
+  },
+  "cancelSnooze": {
+    "message": "Отменить отложение"
+  },
+  "snoozeSiteFor": {
+    "message": "Сайт $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Открыть вкладки"
+  },
+  "deleteSession": {
+    "message": "Удалить"
+  },
+  "removeDomain": {
+    "message": "Удалить"
+  },
+  "nTabs": {
+    "message": "Вкладок: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Открыть боковую панель"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "dismiss": {
+    "message": "Закрыть"
+  },
+  "leaveReview": {
+    "message": "Оставить отзыв"
+  },
+  "systemRamUsage": {
+    "message": "Использование RAM системой"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ порог $2 - вкладки могут быть выгружены",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Приостановить автовыгрузку"
+  },
+  "resumeAutoSuspend": {
+    "message": "Возобновить автовыгрузку"
+  },
+  "refresh": {
+    "message": "Обновить"
+  },
+  "whatsNew": {
+    "message": "Что нового"
+  },
+  "switchToLightMode": {
+    "message": "Включить светлую тему"
+  },
+  "switchToDarkMode": {
+    "message": "Включить тёмную тему"
+  },
+  "justNow": {
+    "message": "только что"
+  },
+  "timeAgo": {
+    "message": "$1 назад",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

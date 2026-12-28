@@ -89,6 +89,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Chuyển sang **Normal**: dùng giá trị mặc định.
 - [ ] Chuyển sang **Performance**: hệ số thời gian 2x, ngưỡng bộ nhớ cao hơn 10%, giải phóng ít tích cực hơn.
 - [ ] Với thời gian chờ 5 phút và `Min inactive tabs before auto-discard` = Disabled, tab không hoạt động được giải phóng sau khoảng 2,5 phút ở Battery Saver và 10 phút ở Performance. Chu kỳ báo thức không đổi (1 phút cho tab, 30 giây cho bộ nhớ).
+- [ ] Với thời gian chờ 5 phút, đồng hồ đếm ngược của tab vừa rời đi bắt đầu từ 3 phút ở Battery Saver (2,5 phút làm tròn lên), 5 phút ở Normal và 10 phút ở Performance.
 
 ## 9. Điều khiển thủ công - Nút trong cửa sổ
 
@@ -143,6 +144,8 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** chỉ tab đã giải phóng.
 - [ ] **Snoozed** chỉ tab/miền đang tạm hoãn.
 - [ ] **Protected** hiển thị tab đã ghim, đang phát âm thanh, có biểu mẫu hoặc thuộc danh sách trắng cùng huy hiệu tương ứng.
+- [ ] Số ĐƯỢC BẢO VỆ ở trên cùng bằng số trên thẻ lọc **Protected**.
+- [ ] Thẻ lọc đang chọn nổi bật rõ ở giao diện tối.
 - [ ] Số đếm trên mỗi chip cập nhật trực tiếp khi tab đổi state.
 
 ## 15. Ghi nhớ trạng thái phần
@@ -253,6 +256,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 ## 28. Thống kê
 
 - [ ] Sau khi giải phóng vài tab, phần `Stats` hiển thị đúng tổng hôm nay và từ trước đến nay.
+- [ ] Để mở `Stats` rồi giải phóng tab → số liệu cập nhật mà không cần mở lại cửa sổ bật lên hay bảng bên.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
@@ -282,6 +286,8 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 - [ ] Options → Toolbar Action → bật `Open in side panel`.
 - [ ] Nhấp biểu tượng trên thanh công cụ → bảng bên mở, cửa sổ nhỏ không mở.
 - [ ] Bố cục bảng bên thích ứng ở chiều rộng 360 px và 480 px.
+- [ ] Trong cửa sổ thấp hơn 650 px, kéo rộng bảng bên → nội dung lấp đầy chiều rộng bảng.
+- [ ] Khi bảng bên đang mở, giải phóng một tab (nút trong bảng, phím tắt hoặc hẹn giờ) → các số ở trên cùng cập nhật, kể cả khi tắt `Track statistics`.
 - [ ] Bảng bên vẫn mở khi chuyển tab và cửa sổ.
 - [ ] Tắt bảng bên → thanh công cụ trở lại mở cửa sổ nhỏ.
 - [ ] Mọi thao tác (tìm kiếm, lọc, tạm hoãn, lưu phiên, nhập/xuất) hoạt động trong bảng bên.
@@ -299,6 +305,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 ## 33. Giao diện (Tối / Sáng)
 
 - [ ] Bật chế độ tối trong cửa sổ → áp dụng tức thì.
+- [ ] Mở lại cửa sổ bật lên, bảng bên và trang tùy chọn ở giao diện tối → nút giao diện hiện mặt trời.
 - [ ] Mở Tùy chọn ở cửa sổ khác → chế độ tối đã bật nhờ đồng bộ giữa các trang.
 - [ ] Đổi giao diện trong Tùy chọn → cửa sổ TabRest đổi theo.
 - [ ] Trang hướng dẫn ban đầu và nhật ký thay đổi dùng đúng giao diện đã chọn.
@@ -322,6 +329,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 
 - [ ] Đổi UI Chrome sang tiếng Việt.
 - [ ] Mọi chuỗi trong cửa sổ, tùy chọn, hướng dẫn ban đầu, nhật ký thay đổi, thông báo và lỗi đều hiện bằng tiếng Việt (không còn chỗ giữ `__MSG_*__`, không tự rơi về tiếng Anh ngoài chủ đích).
+- [ ] Tooltip, huy hiệu và thời lượng đều được dịch, và Chrome không mời dịch trang.
 - [ ] Số/ngày dùng định dạng đúng locale.
 
 ## 37. Đặt lại cài đặt mặc định

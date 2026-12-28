@@ -1,6 +1,7 @@
 // Theme management module
 // Handles dark/light theme switching with system preference detection
 
+import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 
 const THEME_KEY = "tabrest_theme";
@@ -84,8 +85,10 @@ export function onThemeChange(callback = () => {}) {
  */
 export function updateThemeIcon(iconEl, toggleEl, theme) {
   const name = theme === THEMES.DARK ? "sun" : "moon";
+  // injectIcons() redraws from this attribute, so it must follow the theme too
+  iconEl.dataset.icon = name;
   iconEl.innerHTML = icon(name, 14);
-  toggleEl.title = theme === THEMES.DARK ? "Switch to light mode" : "Switch to dark mode";
+  toggleEl.title = theme === THEMES.DARK ? t("switchToLightMode") : t("switchToDarkMode");
 }
 
 export { THEME_KEY, THEMES };

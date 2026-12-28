@@ -14,13 +14,13 @@
         <h1><a href="https://tabrest.ohnice.app" target="_blank" rel="noopener noreferrer" class="header-link">TabRest</a></h1>
       </div>
       <div class="header-actions">
-        <button id="side-panel-btn" class="icon-btn" title="Open side panel" style="display: none;">
+        <button id="side-panel-btn" class="icon-btn" data-i18n-title="openSidePanel" title="Open side panel" style="display: none;">
           <span data-icon="sidePanel"></span>
         </button>
         <button id="theme-toggle" class="icon-btn" title="Toggle theme">
           <span id="theme-icon" data-icon="moon"></span>
         </button>
-        <button id="settings-btn" class="icon-btn" title="Settings">
+        <button id="settings-btn" class="icon-btn" data-i18n-title="settings" title="Settings">
           <span data-icon="settings"></span>
         </button>
       </div>
@@ -31,7 +31,7 @@
       <span class="form-perm-banner-text" data-i18n="formPermBannerText">Form protection was reset due to permission changes.</span>
       <div class="form-perm-banner-actions">
         <button class="btn btn-sm btn-primary" id="form-perm-grant" data-i18n="enable">Enable</button>
-        <button class="icon-btn form-perm-dismiss" id="form-perm-dismiss" title="Dismiss">
+        <button class="icon-btn form-perm-dismiss" id="form-perm-dismiss" data-i18n-title="dismiss" title="Dismiss">
           <span data-icon="x"></span>
         </button>
       </div>
@@ -41,14 +41,14 @@
     <div class="review-prompt" id="review-prompt" style="display: none;">
       <span class="review-prompt-text" data-i18n="enjoyingTabRest">Enjoying TabRest?</span>
       <div class="review-prompt-actions">
-        <button class="review-btn review-yes" id="review-yes" title="Leave a review">
+        <button class="review-btn review-yes" id="review-yes" data-i18n-title="leaveReview" title="Leave a review">
           <span data-icon="check"></span> <span data-i18n="yes">Yes!</span>
         </button>
-        <button class="review-btn review-no" id="review-no" title="Report issue">
+        <button class="review-btn review-no" id="review-no" data-i18n-title="reportIssue" title="Report issue">
           <span data-icon="messageCircle"></span> <span data-i18n="notReally">Not really</span>
         </button>
       </div>
-      <button class="icon-btn review-dismiss" id="review-dismiss" title="Dismiss">
+      <button class="icon-btn review-dismiss" id="review-dismiss" data-i18n-title="dismiss" title="Dismiss">
         <span data-icon="x"></span>
       </button>
     </div>
@@ -70,7 +70,7 @@
         <span class="strip-stat-label" data-i18n="saved">saved</span>
       </div>
       <div class="strip-divider"></div>
-      <div class="strip-stat" id="ram-stat" title="System RAM usage">
+      <div class="strip-stat" id="ram-stat" data-i18n-title="systemRamUsage" title="System RAM usage">
         <span class="strip-stat-value" id="stat-ram-usage">—</span>
         <span class="strip-stat-label">RAM</span>
       </div>
@@ -86,19 +86,19 @@
         </div>
       </div>
       <div class="pause-dropdown" id="pause-dropdown">
-        <button class="pause-btn" id="pause-btn" title="Pause auto-suspend">
+        <button class="pause-btn" id="pause-btn" data-i18n-title="pauseAutoSuspend" title="Pause auto-suspend">
           <span data-icon="pause"></span>
           <span data-i18n="pause">Pause</span>
         </button>
         <div class="pause-menu" id="pause-menu">
-          <button data-minutes="30">30 min</button>
-          <button data-minutes="60">1 hour</button>
-          <button data-minutes="120">2 hours</button>
+          <button data-minutes="30" data-i18n-duration="30 minute short">30 min</button>
+          <button data-minutes="60" data-i18n-duration="1 hour">1 hour</button>
+          <button data-minutes="120" data-i18n-duration="2 hour">2 hours</button>
           <hr>
           <button data-minutes="-1" data-i18n="pauseUntilResume">Until I resume</button>
         </div>
       </div>
-      <button class="pause-btn resume" id="resume-btn" title="Resume auto-suspend">
+      <button class="pause-btn resume" id="resume-btn" data-i18n-title="resumeAutoSuspend" title="Resume auto-suspend">
         <span data-icon="play"></span>
         <span data-i18n="resume">Resume</span>
       </button>
@@ -153,7 +153,7 @@
           <button class="btn-icon small" id="copy-tabs" data-i18n-title="copyTabListTooltip" title="Copy tab list to clipboard">
             <span data-icon="clipboard"></span>
           </button>
-          <button class="btn-icon small" id="refresh-tabs" title="Refresh">
+          <button class="btn-icon small" id="refresh-tabs" data-i18n-title="refresh" title="Refresh">
             <span data-icon="refresh"></span>
           </button>
           <span class="section-chevron" data-icon="chevronRight"></span>
@@ -165,7 +165,7 @@
             data-i18n-placeholder="searchPlaceholder" placeholder="Search tabs...">
         </div>
         <div class="tab-filters" id="tab-filters">
-          <button class="filter-chip active" data-filter="all">All <span class="filter-count" id="filter-count-all">0</span></button>
+          <button class="filter-chip active" data-filter="all"><span data-i18n="filterAll">All</span> <span class="filter-count" id="filter-count-all">0</span></button>
           <button class="filter-chip" data-filter="sleeping"><span data-icon="moon"></span> <span class="filter-count" id="filter-count-sleeping">0</span></button>
           <button class="filter-chip" data-filter="snoozed"><span data-icon="pause"></span> <span class="filter-count" id="filter-count-snoozed">0</span></button>
           <button class="filter-chip" data-filter="protected"><span data-icon="shield"></span> <span class="filter-count" id="filter-count-protected">0</span></button>
@@ -189,13 +189,13 @@
             <label data-i18n="autoUnloadAfter">Auto-unload after</label>
             <select id="timer-select" class="select">
               <option value="0" data-i18n="disabled">Disabled</option>
-              <option value="5">5 minutes</option>
-              <option value="10">10 minutes</option>
-              <option value="15">15 minutes</option>
-              <option value="30">30 minutes</option>
-              <option value="60">1 hour</option>
-              <option value="120">2 hours</option>
-              <option value="240">4 hours</option>
+              <option value="5" data-i18n-duration="5 minute">5 minutes</option>
+              <option value="10" data-i18n-duration="10 minute">10 minutes</option>
+              <option value="15" data-i18n-duration="15 minute">15 minutes</option>
+              <option value="30" data-i18n-duration="30 minute">30 minutes</option>
+              <option value="60" data-i18n-duration="1 hour">1 hour</option>
+              <option value="120" data-i18n-duration="2 hour">2 hours</option>
+              <option value="240" data-i18n-duration="4 hour">4 hours</option>
             </select>
           </div>
           <div class="setting-row">
@@ -312,7 +312,7 @@
     </div>
 
     <footer class="popup-footer">
-      <a href="https://tabrest.ohnice.app/changelog" target="_blank" id="app-version" title="What's New">TabRest</a>
+      <a href="https://tabrest.ohnice.app/changelog" target="_blank" id="app-version" data-i18n-title="whatsNew" title="What's New">TabRest</a>
       <button id="report-bug-btn" class="footer-btn" data-i18n-title="reportBug" title="Report a bug">
         <span data-icon="bug"></span>
       </button>

@@ -1032,5 +1032,176 @@
   "resumedToast": {
     "message": "Auto-suspend resumed",
     "description": "Toast confirming auto-suspend was resumed"
+  },
+  "localeCode": {
+    "message": "en",
+    "description": "Language of this file, as used in the lang attribute of a page. Not shown to the user"
+  },
+  "filterAll": {
+    "message": "All",
+    "description": "Tab filter chip that shows every tab"
+  },
+  "badgeActive": {
+    "message": "active",
+    "description": "Badge on the tab the user is looking at"
+  },
+  "badgePinned": {
+    "message": "pin",
+    "description": "Badge on a pinned tab"
+  },
+  "badgeWhitelisted": {
+    "message": "safe",
+    "description": "Badge on a tab whose site is whitelisted"
+  },
+  "badgeAudio": {
+    "message": "audio",
+    "description": "Badge on a tab that is playing audio"
+  },
+  "badgeForm": {
+    "message": "form",
+    "description": "Badge on a tab with an unsaved form"
+  },
+  "badgeSnoozed": {
+    "message": "snooze",
+    "description": "Badge on a snoozed tab"
+  },
+  "tooltipPinned": {
+    "message": "Pinned",
+    "description": "Tooltip of the badge on a pinned tab"
+  },
+  "tooltipWhitelisted": {
+    "message": "Whitelisted",
+    "description": "Tooltip of the badge on a tab whose site is whitelisted"
+  },
+  "tooltipAudio": {
+    "message": "Playing audio",
+    "description": "Tooltip of the badge on a tab that is playing audio"
+  },
+  "tooltipForm": {
+    "message": "Unsaved form",
+    "description": "Tooltip of the badge on a tab with an unsaved form"
+  },
+  "tooltipSnoozed": {
+    "message": "Snoozed",
+    "description": "Tooltip of the badge on a snoozed tab"
+  },
+  "tooltipTimeLeft": {
+    "message": "Time until auto-unload",
+    "description": "Tooltip of the countdown badge"
+  },
+  "unloadTab": {
+    "message": "Unload",
+    "description": "Tooltip of the button that unloads a tab in the list"
+  },
+  "forceUnloadTab": {
+    "message": "Force unload",
+    "description": "Tooltip of the button that unloads a protected tab in the list"
+  },
+  "snooze": {
+    "message": "Snooze",
+    "description": "Tooltip of the button that opens the snooze menu of a tab"
+  },
+  "cancelSnooze": {
+    "message": "Cancel snooze",
+    "description": "Tooltip of the button that ends a snooze"
+  },
+  "snoozeSiteFor": {
+    "message": "Site $1",
+    "description": "Snooze menu option for the whole site. $1 is a short duration such as 1h",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Open tabs",
+    "description": "Tooltip of the button that opens the tabs of a saved session"
+  },
+  "deleteSession": {
+    "message": "Delete",
+    "description": "Tooltip of the button that deletes a saved session"
+  },
+  "removeDomain": {
+    "message": "Remove",
+    "description": "Tooltip of the button that removes a domain from a list"
+  },
+  "nTabs": {
+    "message": "$1 tabs",
+    "description": "Number of tabs in a saved session. $1 is the number",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Open side panel",
+    "description": "Tooltip of the header button that opens the side panel"
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Tooltip of the header button that opens the settings page"
+  },
+  "dismiss": {
+    "message": "Dismiss",
+    "description": "Tooltip of the button that closes a banner"
+  },
+  "leaveReview": {
+    "message": "Leave a review",
+    "description": "Tooltip of the button that opens the store review page"
+  },
+  "systemRamUsage": {
+    "message": "System RAM usage",
+    "description": "Tooltip of the RAM number, also shown followed by the percentage"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ threshold $2 - tabs may be unloaded",
+    "description": "Tooltip of the RAM number at or above the threshold. $1 is the usage and $2 the threshold, both with a percent sign",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Pause auto-suspend",
+    "description": "Tooltip of the button that pauses auto-suspend"
+  },
+  "resumeAutoSuspend": {
+    "message": "Resume auto-suspend",
+    "description": "Tooltip of the button that resumes auto-suspend"
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Tooltip of the button that reloads the tab list"
+  },
+  "whatsNew": {
+    "message": "What's New",
+    "description": "Tooltip of the version number, which links to the changelog"
+  },
+  "switchToLightMode": {
+    "message": "Switch to light mode",
+    "description": "Tooltip of the theme button in the dark theme"
+  },
+  "switchToDarkMode": {
+    "message": "Switch to dark mode",
+    "description": "Tooltip of the theme button in the light theme"
+  },
+  "justNow": {
+    "message": "just now",
+    "description": "Age of a session saved less than a minute ago"
+  },
+  "timeAgo": {
+    "message": "$1 ago",
+    "description": "Age of a saved session. $1 is a short duration such as 5m",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

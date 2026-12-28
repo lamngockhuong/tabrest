@@ -123,6 +123,9 @@ export async function takeScrollPosition(tabId, url) {
   return taken;
 }
 
+// Also false for an entry without a usable save time
+const isRecentPlayback = (saved, now) => now - saved?.savedAt <= YOUTUBE_TIMESTAMP_MAX_AGE_MS;
+
 /**
  * Save the playback time a YouTube tab reported before it is discarded.
  * @param {string} url - the tab URL as the browser reports it
@@ -137,14 +140,15 @@ export async function saveYouTubeTimestamp(url, playback) {
   const timestamps = data[YOUTUBE_TIMESTAMPS_KEY] || {};
   const now = Date.now();
   for (const [key, val] of Object.entries(timestamps)) {
-    if (!(now - val?.savedAt <= YOUTUBE_TIMESTAMP_MAX_AGE_MS)) delete timestamps[key];
+    if (!isRecentPlayback(val, now)) delete timestamps[key];
   }
   timestamps[videoId] = { timestamp, duration, savedAt: now };
   await chrome.storage.local.set({ [YOUTUBE_TIMESTAMPS_KEY]: timestamps });
 }
 
 /**
- * Return and remove the saved playback time of the video a tab shows.
+ * Return and remove the saved playback time of the video a tab shows. One past
+ * the max age is removed without being returned.
  * @param {string} url - sender.url, filled in by the browser
  * @returns {Promise<{timestamp: number, duration: number}|null>}
  */
@@ -157,5 +161,6 @@ export async function takeYouTubeTimestamp(url) {
   if (!saved) return null;
   delete timestamps[videoId];
   await chrome.storage.local.set({ [YOUTUBE_TIMESTAMPS_KEY]: timestamps });
+  if (!isRecentPlayback(saved, Date.now())) return null;
   return { timestamp: saved.timestamp, duration: saved.duration };
 }

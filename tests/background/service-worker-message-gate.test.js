@@ -112,8 +112,8 @@ describe("service-worker onMessage: sender gate", () => {
   it("hands a content script the playback time of the video in its own URL", async () => {
     chrome.storage.local.get.mockResolvedValueOnce({
       [YOUTUBE_TIMESTAMPS_KEY]: {
-        x: { timestamp: 120, duration: 600, savedAt: 1 },
-        y: { timestamp: 50, duration: 600, savedAt: 1 },
+        x: { timestamp: 120, duration: 600, savedAt: Date.now() },
+        y: { timestamp: 50, duration: 600, savedAt: Date.now() },
       },
     });
     await expect(

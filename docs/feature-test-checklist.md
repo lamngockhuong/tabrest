@@ -89,6 +89,7 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 - [ ] Switch to **Normal**: defaults applied.
 - [ ] Switch to **Performance**: 2x delay, memory threshold 10 points higher, so tabs unload later.
 - [ ] With a 5 min delay and `Min inactive tabs before auto-discard` = Disabled, an inactive tab unloads after about 2.5 min in Battery saver and 10 min in Performance. The alarm periods stay the same (1 min for tabs, 30 s for memory).
+- [ ] With a 5 min delay, the popup countdown of a tab just left starts at 3m in Battery saver (2.5 min rounded up), 5m in Normal and 10m in Performance.
 
 ## 9. Manual Controls - Popup Buttons
 
@@ -143,6 +144,8 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] **Sleeping** shows only discarded tabs.
 - [ ] **Snoozed** shows tabs/domains under snooze.
 - [ ] **Protected** shows pinned/audio/form/whitelisted tabs with badge icons.
+- [ ] The PROTECTED number at the top is the same as the number on the **Protected** chip.
+- [ ] The selected chip is clearly highlighted in the dark theme.
 - [ ] Counts on each chip update live as tabs change state.
 
 ## 15. Persistent Section State
@@ -256,6 +259,7 @@ Configurable at `chrome://extensions/shortcuts`.
 ## 28. Statistics
 
 - [ ] After unloading several tabs, popup `Stats` shows correct today + all-time totals.
+- [ ] Keep `Stats` open and unload tabs → the card updates without reopening the popup or side panel.
 - [ ] "RAM saved" estimate increases.
 - [ ] "Member since" reflects install date.
 - [ ] "Reset stats" zeroes counters and confirms via toast.
@@ -285,6 +289,8 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 - [ ] Options → Toolbar Action → enable `Open in side panel`.
 - [ ] Click toolbar icon → side panel opens (popup does not).
 - [ ] Side panel layout responsive at 360 px and 480 px wide.
+- [ ] In a window shorter than 650 px, widen the panel → the content fills the panel width.
+- [ ] With the panel open, unload a tab (panel button, shortcut or timer) → the numbers at the top update, also with `Track statistics` off.
 - [ ] Side panel stays open while switching tabs and windows.
 - [ ] Disable side panel → toolbar reverts to popup.
 - [ ] All popup interactions (search, filter, snooze, save session, import/export) work in side panel.
@@ -302,6 +308,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 ## 33. Theme (Dark / Light)
 
 - [ ] Toggle dark mode in popup → applies instantly.
+- [ ] Reopen the popup, side panel and Options in the dark theme → the theme button shows a sun.
 - [ ] Open Options in another window → already in dark mode (cross-page sync).
 - [ ] Toggle in Options → popup follows.
 - [ ] Onboarding & changelog pages match the chosen theme.
@@ -327,6 +334,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 
 - [ ] Switch Chrome UI language to Vietnamese.
 - [ ] Every string in popup, options, onboarding, changelog, toast, notification, error message renders in Vietnamese (no `__MSG_*__` placeholders, no fallback English unless intentional).
+- [ ] Tooltips, badges and durations are translated, and Chrome does not offer to translate the page.
 - [ ] Numbers/dates use locale-appropriate formatting.
 
 ## 37. Reset Settings to Defaults

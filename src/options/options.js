@@ -102,11 +102,11 @@ function refreshSettings() {
 
 // Initialize options page
 async function init() {
-  // Initialize theme first
+  // Before anything asynchronous, so the page never shows in English first
+  localizeHtml();
   const theme = await initTheme();
   updateThemeIcon(elements.themeIcon, elements.themeToggle, theme);
   onThemeChange((theme) => updateThemeIcon(elements.themeIcon, elements.themeToggle, theme));
-  localizeHtml();
   injectIcons();
 
   const memorySaverDocsLink = document.getElementById("memory-saver-docs-link");
@@ -209,7 +209,7 @@ function renderDomainList(container, list, listKey) {
 
     const btn = document.createElement("button");
     btn.dataset.domain = domain;
-    btn.title = "Remove";
+    btn.title = t("removeDomain");
     btn.innerHTML = "&times;";
     btn.addEventListener("click", async () => {
       await updateSettings((latest) => ({

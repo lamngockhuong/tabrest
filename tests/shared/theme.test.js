@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { icon, injectIcons } from "../../src/shared/icons.js";
 import {
   applyTheme,
   getTheme,
@@ -187,21 +188,33 @@ describe("theme", () => {
 
   describe("updateThemeIcon", () => {
     it("uses 'sun' icon and 'switch to light' title in dark mode", () => {
-      const iconEl = { innerHTML: "" };
+      const iconEl = { innerHTML: "", dataset: {} };
       const toggleEl = { title: "" };
       updateThemeIcon(iconEl, toggleEl, THEMES.DARK);
 
       expect(iconEl.innerHTML).toContain("<svg");
-      expect(toggleEl.title).toBe("Switch to light mode");
+      expect(toggleEl.title).toBe("switchToLightMode");
     });
 
     it("uses 'moon' icon and 'switch to dark' title in light mode", () => {
-      const iconEl = { innerHTML: "" };
+      const iconEl = { innerHTML: "", dataset: {} };
       const toggleEl = { title: "" };
       updateThemeIcon(iconEl, toggleEl, THEMES.LIGHT);
 
       expect(iconEl.innerHTML).toContain("<svg");
-      expect(toggleEl.title).toBe("Switch to dark mode");
+      expect(toggleEl.title).toBe("switchToDarkMode");
+    });
+
+    // Pages call injectIcons() again whenever they add dynamic content
+    it.each([
+      [THEMES.DARK, "sun"],
+      [THEMES.LIGHT, "moon"],
+    ])("the %s theme icon stays %s when icons are injected again", (theme, name) => {
+      const iconEl = { innerHTML: "", dataset: { icon: "moon" } };
+      globalThis.document = { querySelectorAll: () => [iconEl] };
+      updateThemeIcon(iconEl, { title: "" }, theme);
+      injectIcons();
+      expect(iconEl.innerHTML).toBe(icon(name, 14));
     });
   });
 });

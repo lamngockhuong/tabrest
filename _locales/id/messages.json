@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "Pembongkaran otomatis dilanjutkan"
+  },
+  "localeCode": {
+    "message": "id"
+  },
+  "filterAll": {
+    "message": "Semua"
+  },
+  "badgeActive": {
+    "message": "aktif"
+  },
+  "badgePinned": {
+    "message": "semat"
+  },
+  "badgeWhitelisted": {
+    "message": "aman"
+  },
+  "badgeAudio": {
+    "message": "audio"
+  },
+  "badgeForm": {
+    "message": "formulir"
+  },
+  "badgeSnoozed": {
+    "message": "ditunda"
+  },
+  "tooltipPinned": {
+    "message": "Disematkan"
+  },
+  "tooltipWhitelisted": {
+    "message": "Ada di daftar putih"
+  },
+  "tooltipAudio": {
+    "message": "Memutar audio"
+  },
+  "tooltipForm": {
+    "message": "Formulir belum disimpan"
+  },
+  "tooltipSnoozed": {
+    "message": "Ditunda"
+  },
+  "tooltipTimeLeft": {
+    "message": "Waktu hingga pembongkaran otomatis"
+  },
+  "unloadTab": {
+    "message": "Bongkar"
+  },
+  "forceUnloadTab": {
+    "message": "Bongkar paksa"
+  },
+  "snooze": {
+    "message": "Tunda"
+  },
+  "cancelSnooze": {
+    "message": "Batalkan tunda"
+  },
+  "snoozeSiteFor": {
+    "message": "Situs $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Buka tab"
+  },
+  "deleteSession": {
+    "message": "Hapus"
+  },
+  "removeDomain": {
+    "message": "Hapus"
+  },
+  "nTabs": {
+    "message": "$1 tab",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Buka panel samping"
+  },
+  "settings": {
+    "message": "Pengaturan"
+  },
+  "dismiss": {
+    "message": "Tutup"
+  },
+  "leaveReview": {
+    "message": "Beri ulasan"
+  },
+  "systemRamUsage": {
+    "message": "Penggunaan RAM sistem"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ ambang $2 - tab mungkin dibongkar",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Jeda pembongkaran otomatis"
+  },
+  "resumeAutoSuspend": {
+    "message": "Lanjutkan pembongkaran otomatis"
+  },
+  "refresh": {
+    "message": "Segarkan"
+  },
+  "whatsNew": {
+    "message": "Yang baru"
+  },
+  "switchToLightMode": {
+    "message": "Beralih ke mode terang"
+  },
+  "switchToDarkMode": {
+    "message": "Beralih ke mode gelap"
+  },
+  "justNow": {
+    "message": "baru saja"
+  },
+  "timeAgo": {
+    "message": "$1 lalu",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

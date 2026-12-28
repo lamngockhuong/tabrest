@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "Descarga automática reanudada"
+  },
+  "localeCode": {
+    "message": "es"
+  },
+  "filterAll": {
+    "message": "Todas"
+  },
+  "badgeActive": {
+    "message": "activa"
+  },
+  "badgePinned": {
+    "message": "fijada"
+  },
+  "badgeWhitelisted": {
+    "message": "segura"
+  },
+  "badgeAudio": {
+    "message": "audio"
+  },
+  "badgeForm": {
+    "message": "formulario"
+  },
+  "badgeSnoozed": {
+    "message": "pospuesta"
+  },
+  "tooltipPinned": {
+    "message": "Fijada"
+  },
+  "tooltipWhitelisted": {
+    "message": "En la lista blanca"
+  },
+  "tooltipAudio": {
+    "message": "Reproduciendo audio"
+  },
+  "tooltipForm": {
+    "message": "Formulario sin guardar"
+  },
+  "tooltipSnoozed": {
+    "message": "Pospuesta"
+  },
+  "tooltipTimeLeft": {
+    "message": "Tiempo hasta la descarga automática"
+  },
+  "unloadTab": {
+    "message": "Descargar"
+  },
+  "forceUnloadTab": {
+    "message": "Forzar descarga"
+  },
+  "snooze": {
+    "message": "Posponer"
+  },
+  "cancelSnooze": {
+    "message": "Cancelar posposición"
+  },
+  "snoozeSiteFor": {
+    "message": "Sitio $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Abrir pestañas"
+  },
+  "deleteSession": {
+    "message": "Eliminar"
+  },
+  "removeDomain": {
+    "message": "Eliminar"
+  },
+  "nTabs": {
+    "message": "$1 pestañas",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Abrir panel lateral"
+  },
+  "settings": {
+    "message": "Configuración"
+  },
+  "dismiss": {
+    "message": "Descartar"
+  },
+  "leaveReview": {
+    "message": "Dejar una reseña"
+  },
+  "systemRamUsage": {
+    "message": "Uso de RAM del sistema"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ umbral $2 - es posible que se descarguen pestañas",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Pausar la descarga automática"
+  },
+  "resumeAutoSuspend": {
+    "message": "Reanudar la descarga automática"
+  },
+  "refresh": {
+    "message": "Actualizar"
+  },
+  "whatsNew": {
+    "message": "Novedades"
+  },
+  "switchToLightMode": {
+    "message": "Cambiar al modo claro"
+  },
+  "switchToDarkMode": {
+    "message": "Cambiar al modo oscuro"
+  },
+  "justNow": {
+    "message": "ahora mismo"
+  },
+  "timeAgo": {
+    "message": "hace $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

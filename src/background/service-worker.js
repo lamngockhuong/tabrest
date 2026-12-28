@@ -77,6 +77,7 @@ import {
   checkAndUnloadInactiveTabs,
   cleanupStaleActivity,
   ensureTabActivityLoaded,
+  getEffectiveDelayMinutes,
   getTabActivityMap,
   initTabTracker,
   moveTabActivity,
@@ -791,7 +792,7 @@ async function getTabsWithStatus(windowId) {
   await ensureTabActivityLoaded();
   const tabActivity = getTabActivityMap();
   const now = Date.now();
-  const unloadDelay = settings.unloadDelayMinutes * 60 * 1000;
+  const unloadDelay = getEffectiveDelayMinutes(settings) * 60 * 1000;
   // While globally paused, no tab is on a countdown - hide per-tab timers.
   const paused = await isPaused();
 

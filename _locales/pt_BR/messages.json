@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "Descarregamento automático retomado"
+  },
+  "localeCode": {
+    "message": "pt-BR"
+  },
+  "filterAll": {
+    "message": "Todas"
+  },
+  "badgeActive": {
+    "message": "ativa"
+  },
+  "badgePinned": {
+    "message": "fixada"
+  },
+  "badgeWhitelisted": {
+    "message": "segura"
+  },
+  "badgeAudio": {
+    "message": "áudio"
+  },
+  "badgeForm": {
+    "message": "formulário"
+  },
+  "badgeSnoozed": {
+    "message": "adiada"
+  },
+  "tooltipPinned": {
+    "message": "Fixada"
+  },
+  "tooltipWhitelisted": {
+    "message": "Na lista branca"
+  },
+  "tooltipAudio": {
+    "message": "Reproduzindo áudio"
+  },
+  "tooltipForm": {
+    "message": "Formulário não salvo"
+  },
+  "tooltipSnoozed": {
+    "message": "Adiada"
+  },
+  "tooltipTimeLeft": {
+    "message": "Tempo até o descarregamento automático"
+  },
+  "unloadTab": {
+    "message": "Descarregar"
+  },
+  "forceUnloadTab": {
+    "message": "Forçar descarregamento"
+  },
+  "snooze": {
+    "message": "Adiar"
+  },
+  "cancelSnooze": {
+    "message": "Cancelar adiamento"
+  },
+  "snoozeSiteFor": {
+    "message": "Site $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Abrir abas"
+  },
+  "deleteSession": {
+    "message": "Excluir"
+  },
+  "removeDomain": {
+    "message": "Remover"
+  },
+  "nTabs": {
+    "message": "$1 abas",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Abrir painel lateral"
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "dismiss": {
+    "message": "Dispensar"
+  },
+  "leaveReview": {
+    "message": "Deixar uma avaliação"
+  },
+  "systemRamUsage": {
+    "message": "Uso de RAM do sistema"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ limite $2 - abas podem ser descarregadas",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Pausar o descarregamento automático"
+  },
+  "resumeAutoSuspend": {
+    "message": "Retomar o descarregamento automático"
+  },
+  "refresh": {
+    "message": "Atualizar"
+  },
+  "whatsNew": {
+    "message": "Novidades"
+  },
+  "switchToLightMode": {
+    "message": "Mudar para o modo claro"
+  },
+  "switchToDarkMode": {
+    "message": "Mudar para o modo escuro"
+  },
+  "justNow": {
+    "message": "agora mesmo"
+  },
+  "timeAgo": {
+    "message": "há $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

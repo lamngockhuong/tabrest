@@ -3,10 +3,17 @@ import {
   REPORT_REASONS,
   REPORTER_COMMANDS,
   SETTINGS_DEFAULTS,
+  STORAGE_KEYS,
   UNLOAD_BLOCKED_MESSAGE_KEYS,
 } from "../shared/constants.js";
 import { sanitizeString } from "../shared/error-reporter.js";
-import { localizeHtml, t } from "../shared/i18n.js";
+import {
+  formatMinutesShort,
+  formatRelativeTime,
+  formatUnit,
+  localizeHtml,
+  t,
+} from "../shared/i18n.js";
 import { icon, injectIcons } from "../shared/icons.js";
 import { exportPayload, parseImport } from "../shared/import-export.js";
 import {
@@ -185,19 +192,15 @@ function attachFaviconErrorHandlers(container, selector) {
   });
 }
 
-// Format a minute count as a compact label: "45m", "2h", "1h20m".
-function formatMinutesShort(mins) {
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  if (h === 0) return `${m}m`;
-  if (m === 0) return `${h}h`;
-  return `${h}h${m}m`;
+// Translated text for use inside a double-quoted HTML attribute
+function tooltip(key) {
+  return escapeHtml(t(key));
 }
 
 // Get status badge HTML for a tab
 function getStatusBadge(tab) {
   if (tab.active) {
-    return `<span class="badge badge-active">${icon("zap", 12)} active</span>`;
+    return `<span class="badge badge-active">${icon("zap", 12)} ${t("badgeActive")}</span>`;
   }
   if (tab.discarded) {
     return `<span class="badge badge-sleeping">${icon("moon", 12)} zzz</span>`;
@@ -205,21 +208,21 @@ function getStatusBadge(tab) {
   // Pin badge shows for any pinned tab, including when unloadPinnedTabs=true
   // (pin is intrinsic; protectionReason from background omits it for this reason).
   if (tab.pinned) {
-    return `<span class="badge badge-protected" title="Pinned">${icon("pin", 12)} pin</span>`;
+    return `<span class="badge badge-protected" title="${tooltip("tooltipPinned")}">${icon("pin", 12)} ${t("badgePinned")}</span>`;
   }
   if (tab.isProtected) {
     const badges = {
-      whitelist: { icon: "shield", text: "safe", title: "Whitelisted" },
-      audio: { icon: "volume", text: "audio", title: "Playing audio" },
-      form: { icon: "fileText", text: "form", title: "Unsaved form" },
-      snooze: { icon: "pause", text: "snooze", title: "Snoozed" },
+      whitelist: { icon: "shield", text: "badgeWhitelisted", title: "tooltipWhitelisted" },
+      audio: { icon: "volume", text: "badgeAudio", title: "tooltipAudio" },
+      form: { icon: "fileText", text: "badgeForm", title: "tooltipForm" },
+      snooze: { icon: "pause", text: "badgeSnoozed", title: "tooltipSnoozed" },
     };
     const badge = badges[tab.protectionReason] || badges.whitelist;
-    return `<span class="badge badge-protected" title="${badge.title}">${icon(badge.icon, 12)} ${badge.text}</span>`;
+    return `<span class="badge badge-protected" title="${tooltip(badge.title)}">${icon(badge.icon, 12)} ${t(badge.text)}</span>`;
   }
   if (tab.timeUntilUnload !== null && tab.timeUntilUnload > 0) {
     const label = formatMinutesShort(Math.ceil(tab.timeUntilUnload / 60000));
-    return `<span class="badge badge-timer" title="Time until auto-unload">${icon("clock", 12)} ${label}</span>`;
+    return `<span class="badge badge-timer" title="${tooltip("tooltipTimeLeft")}">${icon("clock", 12)} ${label}</span>`;
   }
   return "";
 }
@@ -284,20 +287,6 @@ function setupCollapsible(toggleId, bodyId) {
   });
 }
 
-// Relative time helper
-function relativeTime(ts) {
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  if (days === 1) return "yesterday";
-  if (days < 7) return `${days}d ago`;
-  return new Date(ts).toLocaleDateString();
-}
-
 // --- Core Functions ---
 
 // Load current settings into UI
@@ -307,27 +296,18 @@ async function loadSettings() {
   elements.thresholdSelect.value = settings.memoryThresholdPercent;
 }
 
-// Update stats strip display
+// Update stats strip display, except PROTECTED (see updateFilterCounts)
 async function updateStats() {
   // Batch all async operations
-  const [allTabs, currentWindowTabs, statsResult, settings, memoryInfo] = await Promise.all([
+  const [allTabs, statsResult, settings, memoryInfo] = await Promise.all([
     chrome.tabs.query({}),
-    chrome.tabs.query({ currentWindow: true }),
-    chrome.storage.local.get("stats"),
+    chrome.storage.local.get(STORAGE_KEYS.STATS),
     getSettings(),
     sendCommand("get-memory-info"),
   ]);
 
   const discardedCount = allTabs.filter((t) => t.discarded).length;
-  const protectedCount = currentWindowTabs.filter(
-    (t) =>
-      t.active ||
-      (t.pinned && !settings.unloadPinnedTabs) ||
-      (settings.protectAudioTabs && t.audible),
-  ).length;
-
   elements.statSleeping.textContent = discardedCount;
-  elements.statProtected.textContent = protectedCount;
 
   // Use formatBytes from utils.js
   if (statsResult.stats?.memorySaved) {
@@ -346,10 +326,10 @@ async function updateStats() {
     const threshold = settings.memoryThresholdPercent || 0;
     if (threshold > 0 && usagePercent >= threshold) {
       elements.ramStat.classList.add("warning");
-      elements.ramStat.title = `RAM ${usagePercent}% ≥ threshold ${threshold}% - tabs may be unloaded`;
+      elements.ramStat.title = t("ramAboveThreshold", [`${usagePercent}%`, `${threshold}%`]);
     } else {
       elements.ramStat.classList.remove("warning");
-      elements.ramStat.title = `System RAM usage: ${usagePercent}%`;
+      elements.ramStat.title = `${t("systemRamUsage")}: ${usagePercent}%`;
     }
   }
 }
@@ -511,7 +491,7 @@ function getTabCategory(tab) {
   return "active";
 }
 
-// Update filter counts
+// Update filter counts, and PROTECTED in the stats strip, which is the same number
 function updateFilterCounts(tabs) {
   const counts = { all: tabs.length, sleeping: 0, snoozed: 0, protected: 0 };
   for (const tab of tabs) {
@@ -524,6 +504,7 @@ function updateFilterCounts(tabs) {
   elements.filterCountSleeping.textContent = counts.sleeping;
   elements.filterCountSnoozed.textContent = counts.snoozed;
   elements.filterCountProtected.textContent = counts.protected;
+  elements.statProtected.textContent = counts.protected;
 
   setChipDisabled("sleeping", counts.sleeping === 0);
   setChipDisabled("snoozed", counts.snoozed === 0);
@@ -578,7 +559,7 @@ function renderTabItem(tab) {
       </div>
       <div class="tab-status">
         ${snoozeBtn}
-        ${!tab.active && !tab.discarded ? `<button class="tab-unload-btn" data-tab-id="${tab.id}" title="${tab.isProtected ? "Force unload" : "Unload"}">${icon("moon", 14)}</button>` : ""}
+        ${!tab.active && !tab.discarded ? `<button class="tab-unload-btn" data-tab-id="${tab.id}" title="${tab.isProtected ? tooltip("forceUnloadTab") : tooltip("unloadTab")}">${icon("moon", 14)}</button>` : ""}
         ${statusBadge}
       </div>
     </div>
@@ -590,16 +571,16 @@ function renderSnoozeButton(tab, hostname) {
   if (tab.isSnoozed) {
     const snoozeType = escapeHtml(tab.snoozeInfo?.type || "tab");
     const snoozeDomain = escapeHtml(tab.snoozeInfo?.domain || "");
-    return `<button class="tab-snooze-btn unsnooze" data-tab-id="${tab.id}" data-snooze-type="${snoozeType}" data-snooze-domain="${snoozeDomain}" title="Cancel snooze">${icon("play", 14)}</button>`;
+    return `<button class="tab-snooze-btn unsnooze" data-tab-id="${tab.id}" data-snooze-type="${snoozeType}" data-snooze-domain="${snoozeDomain}" title="${tooltip("cancelSnooze")}">${icon("play", 14)}</button>`;
   }
   return `<div class="snooze-dropdown">
-          <button class="tab-snooze-btn" data-tab-id="${tab.id}" title="Snooze">${icon("pause", 14)}</button>
+          <button class="tab-snooze-btn" data-tab-id="${tab.id}" title="${tooltip("snooze")}">${icon("pause", 14)}</button>
           <div class="snooze-menu">
-            <button data-tab-id="${tab.id}" data-minutes="30">30 min</button>
-            <button data-tab-id="${tab.id}" data-minutes="60">1 hour</button>
-            <button data-tab-id="${tab.id}" data-minutes="120">2 hours</button>
+            <button data-tab-id="${tab.id}" data-minutes="30">${formatUnit(30, "minute", "short")}</button>
+            <button data-tab-id="${tab.id}" data-minutes="60">${formatUnit(1, "hour")}</button>
+            <button data-tab-id="${tab.id}" data-minutes="120">${formatUnit(2, "hour")}</button>
             <hr>
-            <button data-tab-id="${tab.id}" data-domain="${hostname}" data-minutes="60">Site 1h</button>
+            <button data-tab-id="${tab.id}" data-domain="${hostname}" data-minutes="60">${t("snoozeSiteFor", [formatMinutesShort(60)])}</button>
           </div>
         </div>`;
 }
@@ -684,13 +665,13 @@ async function renderSessions() {
         <div class="session-favicon-stack">${favicons}</div>
         <div class="session-info">
           <div class="session-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</div>
-          <div class="session-meta">${s.tabs.length} tabs · ${relativeTime(s.createdAt)}</div>
+          <div class="session-meta">${t("nTabs", [String(s.tabs.length)])} · ${formatRelativeTime(s.createdAt)}</div>
         </div>
         <div class="session-actions">
-          <button class="btn btn-sm session-restore" data-id="${escapeHtml(s.id)}" title="Open tabs">
+          <button class="btn btn-sm session-restore" data-id="${escapeHtml(s.id)}" title="${tooltip("openTabs")}">
             <span data-icon="play"></span>
           </button>
-          <button class="btn btn-sm session-delete" data-id="${escapeHtml(s.id)}" title="Delete">
+          <button class="btn btn-sm session-delete" data-id="${escapeHtml(s.id)}" title="${tooltip("deleteSession")}">
             <span data-icon="trash"></span>
           </button>
         </div>
@@ -1260,6 +1241,13 @@ function setupEventListeners() {
 // --- Initialize ---
 
 async function init() {
+  // Lets popup.css drop the fixed popup width. The panel can be any height, so a
+  // media query alone cannot tell it from the popup.
+  document.documentElement.classList.toggle("side-panel", isSidePanel());
+
+  // Before anything asynchronous, so the page never shows in English first
+  localizeHtml();
+
   // Initialize theme first to prevent flash
   const theme = await initTheme();
   updateThemeIcon(elements.themeIcon, elements.themeToggle, theme);
@@ -1272,7 +1260,6 @@ async function init() {
 
   // Inject SVG icons
   injectIcons();
-  localizeHtml();
 
   // Side panel button starts hidden (see popup.html). Reveal it only in the popup,
   // when the API exists, and only after the target windowId is cached - so it never
@@ -1284,6 +1271,11 @@ async function init() {
       elements.sidePanelBtn.style.display = "";
     });
   }
+
+  // Unloads also happen in the background, and one click can record many of them
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes[STORAGE_KEYS.STATS]) scheduleStatsRefresh();
+  });
 
   // loadSectionState only flips classes; safe to run alongside renderers
   await Promise.allSettled([
@@ -1319,6 +1311,11 @@ function leadingDebounce(fn, delay = SYNC_DEBOUNCE_MS) {
   };
 }
 
+const scheduleStatsRefresh = leadingDebounce(() => {
+  updateStats();
+  renderDetailedStats();
+});
+
 let tabEventSyncBound = false;
 function setupTabEventSync() {
   if (tabEventSyncBound) return;
@@ -1336,8 +1333,13 @@ function setupTabEventSync() {
     if ("discarded" in changeInfo || "title" in changeInfo || "favIconUrl" in changeInfo) {
       scheduleRefresh();
     }
+    // Not covered by the stats listener: statistics can be off, and tabs wake up too
+    if ("discarded" in changeInfo) scheduleStatsRefresh();
   });
-  chrome.tabs.onRemoved.addListener(scheduleRefresh);
+  chrome.tabs.onRemoved.addListener(() => {
+    scheduleRefresh();
+    scheduleStatsRefresh();
+  });
   chrome.tabs.onCreated.addListener(scheduleRefresh);
 
   // Reflect pause changes made elsewhere (expiry from the service worker, another surface).

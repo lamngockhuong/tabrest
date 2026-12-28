@@ -377,6 +377,13 @@ footer {
   background: rgba(255, 255, 255, 0.15);
 }
 
+/* The dark --primary is light, so the label is dark to stay readable */
+[data-theme="dark"] .filter-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--background);
+}
+
 .tab-list {
   max-height: 200px;
   overflow-y: auto;
@@ -1516,6 +1523,14 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* Side panel at any height: popup.js sets the class, because a short window does
+ * not match the media query below. The popup itself needs its fixed width. */
+.side-panel body {
+  width: auto;
+  min-width: 350px;
+  max-width: 100%;
 }
 
 /* Side panel mode: viewport is full window height (~700px+), much taller than

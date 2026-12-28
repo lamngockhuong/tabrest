@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "자동 언로드를 재개했습니다"
+  },
+  "localeCode": {
+    "message": "ko"
+  },
+  "filterAll": {
+    "message": "전체"
+  },
+  "badgeActive": {
+    "message": "활성"
+  },
+  "badgePinned": {
+    "message": "고정"
+  },
+  "badgeWhitelisted": {
+    "message": "안전"
+  },
+  "badgeAudio": {
+    "message": "오디오"
+  },
+  "badgeForm": {
+    "message": "양식"
+  },
+  "badgeSnoozed": {
+    "message": "스누즈"
+  },
+  "tooltipPinned": {
+    "message": "고정됨"
+  },
+  "tooltipWhitelisted": {
+    "message": "허용 목록에 있음"
+  },
+  "tooltipAudio": {
+    "message": "오디오 재생 중"
+  },
+  "tooltipForm": {
+    "message": "저장되지 않은 양식"
+  },
+  "tooltipSnoozed": {
+    "message": "스누즈됨"
+  },
+  "tooltipTimeLeft": {
+    "message": "자동 언로드까지 남은 시간"
+  },
+  "unloadTab": {
+    "message": "언로드"
+  },
+  "forceUnloadTab": {
+    "message": "강제 언로드"
+  },
+  "snooze": {
+    "message": "스누즈"
+  },
+  "cancelSnooze": {
+    "message": "스누즈 취소"
+  },
+  "snoozeSiteFor": {
+    "message": "사이트 $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "탭 열기"
+  },
+  "deleteSession": {
+    "message": "삭제"
+  },
+  "removeDomain": {
+    "message": "제거"
+  },
+  "nTabs": {
+    "message": "탭 $1개",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "측면 패널 열기"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "dismiss": {
+    "message": "닫기"
+  },
+  "leaveReview": {
+    "message": "리뷰 남기기"
+  },
+  "systemRamUsage": {
+    "message": "시스템 RAM 사용량"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ 임계값 $2 - 탭이 언로드될 수 있습니다",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "자동 언로드 일시중지"
+  },
+  "resumeAutoSuspend": {
+    "message": "자동 언로드 재개"
+  },
+  "refresh": {
+    "message": "새로 고침"
+  },
+  "whatsNew": {
+    "message": "새로운 기능"
+  },
+  "switchToLightMode": {
+    "message": "밝은 모드로 전환"
+  },
+  "switchToDarkMode": {
+    "message": "어두운 모드로 전환"
+  },
+  "justNow": {
+    "message": "방금"
+  },
+  "timeAgo": {
+    "message": "$1 전",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }
