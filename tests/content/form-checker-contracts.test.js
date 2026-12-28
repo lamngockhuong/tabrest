@@ -296,7 +296,13 @@ const FORM_CHECKER_SOURCE = readFileSync(
 
 // `remembered` is what the background answers to getFormModified, standing in
 // for a flag stored by a previous copy of the script in the same document.
-function loadFormChecker({ remembered = false } = {}) {
+// `position` is the scroll position it hands back for this tab.
+function loadFormChecker({
+  remembered = false,
+  position = null,
+  scrollY = 0,
+  loadedMsAgo = 0,
+} = {}) {
   const docListeners = {};
   let onMessage;
   const sent = [];
@@ -315,6 +321,7 @@ function loadFormChecker({ remembered = false } = {}) {
       sendMessage: (message) => {
         sent.push(message);
         if (message.action === "getFormModified") return Promise.resolve({ modified: remembered });
+        if (message.action === "takeScrollPosition") return Promise.resolve({ position });
         return Promise.resolve({});
       },
       onMessage: {
@@ -325,16 +332,19 @@ function loadFormChecker({ remembered = false } = {}) {
     },
     storage: { local: { get: () => Promise.resolve({}), set: () => Promise.resolve() } },
   };
-  const window = { addEventListener: () => {} };
+  const window = { addEventListener: () => {}, scrollX: 0, scrollY, scrollTo: vi.fn() };
   vm.runInNewContext(FORM_CHECKER_SOURCE, {
     window,
     document,
     chrome,
     location: { href: "https://example.com/" },
-    performance: {},
+    performance: {
+      now: () => 800 + loadedMsAgo,
+      getEntriesByType: () => [{ loadEventEnd: 800 }],
+    },
     setInterval: () => 1,
     clearInterval: () => {},
-    setTimeout: () => 1,
+    setTimeout: (fn) => fn(),
   });
 
   const hasFormData = () =>
@@ -342,7 +352,14 @@ function loadFormChecker({ remembered = false } = {}) {
       onMessage({ action: "checkFormData" }, {}, (r) => resolve(r.hasFormData));
     });
   const marks = () => sent.filter((m) => m.action === "markFormModified").length;
-  return { body, hasFormData, marks, fireInput: (event) => docListeners.input(event) };
+  return {
+    body,
+    hasFormData,
+    marks,
+    sent,
+    scrollTo: window.scrollTo,
+    fireInput: (event) => docListeners.input(event),
+  };
 }
 
 describe("form-checker-contracts: form-modified flag cannot be set by the page", () => {
@@ -388,5 +405,29 @@ describe("form-checker-contracts: form-modified flag survives re-injection", () 
     // Extension updated or reloaded: the new copy starts with no input events
     const reinjected = loadFormChecker({ remembered: true });
     expect(await reinjected.hasFormData()).toBe(true);
+  });
+});
+
+describe("form-checker-contracts: scroll restore is a fallback", () => {
+  const position = { x: 0, y: 900 };
+  const settle = () => new Promise((resolve) => setTimeout(resolve));
+
+  it("restores the saved position when the page is still at the top", async () => {
+    const { scrollTo } = loadFormChecker({ position });
+    await settle();
+    expect(scrollTo).toHaveBeenCalledWith(0, 900);
+  });
+
+  it("leaves the page alone when Chrome or the user already scrolled it", async () => {
+    const { scrollTo } = loadFormChecker({ position, scrollY: 300 });
+    await settle();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("a script injected long after the load only clears the saved entry", async () => {
+    const { scrollTo, sent } = loadFormChecker({ position, loadedMsAgo: 60000 });
+    await settle();
+    expect(sent).toContainEqual({ action: "takeScrollPosition" });
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 });

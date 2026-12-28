@@ -28,8 +28,17 @@ if (!window.__tabrestFormCheckLoaded) {
     // Unknown actions: return nothing so the channel closes instead of hanging the sender
   });
 
+  // This script can be injected minutes after the page loaded, when the user
+  // has already chosen where to be on it
+  const RESTORE_WINDOW_MS = 5000;
+  function loadedLongAgo() {
+    const loadedAt = performance.getEntriesByType("navigation")[0]?.loadEventEnd;
+    return loadedAt > 0 && performance.now() - loadedAt > RESTORE_WINDOW_MS;
+  }
+
   /**
-   * Restore the scroll position saved for this tab before it was discarded
+   * Restore the scroll position saved for this tab before it was discarded.
+   * Always asks for it, since the service worker forgets the entry once taken.
    */
   async function restoreScrollPosition() {
     // Check if extension context is valid
@@ -39,9 +48,12 @@ if (!window.__tabrestFormCheckLoaded) {
       // The service worker matches the saved entry against this tab's URL
       const response = await chrome.runtime.sendMessage({ action: "takeScrollPosition" });
       const saved = response?.position;
-      if (!saved) return;
+      if (!saved || loadedLongAgo()) return;
       // Small delay to ensure page is rendered
       setTimeout(() => {
+        // Chrome usually restores the position itself, and the user may have
+        // scrolled since; only step in when the page is still at the top
+        if (window.scrollX || window.scrollY) return;
         window.scrollTo(saved.x, saved.y);
       }, 100);
     } catch {

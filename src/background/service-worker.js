@@ -40,7 +40,13 @@ import {
   setupMemoryCheckAlarm,
 } from "./memory-monitor.js";
 import { isExtensionPageSender, MESSAGE_ROUTES, resolveMessageRoute } from "./message-route.js";
-import { takeScrollPosition, takeYouTubeTimestamp } from "./page-state-store.js";
+import {
+  cleanupStaleScrollPositions,
+  moveScrollPosition,
+  removeScrollPosition,
+  takeScrollPosition,
+  takeYouTubeTimestamp,
+} from "./page-state-store.js";
 import {
   cleanupExpiredPause,
   clearPause,
@@ -62,6 +68,7 @@ import {
   getActiveSnoozes,
   getSnoozeData,
   getTabSnoozeInfo,
+  moveTabSnooze,
   snoozeDomain,
   snoozeTab,
 } from "./snooze-manager.js";
@@ -72,6 +79,7 @@ import {
   ensureTabActivityLoaded,
   getTabActivityMap,
   initTabTracker,
+  moveTabActivity,
   removeTabActivity,
   setupTabCheckAlarm,
   syncAllTabs,
@@ -138,22 +146,22 @@ chrome.action.onClicked.addListener(async (tab) => {
 });
 
 async function initCore() {
-  const [, , , , allTabs] = await Promise.all([
-    initErrorReporter(),
-    initTabTracker(),
-    initMemoryMonitor(),
-    initStats(),
-    chrome.tabs.query({}),
+  await Promise.all([initErrorReporter(), initTabTracker(), initMemoryMonitor(), initStats()]);
+  await Promise.all([
+    syncAllTabs(),
+    configureToolbarAction(),
+    setupSnoozeCleanupAlarm(),
+    cleanupStaleScrollPositions().catch((e) =>
+      console.warn("[TabRest] Cleaning scroll positions failed:", e),
+    ),
   ]);
-  await Promise.all([syncAllTabs(allTabs), configureToolbarAction(), setupSnoozeCleanupAlarm()]);
-  return allTabs;
 }
 
 // Browser startup - initialize trackers and auto-unload
 chrome.runtime.onStartup.addListener(async () => {
-  const allTabs = await initCore();
+  await initCore();
   await Promise.all([
-    cleanupStaleActivity(allTabs),
+    cleanupStaleActivity(),
     syncHostPermissionState(false),
     clearAllFormModified(),
   ]);
@@ -427,13 +435,28 @@ async function eagerInjectFormChecker(tabId, tabUrl) {
   await ensureFormCheckerInjected(tabId, tabUrl);
 }
 
-// Tab removed - clean up activity entry, memory entry, and update badge
-chrome.tabs.onRemoved.addListener((tabId) => {
-  removeTabActivity(tabId);
+// State of the document a tab showed; meaningless once that document is gone
+function forgetTabDocument(tabId) {
   removeTabMemory(tabId);
   clearInjectedTab(tabId);
   clearFormModified(tabId).catch(() => {});
+}
+
+// Tab removed - clean up its entries and update badge
+chrome.tabs.onRemoved.addListener((tabId) => {
+  removeTabActivity(tabId);
+  removeScrollPosition(tabId).catch(() => {});
+  forgetTabDocument(tabId);
   updateBadge();
+});
+
+// Unloading a tab can give it a new id. Chrome reports that here and does not
+// fire onRemoved for the old id, so move what belongs to the tab itself.
+chrome.tabs.onReplaced.addListener((newId, oldId) => {
+  moveTabActivity(newId, oldId);
+  moveTabSnooze(newId, oldId).catch((e) => console.warn("[TabRest] Moving snooze failed:", e));
+  moveScrollPosition(newId, oldId).catch(() => {});
+  forgetTabDocument(oldId);
 });
 
 // Alarm handler for periodic checks
@@ -448,6 +471,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     if (systemCount + perTabCount > 0) updateBadge();
   } else if (alarm.name === ALARM_NAMES.SNOOZE_CLEANUP) {
     await cleanupExpiredSnooze();
+    await cleanupStaleScrollPositions().catch(() => {});
     // Backstop for the one-shot PAUSE_EXPIRY alarm (e.g. if it was lost).
     if (await cleanupExpiredPause()) updateBadge();
   } else if (alarm.name === ALARM_NAMES.PAUSE_EXPIRY) {

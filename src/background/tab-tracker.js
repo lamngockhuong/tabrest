@@ -10,8 +10,9 @@ const tabActivity = {};
 let saveTimeout = null;
 let loadPromise = null;
 let loaded = false;
-// Tabs closed before the load finished, so the load does not bring them back
-const removedBeforeLoad = new Set();
+// Closed and replaced tabs seen before the load finished: each entry applies the
+// same change to the stored map, so the load does not bring back an old state
+const changesBeforeLoad = [];
 
 // Load persisted activity once per service worker start. Chrome can wake the
 // worker for any event without firing onStartup/onInstalled, so everything that
@@ -20,11 +21,12 @@ const removedBeforeLoad = new Set();
 export function ensureTabActivityLoaded() {
   loadPromise ??= getTabActivity()
     .then((stored) => {
+      for (const change of changesBeforeLoad) change(stored);
+      changesBeforeLoad.length = 0;
       for (const [tabId, lastActive] of Object.entries(stored)) {
-        if (tabId in tabActivity || removedBeforeLoad.has(tabId)) continue;
+        if (tabId in tabActivity) continue;
         tabActivity[tabId] = lastActive;
       }
-      removedBeforeLoad.clear();
       loaded = true;
     })
     .catch((error) => {
@@ -61,8 +63,23 @@ export function updateTabActivity(tabId) {
 
 // Remove activity entry when tab is closed
 export function removeTabActivity(tabId) {
-  delete tabActivity[tabId];
-  if (!loaded) removedBeforeLoad.add(String(tabId));
+  changeActivity((activity) => {
+    delete activity[tabId];
+  });
+}
+
+// Move the activity entry to the id Chrome gave the tab when it was replaced
+export function moveTabActivity(newId, oldId) {
+  changeActivity((activity) => {
+    if (!(oldId in activity)) return;
+    activity[newId] = Math.max(activity[oldId], activity[newId] ?? 0);
+    delete activity[oldId];
+  });
+}
+
+function changeActivity(change) {
+  change(tabActivity);
+  if (!loaded) changesBeforeLoad.push(change);
   debouncedSave();
 }
 
@@ -180,9 +197,10 @@ function debouncedSave() {
   }, 1000);
 }
 
-// Clean up activity entries for tabs that no longer exist
-export async function cleanupStaleActivity(allTabs = null) {
-  const tabs = allTabs ?? (await chrome.tabs.query({}));
+// Clean up activity entries for tabs that no longer exist. Queries the tabs
+// itself: with an older list, a tab replaced since then would look closed.
+export async function cleanupStaleActivity() {
+  const tabs = await chrome.tabs.query({});
   const validTabIds = new Set(tabs.map((t) => t.id));
 
   let cleaned = 0;
@@ -200,8 +218,8 @@ export async function cleanupStaleActivity(allTabs = null) {
 }
 
 // Initialize activity for all existing tabs
-export async function syncAllTabs(allTabs = null) {
-  const tabs = allTabs ?? (await chrome.tabs.query({}));
+export async function syncAllTabs() {
+  const tabs = await chrome.tabs.query({});
   const now = Date.now();
 
   for (const tab of tabs) {

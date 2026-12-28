@@ -48,6 +48,7 @@ global.chrome = {
     onActivated: { addListener: vi.fn() },
     onUpdated: { addListener: vi.fn() },
     onRemoved: { addListener: vi.fn() },
+    onReplaced: { addListener: vi.fn() },
   },
   windows: {
     getLastFocused: vi.fn(() => Promise.resolve({ id: 1 })),

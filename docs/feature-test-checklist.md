@@ -194,6 +194,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Cancel snooze → tab/domain returns to normal eligibility.
 - [ ] Snooze persists across browser restart (within window).
 - [ ] Snooze expires automatically when the timer elapses.
+- [ ] Snooze a tab, unload it by hand, open it again → still snoozed.
 
 ## 21. Suspend Warning Toast
 - [ ] Toggle `Show suspend warning` ON; delay = 3000 ms.
@@ -216,6 +217,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Restore scroll position` ON.
 - [ ] Scroll halfway down a long page; let tab discard.
 - [ ] Re-open tab → restores within ±50 px of original scroll position.
+- [ ] After closing the tab, or re-opening it with form protection on, its entry is gone from `tabrest_scroll_positions`.
 - [ ] Cap of 100 entries: discard 110 distinct tabs and verify the oldest entries drop from `tabrest_scroll_positions` (chrome.storage.local).
 
 ## 24. Tab Groups
