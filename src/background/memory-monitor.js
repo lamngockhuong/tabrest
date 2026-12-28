@@ -20,12 +20,13 @@ export async function initMemoryMonitor() {
   await setupMemoryCheckAlarm();
 }
 
-// Setup periodic memory check alarm based on settings
+// Setup periodic memory check alarm based on settings. The alarm drives both the
+// RAM threshold and the per-tab JS heap limit, so either one needs it.
 export async function setupMemoryCheckAlarm() {
   await chrome.alarms.clear(ALARM_NAMES.MEMORY_CHECK);
 
   const settings = await getSettings();
-  if (settings.memoryThresholdPercent > 0) {
+  if (settings.memoryThresholdPercent > 0 || settings.perTabJsHeapThresholdMB > 0) {
     // Check every 30 seconds
     chrome.alarms.create(ALARM_NAMES.MEMORY_CHECK, {
       periodInMinutes: 0.5,

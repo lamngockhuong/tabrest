@@ -49,11 +49,11 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 
 ## 3. Tự động giải phóng - Giới hạn vùng nhớ JavaScript từng tab
 
-- [ ] Đặt `Per-tab JS heap limit` = 100 MB (Options). Vẫn bật `Memory threshold`: khi [#170](https://github.com/lamngockhuong/tabrest/issues/170) chưa sửa, giới hạn này không được kiểm tra nếu ngưỡng RAM là Disabled.
+- [ ] Đặt `Per-tab JS heap limit` = 100 MB (Options). Thử cả khi `Memory threshold` bật và khi Disabled: giới hạn này hoạt động ở cả hai trường hợp, và khi ngưỡng RAM là Disabled thì không tab nào bị giải phóng vì RAM.
 - [ ] Nếu đã cấp quyền máy chủ cho trình kiểm tra biểu mẫu, `chrome.scripting` chèn trình báo cáo vùng nhớ; nếu chưa, cửa sổ hiện thông báo khôi phục quyền.
 - [ ] Mở trang nặng (Figma, Google Sheet lớn) và đợi > 30 giây.
 - [ ] Tab được giải phóng khi vùng nhớ > 100 MB.
-- [ ] Đặt giới hạn = 0 → tắt giám sát vùng nhớ.
+- [ ] Đặt giới hạn = 0 → tắt giám sát vùng nhớ. Khi `Memory threshold` cũng Disabled, `chrome.alarms.getAll()` trong bảng điều khiển của service worker không có `memory-check-alarm`.
 
 ## 4. Tự động giải phóng - Khi khởi động
 
@@ -342,7 +342,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 
 ## 39. Độ bền của service worker
 
-- [ ] Đặt `Memory threshold` = Disabled trước; báo thức 30 giây của nó giữ worker chạy và có thể che lỗi.
+- [ ] Đặt `Memory threshold` và `Per-tab JS heap limit` = Disabled trước; báo thức 30 giây của chúng giữ worker chạy và có thể che lỗi.
 - [ ] Mở vài tab rồi dừng worker tại `chrome://serviceworker-internals` (hoặc đóng DevTools của worker và đợi > 30 giây để Chrome tự dừng).
 - [ ] Để yên các tab cho đến khi hết thời gian chờ.
 - [ ] Worker tự thức qua `chrome.alarms`; tự động giải phóng vẫn chạy.
