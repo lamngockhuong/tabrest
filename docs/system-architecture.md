@@ -318,7 +318,7 @@ service-worker.js
 | Alarm                  | Interval   | Purpose                |
 | ---------------------- | ---------- | ---------------------- |
 | `tab-check-alarm`      | 1 minute   | Check inactive tabs    |
-| `memory-check-alarm`   | 30 seconds | Check RAM usage        |
+| `memory-check-alarm`   | 30 seconds | Check RAM usage and per-tab JS heap |
 | `snooze-cleanup-alarm` | 5 minutes  | Remove expired snoozes and stale scroll positions |
 | `pause-expiry-alarm` (`ALARM_NAMES.PAUSE_EXPIRY`) | One-shot, at pause deadline | Refresh badge when a timed pause expires (periodic tab-check alarm is the backstop) |
 

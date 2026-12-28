@@ -49,11 +49,11 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 
 ## 3. Auto-Unload - Per-Tab JS Heap Limit
 
-- [ ] Set `Per-tab JS heap limit` = 100 MB (Options). Keep `Memory threshold` on: until [#170](https://github.com/lamngockhuong/tabrest/issues/170) is fixed, the limit is not checked when the threshold is Disabled.
+- [ ] Set `Per-tab JS heap limit` = 100 MB (Options). Test with `Memory threshold` on and with it Disabled: the limit works either way, and with the threshold Disabled no tab unloads because of RAM.
 - [ ] If the form-checker host permission was previously granted, `chrome.scripting` injects the heap reporter; otherwise verify the recovery banner appears in the popup.
 - [ ] Open a heavy site (e.g., Figma, large Google Sheet) and wait > 30s.
 - [ ] Tab discards once heap > 100 MB.
-- [ ] Set limit = 0 → heap monitoring disabled.
+- [ ] Set limit = 0 → heap monitoring disabled. With `Memory threshold` also Disabled, `chrome.alarms.getAll()` in the service worker console does not list `memory-check-alarm`.
 
 ## 4. Auto-Unload - Startup
 
@@ -343,7 +343,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 
 ## 39. Service Worker Resilience
 
-- [ ] Set `Memory threshold` = Disabled first; its 30 s alarm keeps the worker alive and can hide problems.
+- [ ] Set `Memory threshold` and `Per-tab JS heap limit` = Disabled first; their 30 s alarm keeps the worker alive and can hide problems.
 - [ ] Open a few tabs, then stop the worker at `chrome://serviceworker-internals` (or close its DevTools and wait > 30 s for Chrome to stop it).
 - [ ] Leave the tabs alone until the delay has passed.
 - [ ] Worker auto-wakes via `chrome.alarms`; auto-unload still fires.
