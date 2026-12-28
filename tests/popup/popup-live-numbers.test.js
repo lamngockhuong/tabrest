@@ -19,8 +19,13 @@ class FakeElement {
     };
   }
   appendChild() {}
+  insertBefore() {}
+  remove() {}
   setAttribute() {}
   getAttribute() {
+    return null;
+  }
+  querySelector() {
     return null;
   }
   querySelectorAll() {
@@ -91,7 +96,8 @@ beforeEach(() => {
     getElementById: el,
     querySelector: () => null,
     querySelectorAll: () => [],
-    createElement: () => new FakeElement(),
+    createElement: () =>
+      Object.assign(new FakeElement(), { content: { firstElementChild: new FakeElement() } }),
     addEventListener() {},
   });
   Object.assign(chrome.tabs, { onCreated: event(), onAttached: event() });

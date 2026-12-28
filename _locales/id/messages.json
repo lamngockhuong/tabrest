@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Bongkar kanan"
+  },
+  "unloadLeftShort": {
+    "message": "Bongkar kiri"
+  },
+  "noTabsMatchFilter": {
+    "message": "Tidak ada tab yang cocok dengan filter ini"
+  },
+  "tabListFailed": {
+    "message": "Tidak dapat memuat tab"
+  },
+  "copyFailed": {
+    "message": "Gagal menyalin. Silakan salin secara manual."
+  },
+  "sessionLimitReached": {
+    "message": "Jumlah sesi maksimum tercapai ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "Tidak ada tab yang dapat disimpan di jendela ini"
+  },
+  "sessionNotFound": {
+    "message": "Sesi tidak ditemukan"
+  },
+  "noRestorableTabs": {
+    "message": "Tidak ada tab yang dapat dipulihkan"
+  },
+  "newTab": {
+    "message": "Tab Baru"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Tab dibongkar (Timer)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Tab dibongkar (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Tidak aktif selama $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Penggunaan RAM: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

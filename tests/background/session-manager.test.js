@@ -85,7 +85,7 @@ describe("session-manager", () => {
 
       const result = await saveSession("New");
       expect(result.success).toBe(false);
-      expect(result.error).toContain("Maximum");
+      expect(result.error).toBe("sessionLimitReached");
     });
 
     it("rejects when no saveable tabs in window", async () => {
@@ -94,7 +94,7 @@ describe("session-manager", () => {
 
       const result = await saveSession();
       expect(result.success).toBe(false);
-      expect(result.error).toMatch(/No saveable/);
+      expect(result.error).toBe("noSaveableTabs");
     });
   });
 
@@ -119,7 +119,7 @@ describe("session-manager", () => {
       chrome.storage.local.get.mockResolvedValue({ [SESSIONS_KEY]: [] });
       const result = await restoreSession("missing");
       expect(result.success).toBe(false);
-      expect(result.error).toMatch(/not found/);
+      expect(result.error).toBe("sessionNotFound");
     });
 
     it("returns error when no restorable tabs", async () => {
@@ -129,7 +129,7 @@ describe("session-manager", () => {
       chrome.storage.local.get.mockResolvedValue({ [SESSIONS_KEY]: sessions });
       const result = await restoreSession("s1");
       expect(result.success).toBe(false);
-      expect(result.error).toMatch(/No restorable/);
+      expect(result.error).toBe("noRestorableTabs");
     });
 
     it("opens tabs without closing existing in 'open' mode (default)", async () => {

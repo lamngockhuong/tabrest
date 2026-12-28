@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Décharger à droite"
+  },
+  "unloadLeftShort": {
+    "message": "Décharger à gauche"
+  },
+  "noTabsMatchFilter": {
+    "message": "Aucun onglet ne correspond à ce filtre"
+  },
+  "tabListFailed": {
+    "message": "Impossible de charger les onglets"
+  },
+  "copyFailed": {
+    "message": "Échec de la copie. Veuillez copier manuellement."
+  },
+  "sessionLimitReached": {
+    "message": "Nombre maximal de sessions atteint ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "Aucun onglet enregistrable dans la fenêtre"
+  },
+  "sessionNotFound": {
+    "message": "Session introuvable"
+  },
+  "noRestorableTabs": {
+    "message": "Aucun onglet à restaurer"
+  },
+  "newTab": {
+    "message": "Nouvel onglet"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Onglet déchargé (minuteur)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Onglet déchargé (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Inactif depuis $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Utilisation de la RAM : $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

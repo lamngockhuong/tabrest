@@ -5,6 +5,7 @@ import {
   MEMORY_STALE_THRESHOLD_MS,
   POWER_MODE_CONFIG,
 } from "../shared/constants.js";
+import { t } from "../shared/i18n.js";
 import { hasHostPermission } from "../shared/permissions.js";
 import { getSettings } from "../shared/storage.js";
 import { notifyAutoUnload } from "../shared/utils.js";
@@ -119,7 +120,7 @@ export async function checkMemoryAndUnload() {
       unloadedCount++;
       // Notify if enabled
       if (settings.notifyOnAutoUnload && tab.title) {
-        notifyAutoUnload(tab.title, "memory", `RAM usage: ${usagePercent}%`);
+        notifyAutoUnload(tab.title, "memory", t("notifyRamDetail", [`${usagePercent}%`]));
       }
     }
   }

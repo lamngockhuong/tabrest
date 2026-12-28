@@ -218,7 +218,7 @@ describe("notifyAutoUnload", () => {
     expect(chrome.notifications.create).toHaveBeenCalledTimes(1);
     const [id, opts] = chrome.notifications.create.mock.calls[0];
     expect(id).toMatch(/^tabrest-\d+$/);
-    expect(opts.title).toContain("Timer");
+    expect(opts.title).toBe("notifyTimerTitle");
     expect(opts.message).toContain("...");
     expect(opts.message).toContain("Inactive 30 minutes");
     expect(opts.silent).toBe(true);
@@ -228,15 +228,15 @@ describe("notifyAutoUnload", () => {
   it("creates RAM notification without truncation for short titles", () => {
     notifyAutoUnload("Short Title", "memory", "RAM 85%");
     const [, opts] = chrome.notifications.create.mock.calls[0];
-    expect(opts.title).toContain("RAM");
+    expect(opts.title).toBe("notifyRamTitle");
     expect(opts.message).not.toContain("...");
     expect(opts.message).toContain("Short Title");
   });
 
-  it("falls back to 'Tab' for empty title", () => {
+  it("falls back to a translated name for an empty title", () => {
     notifyAutoUnload(undefined, "timer", "detail");
     const [, opts] = chrome.notifications.create.mock.calls[0];
-    expect(opts.message.startsWith("Tab")).toBe(true);
+    expect(opts.message).toBe("newTab - detail");
   });
 });
 

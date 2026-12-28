@@ -472,7 +472,7 @@ async function loadTabGroups() {
     elements.tabGroupsSection.classList.add("hidden");
   } finally {
     // This section sits above the tab list, so showing or hiding it moves the rows.
-    followSnoozeButton();
+    keepSnoozeMenuOpen();
   }
 }
 
@@ -609,33 +609,129 @@ function placeSnoozeMenu(dropdown) {
   menu.style.left = `${Math.max(0, btn.right - width)}px`;
 }
 
-// Keep an open menu next to its button, or close it once the button is out of view.
-function followSnoozeButton() {
-  const dropdown = document.querySelector(".snooze-dropdown.open");
-  if (!dropdown) return;
+function isSnoozeButtonInView(dropdown) {
   const btn = dropdown.querySelector(".tab-snooze-btn").getBoundingClientRect();
   const list = elements.tabList.getBoundingClientRect();
   const visibleTop = Math.max(list.top, 0);
   const visibleBottom = Math.min(list.bottom, window.innerHeight);
-  if (btn.bottom <= visibleTop || btn.top >= visibleBottom) closeSnoozeMenus();
-  else placeSnoozeMenu(dropdown);
+  return btn.bottom > visibleTop && btn.top < visibleBottom;
 }
 
-// Render filtered tabs to DOM
+// Keep an open menu next to its button, or close it once the button is out of view.
+function followSnoozeButton() {
+  const dropdown = document.querySelector(".snooze-dropdown.open");
+  if (!dropdown) return;
+  if (isSnoozeButtonInView(dropdown)) {
+    dropdown.classList.remove("row-moved-away");
+    placeSnoozeMenu(dropdown);
+  } else if (!dropdown.classList.contains("row-moved-away")) {
+    closeSnoozeMenus();
+  }
+}
+
+// Same after a refresh, which can move the row out of view, e.g. to the top when the tab
+// is pinned. The user did not leave the menu then, so it stays open where it is.
+function keepSnoozeMenuOpen() {
+  const dropdown = document.querySelector(".snooze-dropdown.open");
+  if (dropdown && !isSnoozeButtonInView(dropdown)) dropdown.classList.add("row-moved-away");
+  followSnoozeButton();
+}
+
+// Open the menu of a row drawn again if it was open in the old row
+function carryOverSnoozeMenu(oldRow, newRow) {
+  const from = oldRow.querySelector(".snooze-dropdown.open");
+  const to = newRow?.querySelector(".snooze-dropdown");
+  if (!from || !to) return;
+  to.className = from.className;
+  to.querySelector(".snooze-menu").style.cssText = from.querySelector(".snooze-menu").style.cssText;
+}
+
+// The button in a row that takes the place of one in the old version of that row. Snooze
+// and Cancel snooze share a place, so cancelling with the keyboard keeps the focus there.
+function findSameButton(row, button) {
+  return [...row.querySelectorAll("button")].find(
+    (other) =>
+      other.classList[0] === button.classList[0] &&
+      other.dataset.minutes === button.dataset.minutes &&
+      "domain" in other.dataset === "domain" in button.dataset,
+  );
+}
+
+// Taking a row off the page, even just to move it, drops the keyboard focus inside it
+function restoreRowFocus(row, focused) {
+  const target = row.contains(focused) ? focused : findSameButton(row, focused);
+  if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+}
+
+// Rows in the tab list now: tab id -> { html, favIconUrl, row }
+let tabRows = new Map();
+
+function showTabListMessage(key) {
+  tabRows = new Map();
+  elements.tabList.innerHTML = `<div class="tab-item-empty">${escapeHtml(t(key))}</div>`;
+}
+
+function createTabRow(html, favIconUrl) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  const row = template.content.firstElementChild;
+  attachFaviconErrorHandlers(row, ".tab-favicon");
+  return { html, favIconUrl, row };
+}
+
+// Render filtered tabs to DOM. The list refreshes while the user works in it, so only
+// rows that changed are drawn again: the scroll position, an open menu and the keyboard
+// focus stay.
 function renderFilteredTabs(tabs) {
   if (tabs.length === 0) {
-    elements.tabList.innerHTML = '<div class="tab-item-empty">No tabs match this filter</div>';
+    showTabListMessage("noTabsMatchFilter");
     return;
   }
-  elements.tabList.innerHTML = tabs.map(renderTabItem).join("");
-  attachFaviconErrorHandlers(elements.tabList, ".tab-favicon");
+
+  if (tabRows.size === 0) elements.tabList.innerHTML = ""; // May hold a message
+  const nextRows = new Map();
+  for (const tab of tabs) {
+    const html = renderTabItem(tab);
+    const shown = tabRows.get(tab.id);
+    // The HTML asks Chrome for the icon by page address, so it stays the same for a new icon
+    const unchanged = shown?.html === html && shown.favIconUrl === tab.favIconUrl;
+    nextRows.set(tab.id, unchanged ? shown : createTabRow(html, tab.favIconUrl));
+  }
+
+  const focused = document.activeElement;
+  const focusedRow = focused?.closest(".tab-item");
+  let focusedId = null;
+  for (const [id, { row }] of tabRows) {
+    if (row === focusedRow) focusedId = id;
+    const newRow = nextRows.get(id)?.row;
+    if (newRow === row) continue;
+    carryOverSnoozeMenu(row, newRow);
+    row.remove();
+  }
+
+  let next = elements.tabList.firstElementChild;
+  for (const { row } of nextRows.values()) {
+    if (row === next) next = next.nextElementSibling;
+    else elements.tabList.insertBefore(row, next);
+  }
+  tabRows = nextRows;
+  if (nextRows.has(focusedId)) restoreRowFocus(nextRows.get(focusedId).row, focused);
+  keepSnoozeMenuOpen();
 }
+
+let tabListRequests = 0;
+let shownTabListRequest = 0;
 
 // Render tab list with status indicators
 async function renderTabList() {
+  tabListRequests += 1;
+  const request = tabListRequests;
   const tabs = await sendWindowCommand("get-tabs-with-status");
+  // Checking forms takes time, so an answer can arrive after that of a later request
+  if (request < shownTabListRequest) return;
+  shownTabListRequest = request;
   if (!tabs) {
-    elements.tabList.innerHTML = '<div class="tab-item-empty">Unable to load tabs</div>';
+    showTabListMessage("tabListFailed");
     return;
   }
 
@@ -891,6 +987,7 @@ function setupEventListeners() {
       const dropdown = snoozeBtn.closest(".snooze-dropdown");
       if (dropdown) {
         closeSnoozeMenus();
+        dropdown.classList.remove("row-moved-away");
         // Open first: a hidden menu has no size to measure.
         dropdown.classList.add("open");
         placeSnoozeMenu(dropdown);
@@ -1197,7 +1294,7 @@ function setupEventListeners() {
       await navigator.clipboard.writeText(fullReport);
       showToast(t("copiedToClipboard") || "Copied! Paste in GitHub issue.");
     } catch {
-      showToast("Failed to copy. Please copy manually.");
+      showToast(t("copyFailed"));
     }
     chrome.tabs.create({ url: NEW_BUG_ISSUE_URL });
     elements.bugReportModal.style.display = "none";
@@ -1276,6 +1373,8 @@ async function init() {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes[STORAGE_KEYS.STATS]) scheduleStatsRefresh();
   });
+  // Before the first load, so a change made during it is not missed
+  setupTabEventSync();
 
   // loadSectionState only flips classes; safe to run alongside renderers
   await Promise.allSettled([
@@ -1292,9 +1391,6 @@ async function init() {
     checkFormPermBanner(),
   ]);
   setupEventListeners();
-
-  // Popup re-renders on every open; side panel persists, so it must subscribe to tab changes.
-  if (isSidePanel()) setupTabEventSync();
 }
 
 const SYNC_DEBOUNCE_MS = 150;
@@ -1316,6 +1412,9 @@ const scheduleStatsRefresh = leadingDebounce(() => {
   renderDetailedStats();
 });
 
+// Tab changes that the list, its filter or the PROTECTED count shows
+const TAB_LIST_CHANGES = ["discarded", "pinned", "audible", "title", "favIconUrl"];
+
 let tabEventSyncBound = false;
 function setupTabEventSync() {
   if (tabEventSyncBound) return;
@@ -1330,9 +1429,7 @@ function setupTabEventSync() {
     elements.resetSettings.style.display = "";
   });
   chrome.tabs.onUpdated.addListener((_id, changeInfo) => {
-    if ("discarded" in changeInfo || "title" in changeInfo || "favIconUrl" in changeInfo) {
-      scheduleRefresh();
-    }
+    if (TAB_LIST_CHANGES.some((key) => key in changeInfo)) scheduleRefresh();
     // Not covered by the stats listener: statistics can be off, and tabs wake up too
     if ("discarded" in changeInfo) scheduleStatsRefresh();
   });

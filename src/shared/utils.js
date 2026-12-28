@@ -194,7 +194,7 @@ export function formatBytes(bytes) {
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function shortenTabTitle(tabTitle) {
-  return `${tabTitle?.slice(0, 40) || "Tab"}${tabTitle?.length > 40 ? "..." : ""}`;
+  return `${tabTitle?.slice(0, 40) || t("newTab")}${tabTitle?.length > 40 ? "..." : ""}`;
 }
 
 function showNotification(title, message) {
@@ -209,7 +209,7 @@ function showNotification(title, message) {
 
 // Show notification for auto-unloaded tab
 export function notifyAutoUnload(tabTitle, reason, detail) {
-  const title = reason === "timer" ? "💤 Tab unloaded (Timer)" : "💤 Tab unloaded (RAM)";
+  const title = t(reason === "timer" ? "notifyTimerTitle" : "notifyRamTitle");
   showNotification(title, `${shortenTabTitle(tabTitle)} - ${detail}`);
 }
 

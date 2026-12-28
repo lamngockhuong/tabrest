@@ -72,10 +72,10 @@ export function formatRelativeTime(timestamp) {
 export function localizeHtml() {
   document.documentElement.lang = messageLocale();
 
-  // Text content
+  // Text content, with an optional value for the message, e.g. data-i18n-arg="3"
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    const msg = chrome.i18n.getMessage(key);
+    const msg = chrome.i18n.getMessage(key, el.getAttribute("data-i18n-arg") ?? undefined);
     if (msg) el.textContent = msg;
   });
 

@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "오른쪽 언로드"
+  },
+  "unloadLeftShort": {
+    "message": "왼쪽 언로드"
+  },
+  "noTabsMatchFilter": {
+    "message": "이 필터와 일치하는 탭이 없습니다"
+  },
+  "tabListFailed": {
+    "message": "탭을 불러올 수 없습니다"
+  },
+  "copyFailed": {
+    "message": "복사에 실패했습니다. 직접 복사해 주세요."
+  },
+  "sessionLimitReached": {
+    "message": "최대 세션 수에 도달했습니다 ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "창에 저장할 수 있는 탭이 없습니다"
+  },
+  "sessionNotFound": {
+    "message": "세션을 찾을 수 없습니다"
+  },
+  "noRestorableTabs": {
+    "message": "복원할 수 있는 탭이 없습니다"
+  },
+  "newTab": {
+    "message": "새 탭"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 탭이 언로드되었습니다 (타이머)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 탭이 언로드되었습니다 (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "$1 동안 비활성",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "RAM 사용량: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

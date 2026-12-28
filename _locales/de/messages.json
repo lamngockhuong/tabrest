@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Rechts entladen"
+  },
+  "unloadLeftShort": {
+    "message": "Links entladen"
+  },
+  "noTabsMatchFilter": {
+    "message": "Keine Tabs entsprechen diesem Filter"
+  },
+  "tabListFailed": {
+    "message": "Tabs konnten nicht geladen werden"
+  },
+  "copyFailed": {
+    "message": "Kopieren fehlgeschlagen. Bitte manuell kopieren."
+  },
+  "sessionLimitReached": {
+    "message": "Maximale Anzahl an Sitzungen erreicht ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "Keine speicherbaren Tabs im Fenster"
+  },
+  "sessionNotFound": {
+    "message": "Sitzung nicht gefunden"
+  },
+  "noRestorableTabs": {
+    "message": "Keine wiederherstellbaren Tabs"
+  },
+  "newTab": {
+    "message": "Neuer Tab"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Tab entladen (Timer)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Tab entladen (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Inaktiv seit $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "RAM-Auslastung: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

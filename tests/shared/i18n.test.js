@@ -65,6 +65,17 @@ describe("localizeHtml", () => {
     expect(el.textContent).toBe("Translated");
   });
 
+  it("puts data-i18n-arg into the message", () => {
+    const attributes = { "data-i18n": "nTabs", "data-i18n-arg": "6" };
+    const el = { getAttribute: (name) => attributes[name] ?? null, textContent: "" };
+    setup({ "[data-i18n]": [el] });
+    chrome.i18n.getMessage.mockImplementation((k, arg) => (k === "nTabs" ? `${arg} thẻ` : ""));
+
+    localizeHtml();
+
+    expect(el.textContent).toBe("6 thẻ");
+  });
+
   it("replaces placeholder for [data-i18n-placeholder]", () => {
     const el = {
       getAttribute: vi.fn(() => "key.ph"),

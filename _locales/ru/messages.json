@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Выгрузить справа"
+  },
+  "unloadLeftShort": {
+    "message": "Выгрузить слева"
+  },
+  "noTabsMatchFilter": {
+    "message": "Нет вкладок, соответствующих этому фильтру"
+  },
+  "tabListFailed": {
+    "message": "Не удалось загрузить вкладки"
+  },
+  "copyFailed": {
+    "message": "Не удалось скопировать. Скопируйте вручную."
+  },
+  "sessionLimitReached": {
+    "message": "Достигнут предел числа сессий ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "В окне нет вкладок, которые можно сохранить"
+  },
+  "sessionNotFound": {
+    "message": "Сессия не найдена"
+  },
+  "noRestorableTabs": {
+    "message": "Нет вкладок, которые можно восстановить"
+  },
+  "newTab": {
+    "message": "Новая вкладка"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Вкладка выгружена (таймер)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Вкладка выгружена (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Время без активности: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Использование RAM: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

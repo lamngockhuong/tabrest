@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "释放右侧"
+  },
+  "unloadLeftShort": {
+    "message": "释放左侧"
+  },
+  "noTabsMatchFilter": {
+    "message": "没有符合此筛选条件的标签页"
+  },
+  "tabListFailed": {
+    "message": "无法加载标签页"
+  },
+  "copyFailed": {
+    "message": "复制失败，请手动复制。"
+  },
+  "sessionLimitReached": {
+    "message": "已达到会话数量上限（$1）",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "窗口中没有可保存的标签页"
+  },
+  "sessionNotFound": {
+    "message": "未找到会话"
+  },
+  "noRestorableTabs": {
+    "message": "没有可恢复的标签页"
+  },
+  "newTab": {
+    "message": "新标签页"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 标签页已释放（计时器）"
+  },
+  "notifyRamTitle": {
+    "message": "💤 标签页已释放（RAM）"
+  },
+  "notifyTimerDetail": {
+    "message": "不活跃时长：$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "RAM 使用率：$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }
