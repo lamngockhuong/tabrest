@@ -384,8 +384,11 @@ function safeExecuteScript(tabId, func, args) {
   return chrome.scripting.executeScript({ target: { tabId }, func, args }).catch(() => {});
 }
 
-// Inject self-contained warning toast on the page. Uses Shadow DOM + all:initial
-// to avoid CSS collisions. Silent on restricted URLs / missing permission.
+// Inject self-contained warning toast on the page. Silent on restricted URLs /
+// missing permission. Page CSS must not move or hide it: `all` comes first because
+// it resets whatever precedes it, inline !important beats any page rule, flex
+// ignores the page's ::first-letter, and the popover's top layer escapes a
+// transformed <html> and open modal dialogs.
 function injectSuspendWarning(tabId, delayMs, message) {
   return safeExecuteScript(
     tabId,
@@ -394,11 +397,13 @@ function injectSuspendWarning(tabId, delayMs, message) {
       window.__tabrestSuspendWarningShown = true;
       const host = document.createElement("div");
       host.id = "__tabrest_warning_toast";
-      host.style.cssText = "position:fixed;top:16px;right:16px;z-index:2147483647;all:initial;";
+      host.popover = "manual";
+      host.style.cssText =
+        "all:initial!important;display:flex!important;direction:ltr!important;position:fixed!important;top:16px!important;right:16px!important;z-index:2147483647!important;";
       const root = host.attachShadow({ mode: "closed" });
       const style = document.createElement("style");
       style.textContent =
-        ".toast{font:14px system-ui,-apple-system,Segoe UI,sans-serif;background:#1f2937;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);max-width:320px;line-height:1.4}";
+        ":host::before,:host::after,:host::backdrop{display:none!important}.toast{font:14px system-ui,-apple-system,Segoe UI,sans-serif;background:#1f2937;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);max-width:320px;line-height:1.4}";
       const div = document.createElement("div");
       div.className = "toast";
       div.textContent = m;
@@ -408,6 +413,7 @@ function injectSuspendWarning(tabId, delayMs, message) {
         host.remove();
         delete window.__tabrestSuspendWarningShown;
       }, d);
+      host.showPopover?.(); // Chrome 114+; older versions keep the fixed position
     },
     [delayMs, message],
   );
