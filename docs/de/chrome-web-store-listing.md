@@ -49,7 +49,7 @@ TabRest entlädt inaktive Browser-Tabs automatisch, um Arbeitsspeicher freizugeb
 • Überspringen bei fehlender Verbindung - Tabs nicht entladen, wenn kein Netzwerk verfügbar
 
 ⌨️ Manuelle Steuerung und Tastenkürzel
-• Aktuellen Tab entladen: Alt+Shift+D
+• Aktuellen Tab entladen: Alt+Shift+U
 • Andere Tabs entladen: Alt+Shift+O
 • Tabs rechts davon entladen: Alt+Shift+Right
 • Tabs links davon entladen: Alt+Shift+Left

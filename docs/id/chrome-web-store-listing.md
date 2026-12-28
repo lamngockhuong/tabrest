@@ -49,7 +49,7 @@ TabRest secara otomatis membongkar tab browser yang tidak aktif untuk membebaska
 • Lewati saat offline - tidak membongkar tab saat jaringan tidak tersedia
 
 ⌨️ Kontrol Manual & Pintasan Keyboard
-• Bongkar tab saat ini: Alt+Shift+D
+• Bongkar tab saat ini: Alt+Shift+U
 • Bongkar tab lain: Alt+Shift+O
 • Bongkar tab di sebelah kanan: Alt+Shift+Right
 • Bongkar tab di sebelah kiri: Alt+Shift+Left

@@ -49,7 +49,7 @@ TabRest descarga automáticamente las pestañas del navegador inactivas para lib
 • Omitir cuando está sin conexión - no descarga pestañas cuando la red no está disponible
 
 ⌨️ Controles manuales y atajos de teclado
-• Descargar pestaña actual: Alt+Shift+D
+• Descargar pestaña actual: Alt+Shift+U
 • Descargar otras pestañas: Alt+Shift+O
 • Descargar pestañas a la derecha: Alt+Shift+Right
 • Descargar pestañas a la izquierda: Alt+Shift+Left

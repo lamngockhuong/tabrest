@@ -20,7 +20,7 @@
 - [x] Unload tabs to left/right
 - [x] Unload tab groups
 - [x] Context menus (page + toolbar)
-- [x] Keyboard shortcuts (Alt+Shift+D/O/←/→)
+- [x] Keyboard shortcuts (Alt+Shift+U/O/←/→)
 - [x] Configurable toolbar click action
 
 #### Protection Rules

@@ -74,7 +74,7 @@ TabRest automatically unloads inactive browser tabs to free up memory and keep y
 • Skip when offline - don't unload tabs when network unavailable
 
 ⌨️ Manual Controls & Keyboard Shortcuts
-• Unload current tab: Alt+Shift+D
+• Unload current tab: Alt+Shift+U
 • Unload other tabs: Alt+Shift+O
 • Unload tabs to the right: Alt+Shift+Right
 • Unload tabs to the left: Alt+Shift+Left
@@ -326,7 +326,7 @@ How to capture the 5 store screenshots required for the Chrome Web Store listing
 
 1. Create a 1280x800 graphic with an indigo gradient background (reuse from `promo-banner` SVG)
 2. Render 4 keycap designs:
-   - `Alt + Shift + D` -> Unload current tab
+   - `Alt + Shift + U` -> Unload current tab
    - `Alt + Shift + O` -> Unload other tabs
    - `Alt + Shift + Right` -> Unload tabs to the right
    - `Alt + Shift + Left` -> Unload tabs to the left

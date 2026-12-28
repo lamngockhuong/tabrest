@@ -84,7 +84,7 @@
 
 | Tastenkürzel  | Aktion                 |
 | ------------- | ---------------------- |
-| `Alt+Shift+D` | Aktuellen Tab entladen |
+| `Alt+Shift+U` | Aktuellen Tab entladen |
 | `Alt+Shift+O` | Andere Tabs entladen   |
 | `Alt+Shift+→` | Tabs rechts entladen   |
 | `Alt+Shift+←` | Tabs links entladen    |

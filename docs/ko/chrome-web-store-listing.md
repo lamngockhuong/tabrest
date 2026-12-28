@@ -49,7 +49,7 @@ TabRest는 비활성 브라우저 탭을 자동으로 언로드하여 메모리�
 • 오프라인 시 건너뛰기 - 네트워크 미사용 중에는 탭을 언로드하지 않습니다
 
 ⌨️ 수동 제어 및 키보드 단축키
-• 현재 탭 언로드: Alt+Shift+D
+• 현재 탭 언로드: Alt+Shift+U
 • 다른 탭 언로드: Alt+Shift+O
 • 오른쪽 탭 언로드: Alt+Shift+Right
 • 왼쪽 탭 언로드: Alt+Shift+Left

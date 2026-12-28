@@ -49,7 +49,7 @@ TabRest 自动释放不活跃的浏览器标签页内存，让您的电脑保持
 • 离线时跳过 - 网络不可用时不释放标签页
 
 ⌨️ 手动控制与键盘快捷键
-• 释放当前标签页：Alt+Shift+D
+• 释放当前标签页：Alt+Shift+U
 • 释放其他标签页：Alt+Shift+O
 • 释放右侧标签页：Alt+Shift+Right
 • 释放左侧标签页：Alt+Shift+Left

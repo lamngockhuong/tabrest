@@ -13,7 +13,7 @@ const SUMMARY_ROWS = [
 ];
 
 const SHORTCUT_MARKER = "{{KBD}}";
-const SHORTCUT_KEYS = "Alt+Shift+D";
+const SHORTCUT_KEYS = "Alt+Shift+U";
 
 function delayText(minutes) {
   return minutes >= 60 && minutes % 60 === 0

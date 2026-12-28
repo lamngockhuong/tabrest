@@ -49,7 +49,7 @@ Unloaded tabs remain visible in the tab bar and restore instantly when clicked.
 | Unload left/right  | Directional bulk unload                   |
 | Unload group       | Discard entire tab group                  |
 | Context menus      | Right-click quick actions                 |
-| Keyboard shortcuts | Alt+Shift+D/O/←/→                         |
+| Keyboard shortcuts | Alt+Shift+U/O/←/→                         |
 
 ### Protection Rules
 | Rule        | Description                                 |

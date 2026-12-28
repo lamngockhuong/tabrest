@@ -84,7 +84,7 @@
 
 | Raccourci     | Action                         |
 | ------------- | ------------------------------ |
-| `Alt+Shift+D` | Décharger l'onglet actuel      |
+| `Alt+Shift+U` | Décharger l'onglet actuel      |
 | `Alt+Shift+O` | Décharger les autres onglets   |
 | `Alt+Shift+→` | Décharger les onglets à droite |
 | `Alt+Shift+←` | Décharger les onglets à gauche |

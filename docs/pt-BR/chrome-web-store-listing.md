@@ -49,7 +49,7 @@ TabRest descarrega automaticamente abas inativas do navegador para liberar memó
 • Ignorar quando offline - não descarregar abas quando a rede estiver indisponível
 
 ⌨️ Controles Manuais e Atalhos de Teclado
-• Descarregar aba atual: Alt+Shift+D
+• Descarregar aba atual: Alt+Shift+U
 • Descarregar outras abas: Alt+Shift+O
 • Descarregar abas à direita: Alt+Shift+Right
 • Descarregar abas à esquerda: Alt+Shift+Left
