@@ -16,6 +16,7 @@ const SHORTCUT_MARKER = "{{KBD}}";
 const SHORTCUT_KEYS = "Alt+Shift+U";
 
 function delayText(minutes) {
+  if (minutes === 0) return t("disabled");
   return minutes >= 60 && minutes % 60 === 0
     ? t("obHours", [String(minutes / 60)])
     : t("obMinutes", [String(minutes)]);
@@ -56,7 +57,7 @@ export function renderDone(bodyEl, settings) {
     stopWatching = null;
   }
 
-  const minutes = Number(settings.unloadDelayMinutes) || 30;
+  const minutes = Number(settings.unloadDelayMinutes ?? 30);
   const knownPicks = (settings.whitelist || []).filter((d) => WHITELIST_SUGGESTIONS.includes(d));
   const pmKey = POWER_MODE_NAME_KEY[settings.powerMode] ?? POWER_MODE_NAME_KEY.normal;
 

@@ -319,6 +319,8 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 - [ ] Walks through key features and links to Options.
 - [ ] Theme matches user preference.
 - [ ] Re-run onboarding after adding a custom whitelist domain in Options → custom domain is kept; only the suggested domains are added/removed per the checkboxes.
+- [ ] Leave an onboarding step open, change that setting from the popup or Options, then press Next without touching the step → the outside change is kept (timer, whitelist, power mode, notifications).
+- [ ] Set the timer to Disabled in Options, re-run onboarding with Next only → no timer choice is preselected, the timer stays disabled, and the summary says so.
 
 ## 36. i18n Coverage
 

@@ -24,7 +24,9 @@ export function mountWizard(rootEl, deps = {}) {
   const sections = Array.from(rootEl.querySelectorAll(".wizard-step"));
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-  let valueGetter = null;
+  // The rendered step's value getter and the value it showed at first; null while
+  // no step is ready, so a step can never be saved with another step's value.
+  let form = null;
 
   function activeSection() {
     return sections[state.stepIndex] ?? null;
@@ -35,12 +37,11 @@ export function mountWizard(rootEl, deps = {}) {
     const step = STEPS[state.stepIndex];
     if (!sec || !step) return;
     const slot = sec.querySelector("[data-step-body]");
-    if (!slot) {
-      valueGetter = null;
-      return;
-    }
+    if (!slot) return;
     const settings = await loadSettings();
-    valueGetter = step.render(slot, settings) ?? null;
+    if (STEPS[state.stepIndex] !== step) return;
+    const getValue = step.render(slot, settings);
+    form = getValue ? { getValue, shown: getValue() } : null;
   }
 
   function focusActiveHeading() {
@@ -96,18 +97,20 @@ export function mountWizard(rootEl, deps = {}) {
     }
     if (decision.effect === "advance") {
       const outgoing = STEPS[state.stepIndex];
-      if (decision.persist && valueGetter && outgoing?.persist) {
+      if (decision.persist && form && outgoing?.persist) {
         try {
-          await outgoing.persist(valueGetter());
+          await outgoing.persist(form.getValue(), form.shown);
         } catch (err) {
           console.error("[wizard] persist failed:", err);
         }
       }
+      form = null;
       state.advance();
       await swapTo("forward");
       return;
     }
     if (decision.effect === "retreat") {
+      form = null;
       state.retreat();
       await swapTo("back");
     }
