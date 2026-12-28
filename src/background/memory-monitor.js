@@ -1,5 +1,6 @@
 import {
   ALARM_NAMES,
+  HEAP_INJECT_ATTEMPTS_KEY,
   MAX_TABS_PER_MEMORY_CHECK,
   MEMORY_STALE_THRESHOLD_MS,
   POWER_MODE_CONFIG,
@@ -153,6 +154,57 @@ export function getTabMemory(tabId) {
   return null;
 }
 
+// Tabs the heap reporter was injected into, or failed to be: { tabId: { at, pageChanged } }.
+// The per-check cap means a check may not reach every tab, so this decides whose turn
+// is next. Loaded once per service worker start, so a restart does not begin again
+// from the first tab.
+let injectAttemptsPromise = null;
+
+function loadInjectAttempts() {
+  injectAttemptsPromise ??= chrome.storage.session
+    .get(HEAP_INJECT_ATTEMPTS_KEY)
+    .then((data) => data[HEAP_INJECT_ATTEMPTS_KEY] || {})
+    .catch(() => ({}));
+  return injectAttemptsPromise;
+}
+
+function saveInjectAttempts(attempts) {
+  chrome.storage.session.set({ [HEAP_INJECT_ATTEMPTS_KEY]: attempts }).catch(() => {});
+}
+
+// The tab loaded a page, so an earlier failure to measure it says nothing any more
+export async function recordTabPageChanged(tabId) {
+  const attempts = await loadInjectAttempts();
+  if (!attempts[tabId] || attempts[tabId].pageChanged) return;
+  attempts[tabId].pageChanged = true;
+  saveInjectAttempts(attempts);
+}
+
+// Pick the unmeasured tabs to inject into in this check. Tabs not tried on their
+// current page come first, then the rest; in both groups the one that has waited
+// longest is first. Tabs that cannot be measured, even ones that keep reloading,
+// therefore never hold up a tab that has not had its turn on its page.
+async function takeTabsToInject(unmeasuredTabs, openTabs) {
+  if (unmeasuredTabs.length === 0) return [];
+  const attempts = await loadInjectAttempts();
+
+  const openIds = new Set(openTabs.map((tab) => String(tab.id)));
+  for (const id of Object.keys(attempts)) {
+    if (!openIds.has(id)) delete attempts[id];
+  }
+
+  const triedOnPage = (tab) => (attempts[tab.id] && !attempts[tab.id].pageChanged ? 1 : 0);
+  const lastTried = (tab) => attempts[tab.id]?.at ?? 0;
+  const picked = [...unmeasuredTabs]
+    .sort((a, b) => triedOnPage(a) - triedOnPage(b) || lastTried(a) - lastTried(b))
+    .slice(0, MAX_BOOTSTRAP_INJECTS_PER_TICK);
+
+  const now = Date.now();
+  for (const tab of picked) attempts[tab.id] = { at: now, pageChanged: false };
+  saveInjectAttempts(attempts);
+  return picked;
+}
+
 // Check individual tab memory and unload heavy tabs.
 // Memory reports come from form-checker.js - when form protection is off but
 // per-tab memory monitoring is on, we still need the script injected so the
@@ -176,9 +228,8 @@ export async function checkPerTabMemory() {
   // Load snooze data once before loop to avoid N+1 storage reads
   const snoozeData = await getSnoozeData();
 
-  // Cap bootstrap injections per tick to avoid thundering-herd executeScript
-  // on session restore with many tabs missing memory data.
-  let bootstrapBudget = MAX_BOOTSTRAP_INJECTS_PER_TICK;
+  const unmeasuredTabs = [];
+  const otherTabs = [];
 
   for (const tab of tabs) {
     if (tab.active || tab.discarded || tab.status === "unloaded") continue;
@@ -186,14 +237,21 @@ export async function checkPerTabMemory() {
     // Skip if tab or domain is snoozed
     if (await isTabSnoozed(tab.id, tab.url, snoozeData)) continue;
 
-    const heapMB = getTabMemory(tab.id);
-    if (heapMB === null && canInject && tab.url?.startsWith("http")) {
-      if (bootstrapBudget > 0) {
-        bootstrapBudget--;
-        ensureFormCheckerInjected(tab.id, tab.url);
-      }
-      continue;
+    if (getTabMemory(tab.id) === null && canInject && tab.url?.startsWith("http")) {
+      unmeasuredTabs.push(tab);
+    } else {
+      otherTabs.push(tab);
     }
+  }
+
+  // Inject before unloading, which can take seconds per tab
+  for (const tab of await takeTabsToInject(unmeasuredTabs, tabs)) {
+    ensureFormCheckerInjected(tab.id, tab.url);
+  }
+
+  for (const tab of otherTabs) {
+    // Read the heap only now: it can have dropped while earlier tabs unloaded
+    const heapMB = getTabMemory(tab.id);
     if (heapMB && heapMB > settings.perTabJsHeapThresholdMB) {
       if (await discardTab(tab.id, { settings, auto: true })) {
         unloadedCount++;
@@ -204,6 +262,8 @@ export async function checkPerTabMemory() {
   return unloadedCount;
 }
 
+// Cap bootstrap injections per tick to avoid thundering-herd executeScript
+// on session restore with many tabs missing memory data.
 const MAX_BOOTSTRAP_INJECTS_PER_TICK = 5;
 
 // Re-export formatBytes from shared utils for backwards compatibility

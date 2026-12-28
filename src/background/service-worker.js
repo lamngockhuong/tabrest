@@ -35,6 +35,7 @@ import {
   checkPerTabMemory,
   getMemoryInfo,
   initMemoryMonitor,
+  recordTabPageChanged,
   removeTabMemory,
   reportTabMemory,
   setupMemoryCheckAlarm,
@@ -428,6 +429,10 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     // Page navigating or Chrome dropped the tab - injected form-checker is
     // gone; force re-inject next check.
     clearInjectedTab(tabId);
+  }
+  // "complete" as well: a check during the load can still reach the old page
+  if (changeInfo.status || changeInfo.url) {
+    recordTabPageChanged(tabId);
   }
   if (changeInfo.discarded !== undefined) {
     updateBadge();
