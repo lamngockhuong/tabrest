@@ -58,7 +58,7 @@ describe("persistWhitelist", () => {
       ...baseSettings,
       whitelist: ["youtube.com", "jira.example.com", "notion.so"],
     });
-    await persistWhitelist(["youtube.com", "figma.com"]);
+    await persistWhitelist(["youtube.com", "figma.com"], ["youtube.com", "notion.so"]);
     expect(saveSettings.mock.calls[0][0].whitelist).toEqual([
       "youtube.com",
       "jira.example.com",
@@ -68,7 +68,7 @@ describe("persistWhitelist", () => {
 
   it("empty selection clears suggestions but keeps custom entries", async () => {
     getSettings.mockResolvedValue({ ...baseSettings, whitelist: ["jira.example.com", "github.com"] });
-    await persistWhitelist([]);
+    await persistWhitelist([], ["github.com"]);
     expect(saveSettings).toHaveBeenCalledTimes(1);
     expect(saveSettings.mock.calls[0][0].whitelist).toEqual(["jira.example.com"]);
   });
@@ -93,5 +93,16 @@ describe("persistNotifications", () => {
     saveSettings.mockClear();
     await persistNotifications(null);
     expect(saveSettings.mock.calls[0][0].notifyOnAutoUnload).toBe(false);
+  });
+});
+
+describe("values left as shown", () => {
+  it("saves nothing", async () => {
+    await persistAutoUnload(30, 30);
+    await persistAutoUnload(null, null);
+    await persistWhitelist(["github.com"], ["github.com"]);
+    await persistPowerMode("normal", "normal");
+    await persistNotifications(false, false);
+    expect(saveSettings).not.toHaveBeenCalled();
   });
 });

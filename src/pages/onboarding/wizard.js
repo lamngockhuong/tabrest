@@ -24,23 +24,28 @@ export function mountWizard(rootEl, deps = {}) {
   const sections = Array.from(rootEl.querySelectorAll(".wizard-step"));
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-  let valueGetter = null;
+  // The rendered step's value getter and the value it showed at first; null while
+  // no step is ready, so a step can never be saved with another step's value.
+  let form = null;
+
+  // Counts step changes. Work started for an earlier one must not touch the page:
+  // it would redraw the step over a choice the user has made since.
+  let latestSwap = 0;
 
   function activeSection() {
     return sections[state.stepIndex] ?? null;
   }
 
-  async function renderStepBody() {
+  async function renderStepBody(swap) {
     const sec = activeSection();
     const step = STEPS[state.stepIndex];
     if (!sec || !step) return;
     const slot = sec.querySelector("[data-step-body]");
-    if (!slot) {
-      valueGetter = null;
-      return;
-    }
+    if (!slot) return;
     const settings = await loadSettings();
-    valueGetter = step.render(slot, settings) ?? null;
+    if (swap !== latestSwap) return;
+    const getValue = step.render(slot, settings);
+    form = getValue ? { getValue, shown: getValue() } : null;
   }
 
   function focusActiveHeading() {
@@ -73,19 +78,19 @@ export function mountWizard(rootEl, deps = {}) {
   }
 
   async function swapTo(direction) {
-    if (reducedMotion || !stage) {
-      applyVisibility();
-      await renderStepBody();
-      focusActiveHeading();
-      return;
+    latestSwap += 1;
+    const swap = latestSwap;
+    form = null;
+    if (!reducedMotion && stage) {
+      stage.classList.add(direction === "forward" ? "is-leaving-forward" : "is-leaving-back");
+      await delay(TRANSITION_MS + TRANSITION_BUFFER_MS);
+      // The newer swap ends the slide, so the old step does not flash back into view
+      if (swap !== latestSwap) return;
+      stage.classList.remove("is-leaving-forward", "is-leaving-back");
     }
-    const leavingClass = direction === "forward" ? "is-leaving-forward" : "is-leaving-back";
-    stage.classList.add(leavingClass);
-    await delay(TRANSITION_MS + TRANSITION_BUFFER_MS);
-    stage.classList.remove(leavingClass);
     applyVisibility();
-    await renderStepBody();
-    focusActiveHeading();
+    await renderStepBody(swap);
+    if (swap === latestSwap) focusActiveHeading();
   }
 
   async function handleAction(action) {
@@ -96,9 +101,9 @@ export function mountWizard(rootEl, deps = {}) {
     }
     if (decision.effect === "advance") {
       const outgoing = STEPS[state.stepIndex];
-      if (decision.persist && valueGetter && outgoing?.persist) {
+      if (decision.persist && form && outgoing?.persist) {
         try {
-          await outgoing.persist(valueGetter());
+          await outgoing.persist(form.getValue(), form.shown);
         } catch (err) {
           console.error("[wizard] persist failed:", err);
         }
@@ -121,7 +126,7 @@ export function mountWizard(rootEl, deps = {}) {
   });
 
   applyVisibility();
-  renderStepBody();
+  renderStepBody(latestSwap);
 
   return { state, handleAction };
 }

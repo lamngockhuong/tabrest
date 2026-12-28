@@ -15,9 +15,8 @@ export function renderWelcome() {
 
 export function renderAutoUnload(bodyEl, settings) {
   clearChildren(bodyEl);
-  const current = AUTO_UNLOAD_OPTIONS.includes(settings.unloadDelayMinutes)
-    ? settings.unloadDelayMinutes
-    : 30;
+  // A delay set elsewhere may not be offered here (e.g. disabled, 5 minutes). Then
+  // nothing is preselected, so Next keeps it and every option is still a real choice.
   const grid = createEl("div", { class: "ob-radio-grid" });
   for (const minutes of AUTO_UNLOAD_OPTIONS) {
     const id = `ob-auto-${minutes}`;
@@ -27,7 +26,7 @@ export function renderAutoUnload(bodyEl, settings) {
       name: "ob-auto-unload",
       value: String(minutes),
       id,
-      checked: minutes === current,
+      checked: minutes === settings.unloadDelayMinutes,
     });
     grid.appendChild(
       createEl(
@@ -41,7 +40,7 @@ export function renderAutoUnload(bodyEl, settings) {
   bodyEl.appendChild(grid);
   return () => {
     const checked = bodyEl.querySelector('input[name="ob-auto-unload"]:checked');
-    return checked ? Number(checked.value) : current;
+    return checked ? Number(checked.value) : null;
   };
 }
 
