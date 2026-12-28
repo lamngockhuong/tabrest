@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.9.3](https://github.com/lamngockhuong/tabrest/compare/v0.9.2...v0.9.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* act on the popup's own window when several are open ([#179](https://github.com/lamngockhuong/tabrest/issues/179)) ([6c509da](https://github.com/lamngockhuong/tabrest/commit/6c509da4240648bb319098ad3a7a45e2c9fa906e)), refs [#167](https://github.com/lamngockhuong/tabrest/issues/167)
+* change the unload-current shortcut to Alt+Shift+U ([#177](https://github.com/lamngockhuong/tabrest/issues/177)) ([0a6d9d9](https://github.com/lamngockhuong/tabrest/commit/0a6d9d9adb9213a6bb317d7e9d7ba008ea2f67e6)), refs [#157](https://github.com/lamngockhuong/tabrest/issues/157)
+* check the per-tab heap limit when the RAM threshold is off ([#188](https://github.com/lamngockhuong/tabrest/issues/188)) ([b9bf773](https://github.com/lamngockhuong/tabrest/commit/b9bf77351db70303017a73a8e95e98d207c52d67)), refs [#170](https://github.com/lamngockhuong/tabrest/issues/170)
+* correct small popup, side panel and translation problems ([#192](https://github.com/lamngockhuong/tabrest/issues/192)) ([cc96d08](https://github.com/lamngockhuong/tabrest/commit/cc96d0899831daecc27e3bc71dae9d01ed0b1489))
+* count inactivity from when the user leaves a tab ([#184](https://github.com/lamngockhuong/tabrest/issues/184)) ([95bb57f](https://github.com/lamngockhuong/tabrest/commit/95bb57f080f9664a40e84bfb0fab28b72e28a276)), refs [#181](https://github.com/lamngockhuong/tabrest/issues/181)
+* keep a protected tab open on Unload Current and say why ([#178](https://github.com/lamngockhuong/tabrest/issues/178)) ([c7c4570](https://github.com/lamngockhuong/tabrest/commit/c7c457011279ae1263e469b9193d7382a6e7477c)), refs [#158](https://github.com/lamngockhuong/tabrest/issues/158)
+* keep outside settings changes when the options page is open ([#175](https://github.com/lamngockhuong/tabrest/issues/175)) ([a717ef7](https://github.com/lamngockhuong/tabrest/commit/a717ef7a6bb0f129a420909af6518c981213744f)), refs [#166](https://github.com/lamngockhuong/tabrest/issues/166)
+* keep outside settings changes while an onboarding step is open ([#186](https://github.com/lamngockhuong/tabrest/issues/186)) ([3fc0f74](https://github.com/lamngockhuong/tabrest/commit/3fc0f74c6f5a391093a79e24b632b4bd252ec00d))
+* keep snooze and activity time when unloading changes a tab's id ([#180](https://github.com/lamngockhuong/tabrest/issues/180)) ([3e265d2](https://github.com/lamngockhuong/tabrest/commit/3e265d2dce35d95cf4dfae46d0982d4b7c5a0123)), refs [#169](https://github.com/lamngockhuong/tabrest/issues/169)
+* keep the suspend warning at the top right of the window ([#187](https://github.com/lamngockhuong/tabrest/issues/187)) ([c4393a4](https://github.com/lamngockhuong/tabrest/commit/c4393a45e0ff365725bba0e885df57b155815977)), refs [#168](https://github.com/lamngockhuong/tabrest/issues/168)
+* keep the user's tab and settings changes made at the last moment ([#191](https://github.com/lamngockhuong/tabrest/issues/191)) ([5a2bfe4](https://github.com/lamngockhuong/tabrest/commit/5a2bfe4124ca8e4298130b22136b6caceff4f32d)), refs [#183](https://github.com/lamngockhuong/tabrest/issues/183)
+* keep unmeasurable tabs from blocking the per-tab heap limit ([#193](https://github.com/lamngockhuong/tabrest/issues/193)) ([8fb7e81](https://github.com/lamngockhuong/tabrest/commit/8fb7e81796db51e758202682979995797dcae290)), refs [#190](https://github.com/lamngockhuong/tabrest/issues/190)
+* open restored tabs and suspended links in the user's window ([#185](https://github.com/lamngockhuong/tabrest/issues/185)) ([94a648f](https://github.com/lamngockhuong/tabrest/commit/94a648f9b6eb92b13cccc92609575d36f5a30e21)), refs [#182](https://github.com/lamngockhuong/tabrest/issues/182)
+* restore tab activity when an alarm wakes the service worker ([#174](https://github.com/lamngockhuong/tabrest/issues/174)) ([0937381](https://github.com/lamngockhuong/tabrest/commit/09373818aea06af2df91fd6718400fc6f3720261)), refs [#165](https://github.com/lamngockhuong/tabrest/issues/165)
+* show the whole snooze menu on every tab row ([#189](https://github.com/lamngockhuong/tabrest/issues/189)) ([8137c5e](https://github.com/lamngockhuong/tabrest/commit/8137c5e7c9bda09ecf90c29ef184b91a00f4a0d2)), refs [#171](https://github.com/lamngockhuong/tabrest/issues/171)
+* skip unloaded tabs when unloading the current tab ([#156](https://github.com/lamngockhuong/tabrest/issues/156)) ([40f8595](https://github.com/lamngockhuong/tabrest/commit/40f85950614697cb3dad0d237aaacca00c782500))
+* translate keyboard shortcut descriptions ([#197](https://github.com/lamngockhuong/tabrest/issues/197)) ([1d0e9d8](https://github.com/lamngockhuong/tabrest/commit/1d0e9d8fd3801310befc407bb24124d990a549df)), refs [#196](https://github.com/lamngockhuong/tabrest/issues/196)
+* translate remaining English text and keep the tab list up to date ([#195](https://github.com/lamngockhuong/tabrest/issues/195)) ([b63c9b7](https://github.com/lamngockhuong/tabrest/commit/b63c9b774966b8792335372317c798faff276cf3))
+
 ## [0.9.2](https://github.com/lamngockhuong/tabrest/compare/v0.9.1...v0.9.2) (2026-10-09)
 
 
