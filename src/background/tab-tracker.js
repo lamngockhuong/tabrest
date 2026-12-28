@@ -1,4 +1,5 @@
 import { ALARM_NAMES, POWER_MODE_CONFIG } from "../shared/constants.js";
+import { formatUnit, t } from "../shared/i18n.js";
 import { getActiveTabs, getSettings, getTabActivity, saveTabActivity } from "../shared/storage.js";
 import { notifyAutoUnload } from "../shared/utils.js";
 import { isPaused } from "./pause-manager.js";
@@ -231,7 +232,8 @@ export async function checkAndUnloadInactiveTabs() {
       unloadedCount++;
       // Notify if enabled
       if (settings.notifyOnAutoUnload) {
-        notifyAutoUnload(tab.title, "timer", `Inactive for ${inactiveMinutes} minutes`);
+        const inactiveTime = formatUnit(inactiveMinutes, "minute");
+        notifyAutoUnload(tab.title, "timer", t("notifyTimerDetail", [inactiveTime]));
       }
     }
   }

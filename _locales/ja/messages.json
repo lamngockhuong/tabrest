@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "右をアンロード"
+  },
+  "unloadLeftShort": {
+    "message": "左をアンロード"
+  },
+  "noTabsMatchFilter": {
+    "message": "このフィルターに一致するタブはありません"
+  },
+  "tabListFailed": {
+    "message": "タブを読み込めませんでした"
+  },
+  "copyFailed": {
+    "message": "コピーに失敗しました。手動でコピーしてください。"
+  },
+  "sessionLimitReached": {
+    "message": "セッション数の上限 ($1) に達しました",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "保存できるタブがウィンドウにありません"
+  },
+  "sessionNotFound": {
+    "message": "セッションが見つかりません"
+  },
+  "noRestorableTabs": {
+    "message": "復元できるタブがありません"
+  },
+  "newTab": {
+    "message": "新しいタブ"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 タブをアンロードしました (タイマー)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 タブをアンロードしました (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "非アクティブ: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "RAM 使用率: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -198,6 +198,7 @@ Configurable at `chrome://extensions/shortcuts`.
 ## 20. Snooze
 
 - [ ] Snooze menu shows all four options on the first, middle and last row, after scrolling the list, and with a single row (popup and side panel).
+- [ ] Scroll the list, open a snooze menu, then pin or unpin a tab, start or stop sound in one, or let one unload in the background → the list, the filter counts and PROTECTED update at once; the menu stays open and the list does not scroll away (popup and side panel).
 - [ ] Snooze a tab for 30 min → shows "Snoozed" badge; auto-unload skips it.
 - [ ] Snooze a domain for 1 h → all current and new tabs on that domain protected.
 - [ ] Cancel snooze → tab/domain returns to normal eligibility.

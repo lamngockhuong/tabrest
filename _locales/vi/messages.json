@@ -914,5 +914,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Giải phóng bên phải"
+  },
+  "unloadLeftShort": {
+    "message": "Giải phóng bên trái"
+  },
+  "noTabsMatchFilter": {
+    "message": "Không có tab nào khớp với bộ lọc này"
+  },
+  "tabListFailed": {
+    "message": "Không thể tải danh sách tab"
+  },
+  "copyFailed": {
+    "message": "Sao chép thất bại. Vui lòng sao chép thủ công."
+  },
+  "sessionLimitReached": {
+    "message": "Đã đạt số phiên tối đa ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "Cửa sổ không có tab nào lưu được"
+  },
+  "sessionNotFound": {
+    "message": "Không tìm thấy phiên"
+  },
+  "noRestorableTabs": {
+    "message": "Không có tab nào khôi phục được"
+  },
+  "newTab": {
+    "message": "Tab mới"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Đã giải phóng tab (Hẹn giờ)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Đã giải phóng tab (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Không hoạt động trong $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Mức dùng RAM: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

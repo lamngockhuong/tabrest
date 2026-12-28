@@ -13,6 +13,7 @@ import {
   resetErrorReporter,
   takeContentErrorBudget,
 } from "../shared/error-reporter.js";
+import { t } from "../shared/i18n.js";
 import { HOST_PERM_DEPENDENT_FLAGS, hasHostPermission } from "../shared/permissions.js";
 import { getSettings, restrictStorageToTrustedContexts, saveSettings } from "../shared/storage.js";
 import {
@@ -846,7 +847,7 @@ async function getTabsWithStatus(windowId) {
 
     return {
       id: tab.id,
-      title: tab.title || "New Tab",
+      title: tab.title || t("newTab"),
       url: tab.url,
       favIconUrl: tab.favIconUrl,
       active: tab.active,

@@ -1203,5 +1203,76 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Unload Right",
+    "description": "Button that unloads the tabs to the right. An arrow follows it. Keep it short"
+  },
+  "unloadLeftShort": {
+    "message": "Unload Left",
+    "description": "Button that unloads the tabs to the left. An arrow precedes it. Keep it short"
+  },
+  "noTabsMatchFilter": {
+    "message": "No tabs match this filter",
+    "description": "Shown in the tab list when the filter or search finds nothing"
+  },
+  "tabListFailed": {
+    "message": "Unable to load tabs",
+    "description": "Shown in the tab list when it cannot be read"
+  },
+  "copyFailed": {
+    "message": "Failed to copy. Please copy manually.",
+    "description": "Toast shown when the bug report could not be copied to the clipboard"
+  },
+  "sessionLimitReached": {
+    "message": "Maximum sessions reached ($1)",
+    "description": "Toast shown when no more sessions can be saved. $1 is the limit",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "No saveable tabs in window",
+    "description": "Toast shown when the window has no tab that a session can hold"
+  },
+  "sessionNotFound": {
+    "message": "Session not found",
+    "description": "Toast shown when the session to restore no longer exists"
+  },
+  "noRestorableTabs": {
+    "message": "No restorable tabs",
+    "description": "Toast shown when a saved session has no tab that can be opened"
+  },
+  "newTab": {
+    "message": "New Tab",
+    "description": "Name of a tab that has no title"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Tab unloaded (Timer)",
+    "description": "Notification title: a tab was unloaded because it was inactive"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Tab unloaded (RAM)",
+    "description": "Notification title: a tab was unloaded because RAM usage is high"
+  },
+  "notifyTimerDetail": {
+    "message": "Inactive for $1",
+    "description": "Notification text after the tab title. $1 is a duration such as 30 minutes",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "RAM usage: $1",
+    "description": "Notification text after the tab title. $1 is a percentage such as 85%",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

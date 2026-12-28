@@ -1,6 +1,7 @@
 // Session management module
 // Handles saving, restoring, and managing tab sessions
 
+import { t } from "../shared/i18n.js";
 import { createTabSafe, isSafeHttpUrl, queryCurrentWindowTabs } from "../shared/utils.js";
 
 const MAX_SESSIONS = 20;
@@ -53,14 +54,14 @@ export async function saveSession(name, windowId) {
   const sessions = await getSessions();
 
   if (sessions.length >= MAX_SESSIONS) {
-    return { success: false, error: "Maximum sessions reached (20)" };
+    return { success: false, error: t("sessionLimitReached", [String(MAX_SESSIONS)]) };
   }
 
   const tabs = await queryCurrentWindowTabs({}, windowId);
-  const validTabs = tabs.filter((t) => t.url && !isInternalUrl(t.url));
+  const validTabs = tabs.filter((tab) => tab.url && !isInternalUrl(tab.url));
 
   if (!validTabs.length) {
-    return { success: false, error: "No saveable tabs in window" };
+    return { success: false, error: t("noSaveableTabs") };
   }
 
   const session = {
@@ -105,12 +106,12 @@ export async function restoreSession(id, mode = "open", windowId = undefined) {
   const session = sessions.find((s) => s.id === id);
 
   if (!session) {
-    return { success: false, error: "Session not found" };
+    return { success: false, error: t("sessionNotFound") };
   }
 
-  const validTabs = session.tabs.filter((t) => t.url && !isInternalUrl(t.url));
+  const validTabs = session.tabs.filter((tab) => tab.url && !isInternalUrl(tab.url));
   if (!validTabs.length) {
-    return { success: false, error: "No restorable tabs" };
+    return { success: false, error: t("noRestorableTabs") };
   }
 
   if (mode === "replace") {

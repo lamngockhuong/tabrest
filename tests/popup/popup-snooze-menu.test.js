@@ -119,7 +119,7 @@ beforeEach(async () => {
   };
 
   await import("../../src/popup/popup.js");
-  await vi.waitFor(() => expect(chrome.tabGroups.onCreated.addListener).toHaveBeenCalled());
+  await vi.waitFor(() => expect(list.listeners.click).toBeDefined());
 });
 
 afterEach(() => {

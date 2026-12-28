@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Descarregar à direita"
+  },
+  "unloadLeftShort": {
+    "message": "Descarregar à esquerda"
+  },
+  "noTabsMatchFilter": {
+    "message": "Nenhuma aba corresponde a este filtro"
+  },
+  "tabListFailed": {
+    "message": "Não foi possível carregar as abas"
+  },
+  "copyFailed": {
+    "message": "Falha ao copiar. Copie manualmente."
+  },
+  "sessionLimitReached": {
+    "message": "Máximo de sessões atingido ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "Nenhuma aba que possa ser salva na janela"
+  },
+  "sessionNotFound": {
+    "message": "Sessão não encontrada"
+  },
+  "noRestorableTabs": {
+    "message": "Nenhuma aba que possa ser restaurada"
+  },
+  "newTab": {
+    "message": "Nova aba"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Aba descarregada (temporizador)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Aba descarregada (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Inativa por $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Uso de RAM: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

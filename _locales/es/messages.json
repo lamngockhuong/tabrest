@@ -918,5 +918,62 @@
         "content": "$1"
       }
     }
+  },
+  "unloadRightShort": {
+    "message": "Descargar a la derecha"
+  },
+  "unloadLeftShort": {
+    "message": "Descargar a la izquierda"
+  },
+  "noTabsMatchFilter": {
+    "message": "Ninguna pestaña coincide con este filtro"
+  },
+  "tabListFailed": {
+    "message": "No se pudieron cargar las pestañas"
+  },
+  "copyFailed": {
+    "message": "Error al copiar. Copia manualmente."
+  },
+  "sessionLimitReached": {
+    "message": "Máximo de sesiones alcanzado ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSaveableTabs": {
+    "message": "No hay pestañas que se puedan guardar en la ventana"
+  },
+  "sessionNotFound": {
+    "message": "Sesión no encontrada"
+  },
+  "noRestorableTabs": {
+    "message": "No hay pestañas que se puedan restaurar"
+  },
+  "newTab": {
+    "message": "Nueva pestaña"
+  },
+  "notifyTimerTitle": {
+    "message": "💤 Pestaña descargada (temporizador)"
+  },
+  "notifyRamTitle": {
+    "message": "💤 Pestaña descargada (RAM)"
+  },
+  "notifyTimerDetail": {
+    "message": "Inactiva durante $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notifyRamDetail": {
+    "message": "Uso de RAM: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }
