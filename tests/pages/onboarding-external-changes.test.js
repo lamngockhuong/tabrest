@@ -11,7 +11,14 @@ class FakeElement {
     this.dataset = {};
     this.style = {};
     this.attributes = {};
-    this.classList = { add() {}, remove() {}, toggle() {} };
+    this.classes = new Set();
+    this.classList = {
+      add: (name) => this.classes.add(name),
+      remove: (...names) => {
+        for (const name of names) this.classes.delete(name);
+      },
+      toggle: (name, on) => (on ? this.classes.add(name) : this.classes.delete(name)),
+    };
   }
   get firstChild() {
     return this.children[0];
@@ -39,7 +46,9 @@ class FakeElement {
     return name in this.attributes;
   }
   addEventListener() {}
-  focus() {}
+  focus() {
+    focused = this;
+  }
   descendants() {
     return this.children.flatMap((c) => (c instanceof FakeElement ? [c, ...c.descendants()] : []));
   }
@@ -64,6 +73,8 @@ const STEP_IDS = ["welcome", "auto-unload", "whitelist", "power-mode", "notifica
 let stored;
 let storageListeners;
 let bodies;
+let stage;
+let focused;
 let mountWizard;
 let wizard;
 
@@ -120,7 +131,7 @@ function mount({ reducedMotion = true, loadSettings } = {}) {
     return section;
   });
   const root = new FakeElement();
-  const stage = new FakeElement();
+  stage = new FakeElement();
   root.querySelector = (selector) => (selector === ".wizard-stage" ? stage : null);
   root.querySelectorAll = () => sections;
   wizard = mountWizard(root, { loadSettings });
@@ -242,6 +253,55 @@ describe("onboarding steps that only save the user's changes", () => {
     wizard.handleAction("next");
     await settle();
     expect(settings().whitelist).toEqual([...SETTINGS_DEFAULTS.whitelist, "figma.com"]);
+  });
+
+  it("keeps a choice when an earlier load of the same step finishes late", async () => {
+    const loads = [];
+    mount({
+      loadSettings: () => new Promise((resolve) => loads.push(() => resolve(settings()))),
+    });
+    for (const action of ["next", "next", "back"]) {
+      wizard.handleAction(action);
+      await settle();
+    }
+    expect(loads).toHaveLength(3);
+    loads[2](); // auto-unload, opened again with Back
+    await settle();
+    chooseRadio("ob-auto-60");
+    input("ob-auto-60").focus();
+    loads[0](); // auto-unload, from before Next and Back
+    await settle();
+    expect(focused).toBe(input("ob-auto-60"));
+    expect(input("ob-auto-60").checked).toBe(true);
+    wizard.handleAction("next");
+    await settle();
+    expect(settings().unloadDelayMinutes).toBe(60);
+  });
+
+  it("draws a step once when two quick presses lead to it", async () => {
+    const loadSettings = vi.fn(async () => settings());
+    mount({ reducedMotion: false, loadSettings });
+    wizard.handleAction("next");
+    await vi.advanceTimersByTimeAsync(150);
+    wizard.handleAction("next");
+    await vi.advanceTimersByTimeAsync(600);
+    expect(STEP_IDS[wizard.state.stepIndex]).toBe("whitelist");
+    expect(loadSettings).toHaveBeenCalledTimes(1);
+    input("ob-wl-figma.com").checked = true;
+    await press("next");
+    expect(settings().whitelist).toContain("figma.com");
+  });
+
+  it("shows the step again after Next and Back within one slide", async () => {
+    mount({ reducedMotion: false });
+    await openStep("whitelist");
+    wizard.handleAction("skip");
+    await vi.advanceTimersByTimeAsync(100);
+    wizard.handleAction("back");
+    await vi.advanceTimersByTimeAsync(200);
+    expect(stage.classes.size).toBe(2); // the newer slide is still running
+    await vi.advanceTimersByTimeAsync(100);
+    expect(stage.classes.size).toBe(0);
   });
 
   it.each([0, 5, 240])("keeps a %i-minute timer, which is not offered here", async (minutes) => {

@@ -28,18 +28,22 @@ export function mountWizard(rootEl, deps = {}) {
   // no step is ready, so a step can never be saved with another step's value.
   let form = null;
 
+  // Counts step changes. Work started for an earlier one must not touch the page:
+  // it would redraw the step over a choice the user has made since.
+  let latestSwap = 0;
+
   function activeSection() {
     return sections[state.stepIndex] ?? null;
   }
 
-  async function renderStepBody() {
+  async function renderStepBody(swap) {
     const sec = activeSection();
     const step = STEPS[state.stepIndex];
     if (!sec || !step) return;
     const slot = sec.querySelector("[data-step-body]");
     if (!slot) return;
     const settings = await loadSettings();
-    if (STEPS[state.stepIndex] !== step) return;
+    if (swap !== latestSwap) return;
     const getValue = step.render(slot, settings);
     form = getValue ? { getValue, shown: getValue() } : null;
   }
@@ -74,19 +78,19 @@ export function mountWizard(rootEl, deps = {}) {
   }
 
   async function swapTo(direction) {
-    if (reducedMotion || !stage) {
-      applyVisibility();
-      await renderStepBody();
-      focusActiveHeading();
-      return;
+    latestSwap += 1;
+    const swap = latestSwap;
+    form = null;
+    if (!reducedMotion && stage) {
+      stage.classList.add(direction === "forward" ? "is-leaving-forward" : "is-leaving-back");
+      await delay(TRANSITION_MS + TRANSITION_BUFFER_MS);
+      // The newer swap ends the slide, so the old step does not flash back into view
+      if (swap !== latestSwap) return;
+      stage.classList.remove("is-leaving-forward", "is-leaving-back");
     }
-    const leavingClass = direction === "forward" ? "is-leaving-forward" : "is-leaving-back";
-    stage.classList.add(leavingClass);
-    await delay(TRANSITION_MS + TRANSITION_BUFFER_MS);
-    stage.classList.remove(leavingClass);
     applyVisibility();
-    await renderStepBody();
-    focusActiveHeading();
+    await renderStepBody(swap);
+    if (swap === latestSwap) focusActiveHeading();
   }
 
   async function handleAction(action) {
@@ -104,13 +108,11 @@ export function mountWizard(rootEl, deps = {}) {
           console.error("[wizard] persist failed:", err);
         }
       }
-      form = null;
       state.advance();
       await swapTo("forward");
       return;
     }
     if (decision.effect === "retreat") {
-      form = null;
       state.retreat();
       await swapTo("back");
     }
@@ -124,7 +126,7 @@ export function mountWizard(rootEl, deps = {}) {
   });
 
   applyVisibility();
-  renderStepBody();
+  renderStepBody(latestSwap);
 
   return { state, handleAction };
 }
