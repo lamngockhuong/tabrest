@@ -45,25 +45,25 @@
       "suggested_key": {
         "default": "Alt+Shift+U"
       },
-      "description": "Unload current tab"
+      "description": "__MSG_shortcutUnloadCurrent__"
     },
     "unload-others": {
       "suggested_key": {
         "default": "Alt+Shift+O"
       },
-      "description": "Unload all other tabs"
+      "description": "__MSG_shortcutUnloadOthers__"
     },
     "unload-right": {
       "suggested_key": {
         "default": "Alt+Shift+Right"
       },
-      "description": "Unload tabs to the right"
+      "description": "__MSG_unloadRight__"
     },
     "unload-left": {
       "suggested_key": {
         "default": "Alt+Shift+Left"
       },
-      "description": "Unload tabs to the left"
+      "description": "__MSG_unloadLeft__"
     }
   },
   "options_page": "src/options/options.html",

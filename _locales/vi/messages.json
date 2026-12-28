@@ -290,6 +290,12 @@
   "unloadLeft": {
     "message": "Giải phóng tab bên trái"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Giải phóng tab hiện tại"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Giải phóng tất cả các tab khác"
+  },
   "blacklist": {
     "message": "Danh sách đen"
   },

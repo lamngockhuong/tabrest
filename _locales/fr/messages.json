@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Décharger les onglets à gauche"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Décharger l'onglet actuel"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Décharger tous les autres onglets"
+  },
   "blacklist": {
     "message": "Liste noire"
   },

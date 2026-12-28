@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Descargar pestañas a la izquierda"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Descargar pestaña actual"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Descargar todas las demás pestañas"
+  },
   "blacklist": {
     "message": "Lista negra"
   },

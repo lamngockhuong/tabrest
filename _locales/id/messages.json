@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Bongkar tab di kiri"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Bongkar tab saat ini"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Bongkar semua tab lainnya"
+  },
   "blacklist": {
     "message": "Daftar Hitam"
   },
