@@ -329,6 +329,7 @@ Kiểm tra từng loại: **danh sách trắng**, **danh sách đen**, **phiên*
 
 - [ ] Đổi UI Chrome sang tiếng Việt.
 - [ ] Mọi chuỗi trong cửa sổ, tùy chọn, hướng dẫn ban đầu, nhật ký thay đổi, thông báo và lỗi đều hiện bằng tiếng Việt (không còn chỗ giữ `__MSG_*__`, không tự rơi về tiếng Anh ngoài chủ đích).
+- [ ] Tooltip, huy hiệu và thời lượng đều được dịch, và Chrome không mời dịch trang.
 - [ ] Số/ngày dùng định dạng đúng locale.
 
 ## 37. Đặt lại cài đặt mặc định

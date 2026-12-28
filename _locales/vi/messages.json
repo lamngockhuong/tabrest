@@ -780,5 +780,139 @@
   },
   "resumedToast": {
     "message": "Đã tiếp tục tự động giải phóng tab"
+  },
+  "localeCode": {
+    "message": "vi"
+  },
+  "filterAll": {
+    "message": "Tất cả"
+  },
+  "badgeActive": {
+    "message": "đang mở"
+  },
+  "badgePinned": {
+    "message": "ghim"
+  },
+  "badgeWhitelisted": {
+    "message": "an toàn"
+  },
+  "badgeAudio": {
+    "message": "âm thanh"
+  },
+  "badgeForm": {
+    "message": "biểu mẫu"
+  },
+  "badgeSnoozed": {
+    "message": "tạm hoãn"
+  },
+  "tooltipPinned": {
+    "message": "Đã ghim"
+  },
+  "tooltipWhitelisted": {
+    "message": "Trong danh sách trắng"
+  },
+  "tooltipAudio": {
+    "message": "Đang phát âm thanh"
+  },
+  "tooltipForm": {
+    "message": "Biểu mẫu chưa lưu"
+  },
+  "tooltipSnoozed": {
+    "message": "Đang tạm hoãn"
+  },
+  "tooltipTimeLeft": {
+    "message": "Thời gian còn lại trước khi tự động giải phóng"
+  },
+  "unloadTab": {
+    "message": "Giải phóng"
+  },
+  "forceUnloadTab": {
+    "message": "Vẫn giải phóng"
+  },
+  "snooze": {
+    "message": "Tạm hoãn"
+  },
+  "cancelSnooze": {
+    "message": "Hủy tạm hoãn"
+  },
+  "snoozeSiteFor": {
+    "message": "Trang web $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Mở các tab"
+  },
+  "deleteSession": {
+    "message": "Xóa"
+  },
+  "removeDomain": {
+    "message": "Xóa"
+  },
+  "nTabs": {
+    "message": "$1 tab",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Mở bảng bên"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "dismiss": {
+    "message": "Bỏ qua"
+  },
+  "leaveReview": {
+    "message": "Viết đánh giá"
+  },
+  "systemRamUsage": {
+    "message": "Mức dùng RAM của hệ thống"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ ngưỡng $2 - tab có thể bị giải phóng",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Tạm dừng tự động giải phóng tab"
+  },
+  "resumeAutoSuspend": {
+    "message": "Tiếp tục tự động giải phóng tab"
+  },
+  "refresh": {
+    "message": "Làm mới"
+  },
+  "whatsNew": {
+    "message": "Có gì mới"
+  },
+  "switchToLightMode": {
+    "message": "Chuyển sang giao diện sáng"
+  },
+  "switchToDarkMode": {
+    "message": "Chuyển sang giao diện tối"
+  },
+  "justNow": {
+    "message": "vừa xong"
+  },
+  "timeAgo": {
+    "message": "$1 trước",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

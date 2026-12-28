@@ -334,6 +334,7 @@ For each of: **whitelist**, **blacklist**, **sessions**:
 
 - [ ] Switch Chrome UI language to Vietnamese.
 - [ ] Every string in popup, options, onboarding, changelog, toast, notification, error message renders in Vietnamese (no `__MSG_*__` placeholders, no fallback English unless intentional).
+- [ ] Tooltips, badges and durations are translated, and Chrome does not offer to translate the page.
 - [ ] Numbers/dates use locale-appropriate formatting.
 
 ## 37. Reset Settings to Defaults

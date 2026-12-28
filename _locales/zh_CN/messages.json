@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "已恢复自动释放"
+  },
+  "localeCode": {
+    "message": "zh-CN"
+  },
+  "filterAll": {
+    "message": "全部"
+  },
+  "badgeActive": {
+    "message": "当前"
+  },
+  "badgePinned": {
+    "message": "固定"
+  },
+  "badgeWhitelisted": {
+    "message": "安全"
+  },
+  "badgeAudio": {
+    "message": "音频"
+  },
+  "badgeForm": {
+    "message": "表单"
+  },
+  "badgeSnoozed": {
+    "message": "暂停"
+  },
+  "tooltipPinned": {
+    "message": "已固定"
+  },
+  "tooltipWhitelisted": {
+    "message": "已加白名单"
+  },
+  "tooltipAudio": {
+    "message": "正在播放音频"
+  },
+  "tooltipForm": {
+    "message": "未保存的表单"
+  },
+  "tooltipSnoozed": {
+    "message": "已暂停"
+  },
+  "tooltipTimeLeft": {
+    "message": "距自动释放的时间"
+  },
+  "unloadTab": {
+    "message": "释放"
+  },
+  "forceUnloadTab": {
+    "message": "强制释放"
+  },
+  "snooze": {
+    "message": "暂停"
+  },
+  "cancelSnooze": {
+    "message": "取消暂停"
+  },
+  "snoozeSiteFor": {
+    "message": "网站 $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "打开标签页"
+  },
+  "deleteSession": {
+    "message": "删除"
+  },
+  "removeDomain": {
+    "message": "移除"
+  },
+  "nTabs": {
+    "message": "$1 个标签页",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "打开侧边栏"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "dismiss": {
+    "message": "关闭"
+  },
+  "leaveReview": {
+    "message": "撰写评价"
+  },
+  "systemRamUsage": {
+    "message": "系统 RAM 使用率"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ 阈值 $2 - 标签页可能会被释放",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "暂停自动释放"
+  },
+  "resumeAutoSuspend": {
+    "message": "恢复自动释放"
+  },
+  "refresh": {
+    "message": "刷新"
+  },
+  "whatsNew": {
+    "message": "新功能"
+  },
+  "switchToLightMode": {
+    "message": "切换到浅色模式"
+  },
+  "switchToDarkMode": {
+    "message": "切换到深色模式"
+  },
+  "justNow": {
+    "message": "刚刚"
+  },
+  "timeAgo": {
+    "message": "$1前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

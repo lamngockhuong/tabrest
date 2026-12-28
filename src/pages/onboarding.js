@@ -6,9 +6,9 @@ import { initTheme, onThemeChange } from "../shared/theme.js";
 import { mountWizard } from "./onboarding/wizard.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
+  localizeHtml();
   await initTheme();
   onThemeChange();
-  localizeHtml();
   injectIcons();
   mountWizard(document.querySelector(".wizard-root"));
 });

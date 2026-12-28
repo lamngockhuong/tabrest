@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "自動アンロードを再開しました"
+  },
+  "localeCode": {
+    "message": "ja"
+  },
+  "filterAll": {
+    "message": "すべて"
+  },
+  "badgeActive": {
+    "message": "表示中"
+  },
+  "badgePinned": {
+    "message": "固定"
+  },
+  "badgeWhitelisted": {
+    "message": "保護"
+  },
+  "badgeAudio": {
+    "message": "音声"
+  },
+  "badgeForm": {
+    "message": "フォーム"
+  },
+  "badgeSnoozed": {
+    "message": "スヌーズ"
+  },
+  "tooltipPinned": {
+    "message": "固定済み"
+  },
+  "tooltipWhitelisted": {
+    "message": "ホワイトリスト済み"
+  },
+  "tooltipAudio": {
+    "message": "音声を再生中"
+  },
+  "tooltipForm": {
+    "message": "未保存のフォーム"
+  },
+  "tooltipSnoozed": {
+    "message": "スヌーズ中"
+  },
+  "tooltipTimeLeft": {
+    "message": "自動アンロードまでの時間"
+  },
+  "unloadTab": {
+    "message": "アンロード"
+  },
+  "forceUnloadTab": {
+    "message": "強制アンロード"
+  },
+  "snooze": {
+    "message": "スヌーズ"
+  },
+  "cancelSnooze": {
+    "message": "スヌーズを解除"
+  },
+  "snoozeSiteFor": {
+    "message": "サイト $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "タブを開く"
+  },
+  "deleteSession": {
+    "message": "削除"
+  },
+  "removeDomain": {
+    "message": "削除"
+  },
+  "nTabs": {
+    "message": "タブ $1 個",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "サイドパネルを開く"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "dismiss": {
+    "message": "閉じる"
+  },
+  "leaveReview": {
+    "message": "レビューを書く"
+  },
+  "systemRamUsage": {
+    "message": "システムの RAM 使用率"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ しきい値 $2 - タブがアンロードされる場合があります",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "自動アンロードを一時停止"
+  },
+  "resumeAutoSuspend": {
+    "message": "自動アンロードを再開"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "whatsNew": {
+    "message": "新機能"
+  },
+  "switchToLightMode": {
+    "message": "ライトモードに切り替え"
+  },
+  "switchToDarkMode": {
+    "message": "ダークモードに切り替え"
+  },
+  "justNow": {
+    "message": "たった今"
+  },
+  "timeAgo": {
+    "message": "$1前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

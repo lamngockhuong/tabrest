@@ -784,5 +784,139 @@
   },
   "resumedToast": {
     "message": "Automatisches Entladen fortgesetzt"
+  },
+  "localeCode": {
+    "message": "de"
+  },
+  "filterAll": {
+    "message": "Alle"
+  },
+  "badgeActive": {
+    "message": "aktiv"
+  },
+  "badgePinned": {
+    "message": "angeheftet"
+  },
+  "badgeWhitelisted": {
+    "message": "sicher"
+  },
+  "badgeAudio": {
+    "message": "Audio"
+  },
+  "badgeForm": {
+    "message": "Formular"
+  },
+  "badgeSnoozed": {
+    "message": "Snooze"
+  },
+  "tooltipPinned": {
+    "message": "Angeheftet"
+  },
+  "tooltipWhitelisted": {
+    "message": "Auf der Whitelist"
+  },
+  "tooltipAudio": {
+    "message": "Spielt Audio ab"
+  },
+  "tooltipForm": {
+    "message": "Ungespeichertes Formular"
+  },
+  "tooltipSnoozed": {
+    "message": "Gesnoozed"
+  },
+  "tooltipTimeLeft": {
+    "message": "Zeit bis zum automatischen Entladen"
+  },
+  "unloadTab": {
+    "message": "Entladen"
+  },
+  "forceUnloadTab": {
+    "message": "Trotzdem entladen"
+  },
+  "snooze": {
+    "message": "Snoozen"
+  },
+  "cancelSnooze": {
+    "message": "Snooze beenden"
+  },
+  "snoozeSiteFor": {
+    "message": "Site $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs": {
+    "message": "Tabs öffnen"
+  },
+  "deleteSession": {
+    "message": "Löschen"
+  },
+  "removeDomain": {
+    "message": "Entfernen"
+  },
+  "nTabs": {
+    "message": "$1 Tabs",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSidePanel": {
+    "message": "Seitenleiste öffnen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "dismiss": {
+    "message": "Schließen"
+  },
+  "leaveReview": {
+    "message": "Bewertung schreiben"
+  },
+  "systemRamUsage": {
+    "message": "RAM-Auslastung des Systems"
+  },
+  "ramAboveThreshold": {
+    "message": "RAM $1 ≥ Schwelle $2 - Tabs können entladen werden",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseAutoSuspend": {
+    "message": "Automatisches Entladen pausieren"
+  },
+  "resumeAutoSuspend": {
+    "message": "Automatisches Entladen fortsetzen"
+  },
+  "refresh": {
+    "message": "Aktualisieren"
+  },
+  "whatsNew": {
+    "message": "Neuerungen"
+  },
+  "switchToLightMode": {
+    "message": "Zum hellen Modus wechseln"
+  },
+  "switchToDarkMode": {
+    "message": "Zum dunklen Modus wechseln"
+  },
+  "justNow": {
+    "message": "gerade eben"
+  },
+  "timeAgo": {
+    "message": "vor $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   }
 }

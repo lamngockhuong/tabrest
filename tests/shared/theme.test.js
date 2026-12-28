@@ -193,7 +193,7 @@ describe("theme", () => {
       updateThemeIcon(iconEl, toggleEl, THEMES.DARK);
 
       expect(iconEl.innerHTML).toContain("<svg");
-      expect(toggleEl.title).toBe("Switch to light mode");
+      expect(toggleEl.title).toBe("switchToLightMode");
     });
 
     it("uses 'moon' icon and 'switch to dark' title in light mode", () => {
@@ -202,7 +202,7 @@ describe("theme", () => {
       updateThemeIcon(iconEl, toggleEl, THEMES.LIGHT);
 
       expect(iconEl.innerHTML).toContain("<svg");
-      expect(toggleEl.title).toBe("Switch to dark mode");
+      expect(toggleEl.title).toBe("switchToDarkMode");
     });
 
     // Pages call injectIcons() again whenever they add dynamic content
