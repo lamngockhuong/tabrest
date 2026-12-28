@@ -646,6 +646,23 @@ function carryOverSnoozeMenu(oldRow, newRow) {
   to.querySelector(".snooze-menu").style.cssText = from.querySelector(".snooze-menu").style.cssText;
 }
 
+// The button in a row that takes the place of one in the old version of that row. Snooze
+// and Cancel snooze share a place, so cancelling with the keyboard keeps the focus there.
+function findSameButton(row, button) {
+  return [...row.querySelectorAll("button")].find(
+    (other) =>
+      other.classList[0] === button.classList[0] &&
+      other.dataset.minutes === button.dataset.minutes &&
+      "domain" in other.dataset === "domain" in button.dataset,
+  );
+}
+
+// Taking a row off the page, even just to move it, drops the keyboard focus inside it
+function restoreRowFocus(row, focused) {
+  const target = row.contains(focused) ? focused : findSameButton(row, focused);
+  if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+}
+
 // Rows in the tab list now: tab id -> { html, favIconUrl, row }
 let tabRows = new Map();
 
@@ -663,7 +680,8 @@ function createTabRow(html, favIconUrl) {
 }
 
 // Render filtered tabs to DOM. The list refreshes while the user works in it, so only
-// rows that changed are drawn again: the scroll position and an open menu stay.
+// rows that changed are drawn again: the scroll position, an open menu and the keyboard
+// focus stay.
 function renderFilteredTabs(tabs) {
   if (tabs.length === 0) {
     showTabListMessage("noTabsMatchFilter");
@@ -680,7 +698,11 @@ function renderFilteredTabs(tabs) {
     nextRows.set(tab.id, unchanged ? shown : createTabRow(html, tab.favIconUrl));
   }
 
+  const focused = document.activeElement;
+  const focusedRow = focused?.closest(".tab-item");
+  let focusedId = null;
   for (const [id, { row }] of tabRows) {
+    if (row === focusedRow) focusedId = id;
     const newRow = nextRows.get(id)?.row;
     if (newRow === row) continue;
     carryOverSnoozeMenu(row, newRow);
@@ -693,6 +715,7 @@ function renderFilteredTabs(tabs) {
     else elements.tabList.insertBefore(row, next);
   }
   tabRows = nextRows;
+  if (nextRows.has(focusedId)) restoreRowFocus(nextRows.get(focusedId).row, focused);
   keepSnoozeMenuOpen();
 }
 

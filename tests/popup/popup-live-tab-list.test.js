@@ -24,6 +24,7 @@ class FakeElement {
         for (const name of names.split(" ")) classes.add(name);
       },
     });
+    Object.defineProperty(this.classList, 0, { get: () => [...classes][0] });
   }
   appendChild() {}
   setAttribute() {}
@@ -32,6 +33,9 @@ class FakeElement {
   }
   querySelectorAll() {
     return [];
+  }
+  closest() {
+    return null;
   }
   addEventListener(type, fn) {
     this.listeners[type] ??= [];
@@ -42,10 +46,32 @@ class FakeElement {
   }
 }
 
+// Only a shown button on the page can take the focus, and leaving the page loses it
+class Button extends FakeElement {
+  constructor(tag, row) {
+    super();
+    this.row = row;
+    this.className = tag.match(/class="([^"]*)"/)?.[1] ?? "";
+    for (const [, name, value] of tag.matchAll(/data-([a-z]+)="([^"]*)"/g)) {
+      this.dataset[name] = value;
+    }
+  }
+  closest(selector) {
+    return selector === ".tab-item" ? this.row : null;
+  }
+  focus(options) {
+    if (!list.rows.includes(this.row)) return;
+    if ("minutes" in this.dataset && !this.row.menuOpen) return;
+    focused = this;
+    focusCalls.push(options);
+  }
+}
+
 class Row extends FakeElement {
   constructor(html) {
     super();
     this.html = html;
+    this.buttons = (html.match(/<button[^>]*>/g) ?? []).map((tag) => new Button(tag, this));
     this.id = Number(html.match(/data-tab-id="(\d+)"/)?.[1]);
     if (html.includes('class="snooze-dropdown"')) {
       this.dropdown = new FakeElement();
@@ -68,10 +94,17 @@ class Row extends FakeElement {
   get menuOpen() {
     return this.dropdown?.classList.contains("open") ?? false;
   }
+  contains(element) {
+    return this.buttons.includes(element);
+  }
+  querySelectorAll(selector) {
+    return selector === "button" ? this.buttons : [];
+  }
   get nextElementSibling() {
     return list.rows[list.rows.indexOf(this) + 1] ?? null;
   }
   remove() {
+    if (this.contains(focused)) focused = null;
     list.rows = list.rows.filter((row) => row !== this);
   }
 }
@@ -96,6 +129,8 @@ class TabList extends FakeElement {
 let byId;
 let list;
 let tabs;
+let focused;
+let focusCalls;
 const el = (id) => {
   byId[id] ??= new FakeElement();
   return byId[id];
@@ -137,6 +172,8 @@ beforeEach(() => {
   vi.resetModules();
   list = new TabList();
   byId = { "tab-list": list };
+  focused = null;
+  focusCalls = [];
   tabs = [
     { id: 1, title: "One", active: true },
     { id: 2, title: "Two", timeUntilUnload: null },
@@ -146,6 +183,9 @@ beforeEach(() => {
   vi.stubGlobal("document", {
     documentElement: new FakeElement(),
     body: new FakeElement(),
+    get activeElement() {
+      return focused;
+    },
     getElementById: el,
     querySelector: (selector) =>
       selector === ".snooze-dropdown.open"
@@ -269,6 +309,67 @@ describe.each([
       await settle();
       expect(shownIds()).toEqual([2, 1, 3, 4]);
       expect(row(2).menuOpen).toBe(true);
+    });
+
+    const control = (id, what) =>
+      row(id)?.buttons.find((b) =>
+        ({
+          "the snooze button": b.className === "tab-snooze-btn",
+          "the unload button": b.className === "tab-unload-btn",
+          "a menu option": b.dataset.minutes === "60" && !("domain" in b.dataset),
+          "the site option": "domain" in b.dataset,
+        })[what],
+      );
+
+    it.each(["the snooze button", "the unload button", "a menu option", "the site option"])(
+      "keeps the focus on %s when its row is drawn again",
+      async (what) => {
+        if (what.endsWith("option")) row(2).dropdown.classList.add("open");
+        const before = control(2, what);
+        before.focus();
+        expect(focused).toBe(before);
+        focusCalls = [];
+        await change(2, { title: "New title" });
+        await settle();
+        expect(focused).not.toBe(before);
+        expect(focused).toBe(control(2, what));
+        expect(focusCalls).toEqual([{ preventScroll: true }]);
+      },
+    );
+
+    it("keeps the focus in a row that is only moved", async () => {
+      const button = control(4, "the unload button");
+      button.focus();
+      focusCalls = [];
+      tabs = [tabs[1], tabs[3], tabs[2], tabs[0]];
+      await change(3, { title: "Three" });
+      await settle();
+      expect(shownIds()).toEqual([2, 4, 3, 1]);
+      expect(focused).toBe(button);
+      expect(focusCalls).toEqual([{ preventScroll: true }]);
+    });
+
+    it("leaves the focus alone when its row stays or it is outside the list", async () => {
+      const button = control(2, "the unload button");
+      button.focus();
+      focusCalls = [];
+      await change(3, { title: "New title" });
+      await settle();
+      expect(focused).toBe(button);
+      focused = el("tab-search-input");
+      await change(2, { title: "New title" });
+      await settle();
+      expect(focused).toBe(el("tab-search-input"));
+      expect(focusCalls).toEqual([]);
+    });
+
+    it("does not focus something else when the control is gone", async () => {
+      control(2, "the unload button").focus();
+      focusCalls = [];
+      await change(2, { discarded: true });
+      await settle();
+      expect(row(2).html).toContain("badge-sleeping");
+      expect(focusCalls).toEqual([]);
     });
 
     it("follows opened, moved and closed tabs", async () => {
