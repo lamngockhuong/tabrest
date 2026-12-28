@@ -15,12 +15,18 @@ if (typeof chrome !== "undefined" && chrome.storage) {
   });
 }
 
+// Read settings from storage with defaults merged. A change made in another context
+// reaches the cache only with its onChanged event, so read this before saving.
+export async function readStoredSettings() {
+  const result = await chrome.storage.sync.get(STORAGE_KEYS.SETTINGS);
+  return { ...SETTINGS_DEFAULTS, ...result[STORAGE_KEYS.SETTINGS] };
+}
+
 // Get settings with defaults merged (cached, invalidated on change)
 export async function getSettings() {
   if (settingsCache) return settingsCache;
   const epoch = cacheEpoch;
-  const result = await chrome.storage.sync.get(STORAGE_KEYS.SETTINGS);
-  const settings = { ...SETTINGS_DEFAULTS, ...result[STORAGE_KEYS.SETTINGS] };
+  const settings = await readStoredSettings();
   // Settings changed while this read was in flight: return it, but don't cache stale data
   if (epoch === cacheEpoch) settingsCache = settings;
   return settings;

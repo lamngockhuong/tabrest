@@ -110,4 +110,38 @@ describe("Unload Current entry points", () => {
       expect(chrome.notifications.create).not.toHaveBeenCalled();
     },
   );
+
+  describe("when only the check after the tab switch finds form data", () => {
+    const SIDE_PANEL = { ...POPUP, url: `${POPUP.url}?sidepanel=1` };
+
+    beforeEach(async () => {
+      let checks = 0;
+      chrome.tabs.sendMessage.mockImplementation((_id, { action }) =>
+        Promise.resolve(action === "checkFormData" ? { hasFormData: ++checks > 1 } : {}),
+      );
+      await loadWorker({}, { protectFormTabs: true });
+    });
+
+    const send = (sender) =>
+      new Promise((resolve) => {
+        lastListener(chrome.runtime.onMessage)({ command: "unload-current" }, sender, resolve);
+      });
+
+    it("the shortcut returns to the tab and notifies", async () => {
+      await ENTRY_POINTS.shortcut();
+      expect(tabs[0].active).toBe(true);
+      expect(chrome.notifications.create).toHaveBeenCalledTimes(1);
+    });
+
+    // Chrome closes the popup on a tab switch, so its toast cannot be seen
+    it.each([
+      ["popup notifies", POPUP, 1],
+      ["side panel stays open and shows its own toast", SIDE_PANEL, 0],
+    ])("the %s", async (_name, sender, notifications) => {
+      expect(await send(sender)).toMatchObject({ unloaded: false, reason: "form" });
+      expect(tabs[0].active).toBe(true);
+      expect(chrome.tabs.discard).not.toHaveBeenCalled();
+      expect(chrome.notifications.create).toHaveBeenCalledTimes(notifications);
+    });
+  });
 });

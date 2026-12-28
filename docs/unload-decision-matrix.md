@@ -48,7 +48,10 @@ discards (no `auto` flag) and startup discards (`force`) skip this re-check.
 
 **Note:** Unload Current checks pinned, whitelist, audio and unsaved form before it switches tabs. If
 the tab is protected, it stays active and loaded and the user is told why: a toast in the popup, a
-system notification for the keyboard shortcut, context menus and toolbar click.
+system notification for the keyboard shortcut, context menus and toolbar click. The tabs are read again
+after the check, so a user who switched tabs meanwhile is not moved. If the unload is refused only after
+the switch, the user is taken back to the tab; the popup is closed by then, so it also uses the system
+notification. The side panel stays open and shows its toast.
 
 ## Protection Priority
 

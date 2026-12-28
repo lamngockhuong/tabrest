@@ -375,7 +375,7 @@ service-worker.js
    - Inject warning content script via `chrome.scripting.executeScript()`
    - Warning toast appears on-page (3s default, configurable via `suspendWarningDelayMs`)
 3. User can interact during warning:
-   - Click tab (switches focus) → cancels discard
+   - Click tab (switches focus) → cancels discard, also if the user leaves it again before the delay ends
    - Play audio/video → triggers audio protection
    - Edit form → triggers form protection
    - Snooze button in toast → suspends discard

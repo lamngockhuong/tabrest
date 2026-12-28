@@ -45,7 +45,7 @@ global.chrome = {
     discard: vi.fn(),
     update: vi.fn(),
     sendMessage: vi.fn(() => Promise.resolve({})),
-    onActivated: { addListener: vi.fn() },
+    onActivated: { addListener: vi.fn(), removeListener: vi.fn() },
     onUpdated: { addListener: vi.fn() },
     onRemoved: { addListener: vi.fn() },
     onReplaced: { addListener: vi.fn() },

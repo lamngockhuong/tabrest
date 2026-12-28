@@ -9,7 +9,7 @@ import {
   removeHostPermission,
   requestHostPermission,
 } from "../shared/permissions.js";
-import { getSettings, saveSettings } from "../shared/storage.js";
+import { getSettings, readStoredSettings, saveSettings } from "../shared/storage.js";
 import { initTheme, onThemeChange, toggleTheme, updateThemeIcon } from "../shared/theme.js";
 import { formatBytes, getBrowserInfo, isValidDomainOrIp } from "../shared/utils.js";
 
@@ -89,7 +89,7 @@ function enqueueSettingsTask(task) {
 // returns the next settings without mutating its argument, or null to save nothing.
 function updateSettings(change) {
   return enqueueSettingsTask(async () => {
-    const latest = await getSettings();
+    const latest = await readStoredSettings();
     const next = change(latest);
     if (next) await saveSettings(next);
     currentSettings = next ?? latest;
@@ -262,7 +262,7 @@ function bindHostPermToggle(el, settingKey, denyMessageKey, onChange) {
     } else {
       // Re-read storage in case another surface (e.g., popup banner) flipped a
       // sibling flag while options was open.
-      const fresh = await getSettings();
+      const fresh = await readStoredSettings();
       const stillNeeded = HOST_PERM_DEPENDENT_FLAGS.some((k) => k !== settingKey && fresh[k]);
       if (!stillNeeded) await removeHostPermission();
     }

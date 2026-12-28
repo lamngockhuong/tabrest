@@ -657,7 +657,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  handleMessage(message).then((result) => {
+  handleMessage(message, sender).then((result) => {
     sendResponse(result);
     updateBadge();
   });
@@ -665,7 +665,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 // Handle messages from popup
-async function handleMessage(message) {
+async function handleMessage(message, sender) {
   const {
     command,
     windowId,
@@ -682,8 +682,15 @@ async function handleMessage(message) {
   } = message;
 
   switch (command) {
-    case "unload-current":
-      return await discardCurrentTab(windowId);
+    case "unload-current": {
+      const result = await discardCurrentTab(windowId);
+      // Chrome closes the popup when the tab changes, so its toast would not be
+      // seen. The side panel stays open and shows the reason itself.
+      if (result.tabSwitched && !sender.url.includes("?sidepanel")) {
+        notifyUnloadBlocked(result.title, result.reason);
+      }
+      return result;
+    }
     case "unload-others":
       return await discardOtherTabs(windowId);
     case "unload-right":

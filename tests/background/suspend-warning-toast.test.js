@@ -132,3 +132,56 @@ describe("suspend warning toast", () => {
     expect(window.__tabrestSuspendWarningShown).toBeUndefined();
   });
 });
+
+describe("tab opened while the suspend warning shows", () => {
+  let listeners;
+  const activate = (tabId) => {
+    for (const fn of [...listeners]) fn({ tabId, windowId: 1 });
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    listeners = new Set();
+    chrome.tabs.onActivated.addListener.mockImplementation((fn) => listeners.add(fn));
+    chrome.tabs.onActivated.removeListener.mockImplementation((fn) => listeners.delete(fn));
+    chrome.storage.sync.get.mockResolvedValue({});
+    chrome.tabs.get.mockImplementation(async (id) => ({ id, url: "https://a.com", active: false }));
+    chrome.tabs.discard.mockResolvedValue();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    chrome.tabs.onActivated.addListener.mockReset();
+    chrome.tabs.onActivated.removeListener.mockReset();
+  });
+
+  async function sweep(whileShown = () => {}, options = { auto: true }) {
+    const result = discardTab(1, { settings, ...options });
+    await vi.advanceTimersByTimeAsync(DELAY_MS / 2);
+    whileShown();
+    await vi.advanceTimersByTimeAsync(DELAY_MS);
+    return result;
+  }
+
+  it("is kept even when the user has left it again", async () => {
+    expect(await sweep(() => [1, 2].forEach(activate))).toBe(false);
+    expect(chrome.tabs.discard).not.toHaveBeenCalled();
+  });
+
+  it("is unloaded when the user only opened other tabs", async () => {
+    expect(await sweep(() => [2, 3].forEach(activate))).toBe(true);
+    expect(chrome.tabs.discard).toHaveBeenCalledExactlyOnceWith(1);
+  });
+
+  it("is unloaded by the next sweep if it was not opened again", async () => {
+    await sweep(() => [1, 2].forEach(activate));
+    expect(await sweep()).toBe(true);
+  });
+
+  it("leaves no listener behind, even when the tab closes meanwhile", async () => {
+    await sweep(() => activate(1));
+    await sweep(() => chrome.tabs.get.mockRejectedValue(new Error("No tab with id: 1.")));
+    expect(chrome.tabs.onActivated.addListener).toHaveBeenCalledTimes(2);
+    expect(listeners.size).toBe(0);
+  });
+});

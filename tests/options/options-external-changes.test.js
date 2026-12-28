@@ -73,6 +73,11 @@ async function changeElsewhere(patch) {
   await settle();
 }
 
+// Same, but Chrome has not delivered storage.onChanged to this page yet.
+function changeElsewhereJustNow(patch) {
+  stored[STORAGE_KEYS.SETTINGS] = { ...settings(), ...patch };
+}
+
 async function toggle(id, checked) {
   el(id).checked = checked;
   await el(id).fire("change");
@@ -207,6 +212,31 @@ describe("options page left open while settings change elsewhere", () => {
     );
     await el("import-whitelist").fire("click");
     expect(settings().whitelist).toEqual(["a.com", "popup.com", "b.com"]);
+  });
+
+  it("keeps a change made elsewhere just before its event arrives", async () => {
+    changeElsewhereJustNow({ whitelist: ["a.com", "popup.com"] });
+
+    await toggle("show-badge", false);
+
+    expect(settings()).toMatchObject({
+      showBadgeCount: false,
+      whitelist: ["a.com", "popup.com"],
+    });
+  });
+
+  it("keeps the host permission a setting turned on elsewhere just now needs", async () => {
+    await changeElsewhere({
+      protectFormTabs: true,
+      showDiscardedPrefix: false,
+      showFaviconIndicator: false,
+    });
+    changeElsewhereJustNow({ showFaviconIndicator: true });
+
+    await toggle("protect-form", false);
+
+    expect(chrome.permissions.remove).not.toHaveBeenCalled();
+    expect(settings()).toMatchObject({ protectFormTabs: false, showFaviconIndicator: true });
   });
 
   it("shows the new values without a reload", async () => {

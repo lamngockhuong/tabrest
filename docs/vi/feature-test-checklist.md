@@ -95,6 +95,7 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] **Unload Current** → giải phóng tab đang mở; cửa sổ đóng; tab có tiền tố.
 - [ ] **Unload Current** khi tab bên cạnh đã được giải phóng → Chrome chuyển sang tab còn hoạt động gần nhất bên phải, nếu bên phải không có thì bên trái; tab đã giải phóng không bị đánh thức. Nếu mọi tab khác đều đã giải phóng, tab liền kề được tải lại. Thử lại với hai cửa sổ: chỉ cửa sổ hiện tại thay đổi.
 - [ ] **Unload Current** với tab đang ghim, nằm trong danh sách trắng, đang phát âm thanh hoặc có biểu mẫu chưa lưu (khi bật bảo vệ tương ứng) → vẫn ở lại tab đó, tab không bị giải phóng và có báo lý do: toast trong popup, thông báo hệ thống với phím tắt, menu chuột phải (trang và biểu tượng) và khi bấm biểu tượng.
+- [ ] **Unload Current** rồi chuyển ngay sang tab khác → vẫn ở lại tab vừa chọn, và tab ban đầu được giải phóng.
 - [ ] **Unload Others** → mọi tab khác đang hoạt động đều được giải phóng.
 - [ ] **More Actions → Unload Right** → chỉ tab bên phải tab đang mở được giải phóng.
 - [ ] **More Actions → Unload Left** → chỉ tab bên trái.
@@ -202,7 +203,7 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Mở một tab và để nó đủ điều kiện tự động giải phóng.
 - [ ] Thông báo xuất hiện trong trang 3 giây trước khi giải phóng.
 - [ ] Chuyển sang một trang dài đã cuộn khi thông báo đang hiện → thông báo cố định ở góc trên bên phải cửa sổ.
-- [ ] Chuyển sang tab → hủy giải phóng.
+- [ ] Chuyển sang tab → hủy giải phóng, kể cả khi rời tab đó trước khi thông báo biến mất.
 - [ ] Phát âm thanh/hình ảnh, sửa biểu mẫu hoặc tạm hoãn trong 3 giây cũng hủy giải phóng.
 - [ ] Tắt cài đặt → không có thông báo; tab được giải phóng im lặng.
 - [ ] Delay tùy chỉnh (ví dụ 5000 ms) được tôn trọng.
