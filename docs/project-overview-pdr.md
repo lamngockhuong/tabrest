@@ -44,7 +44,7 @@ Unloaded tabs remain visible in the tab bar and restore instantly when clicked.
 ### Manual Controls
 | Feature            | Description                               |
 | ------------------ | ----------------------------------------- |
-| Unload current     | Discard active tab (switches to adjacent) |
+| Unload current     | Discard active tab (switches to nearest loaded tab) |
 | Unload others      | Discard all except active                 |
 | Unload left/right  | Directional bulk unload                   |
 | Unload group       | Discard entire tab group                  |

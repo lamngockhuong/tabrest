@@ -15,7 +15,7 @@
 
 #### Manual Controls
 
-- [x] Unload current tab (switches to adjacent)
+- [x] Unload current tab (switches to nearest loaded tab)
 - [x] Unload other tabs
 - [x] Unload tabs to left/right
 - [x] Unload tab groups

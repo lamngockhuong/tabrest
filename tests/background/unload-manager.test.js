@@ -423,6 +423,44 @@ describe("unload-manager", () => {
       expect(chrome.tabs.update).toHaveBeenCalledWith(1, { active: true });
     });
 
+    it("skips unloaded tabs on the right in favor of the nearest loaded one", async () => {
+      setupWindowTabs([
+        { id: 1, url: "https://prev.com", active: false, discarded: false },
+        { id: 2, url: "https://a.com", active: true, discarded: false },
+        { id: 3, url: "https://asleep.com", active: false, discarded: true },
+        { id: 4, url: "https://awake.com", active: false, discarded: false },
+        { id: 5, url: "https://far.com", active: false, discarded: false },
+      ]);
+
+      expect(await discardCurrentTab()).toBe(true);
+      expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(4, { active: true });
+      expect(chrome.tabs.discard).toHaveBeenCalledExactlyOnceWith(2);
+    });
+
+    it("picks the nearest loaded tab on the left when none is loaded on the right", async () => {
+      setupWindowTabs([
+        { id: 1, url: "https://far.com", active: false, discarded: false },
+        { id: 2, url: "https://awake.com", active: false, discarded: false },
+        { id: 3, url: "https://asleep.com", active: false, discarded: true },
+        { id: 4, url: "https://a.com", active: true, discarded: false },
+        { id: 5, url: "https://asleep2.com", active: false, discarded: true },
+      ]);
+
+      expect(await discardCurrentTab()).toBe(true);
+      expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(2, { active: true });
+    });
+
+    it("falls back to the adjacent tab when every other tab is unloaded", async () => {
+      setupWindowTabs([
+        { id: 1, url: "https://asleep.com", active: false, discarded: true },
+        { id: 2, url: "https://a.com", active: true, discarded: false },
+        { id: 3, url: "https://asleep2.com", active: false, discarded: true },
+      ]);
+
+      expect(await discardCurrentTab()).toBe(true);
+      expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(3, { active: true });
+    });
+
     it("returns false when active is the only tab", async () => {
       setupWindowTabs([{ id: 1, url: "https://a.com", active: true, discarded: false }]);
       expect(await discardCurrentTab()).toBe(false);
