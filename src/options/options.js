@@ -1,4 +1,4 @@
-import { SETTINGS_DEFAULTS } from "../shared/constants.js";
+import { SETTINGS_DEFAULTS, STORAGE_KEYS } from "../shared/constants.js";
 import { isValidDsn } from "../shared/error-reporter.js";
 import { getMemorySaverDocsUrl, localizeHtml, t } from "../shared/i18n.js";
 import { injectIcons } from "../shared/icons.js";
@@ -68,7 +68,37 @@ const elements = {
   dsnValidationMsg: document.getElementById("dsn-validation-msg"),
 };
 
+// Last settings read from storage, for display only. Never save this object: other
+// surfaces may have changed storage since. Go through updateSettings() instead.
 let currentSettings = {};
+
+// Text fields holding input that is not saved yet; a refresh must not replace it
+const unsavedInputs = new Set();
+
+// Saves and refreshes run one at a time, so two quick changes cannot both start
+// from the same stored copy and drop each other.
+let settingsQueue = Promise.resolve();
+
+function enqueueSettingsTask(task) {
+  const run = settingsQueue.then(task);
+  settingsQueue = run.catch(() => {});
+  return run;
+}
+
+// Apply a change on top of the settings stored right now. `change` receives them and
+// returns the next settings without mutating its argument, or null to save nothing.
+function updateSettings(change) {
+  return enqueueSettingsTask(async () => {
+    const latest = await getSettings();
+    const next = change(latest);
+    if (next) await saveSettings(next);
+    currentSettings = next ?? latest;
+  });
+}
+
+function refreshSettings() {
+  return enqueueSettingsTask(loadSettings);
+}
 
 // Initialize options page
 async function init() {
@@ -84,7 +114,12 @@ async function init() {
     memorySaverDocsLink.href = getMemorySaverDocsUrl();
   }
 
-  await loadSettings();
+  // Show changes made elsewhere (popup, context menu, another device) while this page is open
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync" && changes[STORAGE_KEYS.SETTINGS]) refreshSettings();
+  });
+
+  await refreshSettings();
   await loadStats();
   setupEventListeners();
 }
@@ -124,11 +159,15 @@ async function loadSettings() {
   elements.enableStats.checked = currentSettings.enableStats;
   elements.enableTabGroups.checked = currentSettings.enableTabGroups;
   elements.showDiscardedPrefix.checked = currentSettings.showDiscardedPrefix && hasHost;
-  elements.discardedPrefix.value = currentSettings.discardedPrefix;
+  if (!unsavedInputs.has(elements.discardedPrefix)) {
+    elements.discardedPrefix.value = currentSettings.discardedPrefix;
+  }
   updatePrefixInputVisibility();
   elements.showFaviconIndicator.checked = currentSettings.showFaviconIndicator && hasHost;
   elements.enableErrorReporting.checked = currentSettings.enableErrorReporting ?? false;
-  elements.customSentryDsn.value = currentSettings.customSentryDsn ?? "";
+  if (!unsavedInputs.has(elements.customSentryDsn)) {
+    elements.customSentryDsn.value = currentSettings.customSentryDsn ?? "";
+  }
 
   renderWhitelist();
   renderBlacklist();
@@ -173,8 +212,10 @@ function renderDomainList(container, list, listKey) {
     btn.title = "Remove";
     btn.innerHTML = "&times;";
     btn.addEventListener("click", async () => {
-      currentSettings[listKey] = currentSettings[listKey].filter((d) => d !== domain);
-      await saveSettings(currentSettings);
+      await updateSettings((latest) => ({
+        ...latest,
+        [listKey]: latest[listKey].filter((d) => d !== domain),
+      }));
       renderDomainList(container, currentSettings[listKey], listKey);
       showStatus(t("domainRemoved"));
     });
@@ -209,7 +250,9 @@ async function loadStats() {
 // is still on.
 function bindHostPermToggle(el, settingKey, denyMessageKey, onChange) {
   el.addEventListener("change", async () => {
-    if (el.checked) {
+    // Read once: a refresh during the permission prompt may re-render the checkbox
+    const enabled = el.checked;
+    if (enabled) {
       const granted = await requestHostPermission();
       if (!granted) {
         el.checked = false;
@@ -223,8 +266,8 @@ function bindHostPermToggle(el, settingKey, denyMessageKey, onChange) {
       const stillNeeded = HOST_PERM_DEPENDENT_FLAGS.some((k) => k !== settingKey && fresh[k]);
       if (!stillNeeded) await removeHostPermission();
     }
-    currentSettings[settingKey] = el.checked;
-    await saveSettings(currentSettings);
+    await updateSettings((latest) => ({ ...latest, [settingKey]: enabled }));
+    el.checked = enabled;
     if (onChange) onChange();
     showStatus(t("settingsSaved"));
   });
@@ -259,14 +302,15 @@ function setupEventListeners() {
 
   for (const { el, key, type } of settingsMap) {
     el.addEventListener("change", async () => {
+      let value;
       if (type === "checkbox") {
-        currentSettings[key] = el.checked;
+        value = el.checked;
       } else if (type === "string") {
-        currentSettings[key] = el.value;
+        value = el.value;
       } else {
-        currentSettings[key] = Number.parseInt(el.value, 10);
+        value = Number.parseInt(el.value, 10);
       }
-      await saveSettings(currentSettings);
+      await updateSettings((latest) => ({ ...latest, [key]: value }));
       showStatus(t("settingsSaved"));
       if (key === "onlyDiscardWhenIdle") {
         updateIdleThresholdVisibility();
@@ -281,6 +325,7 @@ function setupEventListeners() {
   // transport uses, so UI and runtime can never disagree on what counts as valid.
   let dsnDebounce = null;
   elements.customSentryDsn.addEventListener("input", () => {
+    unsavedInputs.add(elements.customSentryDsn);
     clearTimeout(dsnDebounce);
     dsnDebounce = setTimeout(async () => {
       const value = elements.customSentryDsn.value.trim();
@@ -290,8 +335,8 @@ function setupEventListeners() {
         return;
       }
       elements.dsnValidationMsg.hidden = true;
-      currentSettings.customSentryDsn = value;
-      await saveSettings(currentSettings);
+      unsavedInputs.delete(elements.customSentryDsn);
+      await updateSettings((latest) => ({ ...latest, customSentryDsn: value }));
       showStatus(t("settingsSaved"));
     }, 400);
   });
@@ -306,8 +351,7 @@ function setupEventListeners() {
   for (const radio of elements.powerModeRadios) {
     radio.addEventListener("change", async () => {
       if (radio.checked) {
-        currentSettings.powerMode = radio.value;
-        await saveSettings(currentSettings);
+        await updateSettings((latest) => ({ ...latest, powerMode: radio.value }));
         showStatus(t("settingsSaved"));
       }
     });
@@ -316,12 +360,13 @@ function setupEventListeners() {
   // Prefix input - debounced to avoid storage spam
   let prefixDebounce = null;
   elements.discardedPrefix.addEventListener("input", () => {
+    unsavedInputs.add(elements.discardedPrefix);
     clearTimeout(prefixDebounce);
     prefixDebounce = setTimeout(async () => {
       const value = elements.discardedPrefix.value.trim() || SETTINGS_DEFAULTS.discardedPrefix;
-      currentSettings.discardedPrefix = value;
       elements.discardedPrefix.value = value;
-      await saveSettings(currentSettings);
+      unsavedInputs.delete(elements.discardedPrefix);
+      await updateSettings((latest) => ({ ...latest, discardedPrefix: value }));
       showStatus(t("settingsSaved"));
     }, 400);
   });
@@ -389,13 +434,13 @@ function setupEventListeners() {
       )
     )
       return;
-    currentSettings = {
+    unsavedInputs.clear();
+    await updateSettings(() => ({
       ...SETTINGS_DEFAULTS,
       whitelist: [...SETTINGS_DEFAULTS.whitelist],
       blacklist: [...SETTINGS_DEFAULTS.blacklist],
-    };
-    await saveSettings(currentSettings);
-    await loadSettings();
+    }));
+    await refreshSettings();
     showStatus(t("settingsReset") || "Settings reset to defaults");
   });
 }
@@ -412,19 +457,24 @@ async function addDomainToList(inputEl, listKey, renderFn) {
     return;
   }
 
-  if (currentSettings[listKey].includes(domain)) {
-    showStatus(t("domainExists"));
-    return;
-  }
-
   const oppositeKey = OPPOSITE_LIST[listKey];
-  if (currentSettings[oppositeKey]?.includes(domain)) {
-    showStatus(t("domainConflict", [domain, t(oppositeKey)]));
+  let rejection = null;
+  await updateSettings((latest) => {
+    if (latest[listKey].includes(domain)) {
+      rejection = t("domainExists");
+      return null;
+    }
+    if (latest[oppositeKey]?.includes(domain)) {
+      rejection = t("domainConflict", [domain, t(oppositeKey)]);
+      return null;
+    }
+    return { ...latest, [listKey]: [...latest[listKey], domain] };
+  });
+  if (rejection) {
+    showStatus(rejection);
     return;
   }
 
-  currentSettings[listKey].push(domain);
-  await saveSettings(currentSettings);
   inputEl.value = "";
   renderFn();
   showStatus(t("domainAdded"));
@@ -454,22 +504,25 @@ async function importList(listKey, renderFn) {
   const oppositeKey = OPPOSITE_LIST[listKey];
   let added = 0;
   let skipped = 0;
-  for (const raw of entries) {
-    const entry = String(raw || "")
-      .trim()
-      .toLowerCase();
-    if (
-      !isValidDomainOrIp(entry) ||
-      currentSettings[listKey].includes(entry) ||
-      currentSettings[oppositeKey]?.includes(entry)
-    ) {
-      skipped++;
-      continue;
+  await updateSettings((latest) => {
+    const list = [...latest[listKey]];
+    for (const raw of entries) {
+      const entry = String(raw || "")
+        .trim()
+        .toLowerCase();
+      if (
+        !isValidDomainOrIp(entry) ||
+        list.includes(entry) ||
+        latest[oppositeKey]?.includes(entry)
+      ) {
+        skipped++;
+        continue;
+      }
+      list.push(entry);
+      added++;
     }
-    currentSettings[listKey].push(entry);
-    added++;
-  }
-  if (added > 0) await saveSettings(currentSettings);
+    return added > 0 ? { ...latest, [listKey]: list } : null;
+  });
   renderFn();
   showStatus(t("importedNAdded", [String(added), String(skipped)]));
 }
