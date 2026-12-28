@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Выгрузить вкладки слева"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Выгрузить текущую вкладку"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Выгрузить все остальные вкладки"
+  },
   "blacklist": {
     "message": "Чёрный список"
   },

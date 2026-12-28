@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "释放左侧标签页"
   },
+  "shortcutUnloadCurrent": {
+    "message": "释放当前标签页"
+  },
+  "shortcutUnloadOthers": {
+    "message": "释放所有其他标签页"
+  },
   "blacklist": {
     "message": "黑名单"
   },

@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "左側のタブをアンロード"
   },
+  "shortcutUnloadCurrent": {
+    "message": "現在のタブをアンロード"
+  },
+  "shortcutUnloadOthers": {
+    "message": "他のすべてのタブをアンロード"
+  },
   "blacklist": {
     "message": "ブラックリスト"
   },

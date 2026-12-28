@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Tabs links entladen"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Aktuellen Tab entladen"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Alle anderen Tabs entladen"
+  },
   "blacklist": {
     "message": "Blacklist"
   },

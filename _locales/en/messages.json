@@ -389,6 +389,14 @@
     "message": "Unload tabs to left",
     "description": "Button/shortcut text"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Unload current tab",
+    "description": "Shortcut description on chrome://extensions/shortcuts"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Unload all other tabs",
+    "description": "Shortcut description on chrome://extensions/shortcuts"
+  },
   "blacklist": {
     "message": "Blacklist",
     "description": "Options section header"

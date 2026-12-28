@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "Descarregar abas à esquerda"
   },
+  "shortcutUnloadCurrent": {
+    "message": "Descarregar aba atual"
+  },
+  "shortcutUnloadOthers": {
+    "message": "Descarregar todas as outras abas"
+  },
   "blacklist": {
     "message": "Lista Negra"
   },

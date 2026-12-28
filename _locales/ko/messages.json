@@ -294,6 +294,12 @@
   "unloadLeft": {
     "message": "왼쪽 탭 언로드"
   },
+  "shortcutUnloadCurrent": {
+    "message": "현재 탭 언로드"
+  },
+  "shortcutUnloadOthers": {
+    "message": "다른 모든 탭 언로드"
+  },
   "blacklist": {
     "message": "차단 목록"
   },
