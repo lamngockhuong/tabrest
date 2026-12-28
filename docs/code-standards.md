@@ -90,8 +90,9 @@ chrome.alarms.create(ALARM_NAMES.TAB_CHECK, { periodInMinutes: 1 });
 // In-memory cache with storage backup. Any event can wake the worker with empty
 // module state (no onStartup/onInstalled), so load before every read or save.
 const tabActivity = {};
+const activeTabs = {};
 await ensureTabActivityLoaded();
-await saveTabActivity(tabActivity); // Persist on changes
+await saveTabActivity(tabActivity, activeTabs); // Persist on changes
 ```
 
 ### Debounced Storage Writes
@@ -103,7 +104,7 @@ function debouncedSave() {
   if (saveTimeout) clearTimeout(saveTimeout);
   saveTimeout = setTimeout(async () => {
     await ensureTabActivityLoaded(); // Never save a partial map
-    await saveTabActivity(tabActivity);
+    await saveTabActivity(tabActivity, activeTabs);
   }, 1000);
 }
 ```

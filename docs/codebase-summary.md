@@ -140,7 +140,10 @@ service-worker.js (orchestrator)
 ```javascript
 {
   tabActivity: {
-    [tabId: number]: timestamp   // last active time
+    [tabId: number]: timestamp   // when the user left the tab, or first seen / reloaded after an unload if later
+  },
+  activeTabs: {
+    [windowId: number]: tabId    // tab a switch in that window leaves
   }
 }
 ```

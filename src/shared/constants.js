@@ -148,6 +148,7 @@ export const MAX_TABS_PER_MEMORY_CHECK = 3;
 export const STORAGE_KEYS = {
   SETTINGS: "settings",
   TAB_ACTIVITY: "tabActivity",
+  ACTIVE_TABS: "activeTabs",
   STATS: "stats",
 };
 

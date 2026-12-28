@@ -17,7 +17,7 @@ How TabRest decides when to unload tabs.
 | ------------------- | :---: | :----: | :----------: | :-------: |
 | Globally paused     |  Yes  |  Yes   |     Yes      |    Yes    |
 | Active tab          |  Yes  |  Yes   |     Yes      |    Yes    |
-| Already discarded   |  Yes  |  Yes   |     Yes      |    Yes    |
+| Already discarded, or not loaded since a restart |  Yes  |  Yes   |     Yes      |    Yes    |
 | Snoozed             |  Yes  |  Yes   |     Yes      |    Yes    |
 | Pinned (if enabled) |  Yes  |  Yes   |     Yes      |    Yes    |
 | Whitelist           |  Yes  |  Yes   |     Yes      |    Yes    |

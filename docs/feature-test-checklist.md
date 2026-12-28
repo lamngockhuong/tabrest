@@ -36,6 +36,8 @@ Legend: `[ ]` not tested · `[x]` pass · `[!]` fail · `[~]` skip / N/A.
 - [ ] Wait 5 min while staying on tab A.
 - [ ] Tabs B and C are discarded (favicon dimmed, prefix shown). Tab A stays loaded.
 - [ ] Click discarded tab B → reloads instantly, scroll position preserved (if `restoreScrollPosition` on).
+- [ ] Stay on tab A for more than 5 min, then switch to another tab → A stays loaded and the popup countdown starts at 5m; A unloads 5 min after the switch. Repeat with two windows open.
+- [ ] Right-click an unloaded tab → Reload, without switching to it → it stays loaded for the full delay, then unloads.
 - [ ] Set delay = Disabled → auto-unload disabled; verify tabs no longer discard after 5 minutes.
 
 ## 2. Auto-Unload - Memory Threshold

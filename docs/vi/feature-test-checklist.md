@@ -36,6 +36,8 @@ Ký hiệu: `[ ]` chưa test · `[x]` đạt · `[!]` lỗi · `[~]` bỏ qua / 
 - [ ] Đợi 5 phút trên tab A.
 - [ ] Tab B và C được giải phóng (biểu tượng trang mờ, có tiền tố). Tab A vẫn hoạt động.
 - [ ] Nhấp tab B đã giải phóng → tải lại tức thì, giữ nguyên vị trí cuộn nếu bật `restoreScrollPosition`.
+- [ ] Ở lại tab A hơn 5 phút rồi chuyển sang tab khác → A vẫn được giữ và đếm ngược trong popup bắt đầu từ 5m; A được giải phóng 5 phút sau khi rời. Lặp lại với hai cửa sổ.
+- [ ] Nhấp chuột phải vào tab đã giải phóng → Tải lại, không chuyển sang tab đó → tab được giữ đủ thời gian chờ rồi mới được giải phóng.
 - [ ] Đặt thời gian chờ = Disabled → tắt tự động giải phóng; xác nhận tab không còn được giải phóng sau 5 phút.
 
 ## 2. Tự động giải phóng - Ngưỡng RAM

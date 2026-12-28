@@ -65,7 +65,16 @@ async function wakeWorker({ settings, activity = {}, stored = {} }) {
       await vi.advanceTimersByTimeAsync(5000);
       await handled;
     },
-    activate: (tabId) => lastListener(chrome.tabs.onActivated)({ tabId }),
+    activate: (tabId, windowId = 1) => {
+      for (const tab of tabs) if (tab.windowId === windowId) tab.active = tab.id === tabId;
+      lastListener(chrome.tabs.onActivated)({ tabId, windowId });
+    },
+    update: (tabId, changeInfo) =>
+      lastListener(chrome.tabs.onUpdated)(
+        tabId,
+        changeInfo,
+        tabs.find((t) => t.id === tabId),
+      ),
     close: (tabId) => lastListener(chrome.tabs.onRemoved)(tabId),
     // Chrome reports the new id first and does not fire onRemoved for the old one
     replace: (newId, oldId) => {
@@ -109,6 +118,7 @@ describe("service worker woken without onStartup/onInstalled", () => {
 
     tabs = [1, 2, 3, 4].map((id) => ({
       id,
+      windowId: 1,
       url: `https://site${id}.example/`,
       title: `Tab ${id}`,
       active: id === 1,
@@ -191,8 +201,8 @@ describe("service worker woken without onStartup/onInstalled", () => {
     expect(savedActivity()).toEqual(activity);
     chrome.storage.local.get.mockImplementation(readStorage);
 
-    // The next event reads again and keeps the update made in the meantime
-    worker.activate(1);
+    // The next event, in another window, reads again and keeps the earlier update
+    worker.activate(1, 2);
     await vi.advanceTimersByTimeAsync(1100);
     expect(savedActivity()).toEqual({ 1: now + 1100, 2: now });
   });
@@ -206,6 +216,264 @@ describe("service worker woken without onStartup/onInstalled", () => {
     const result = await worker.send({ command: "get-tabs-with-status" });
 
     expect(result.find((t) => t.id === 2).timeUntilUnload).toBe(20 * MINUTE);
+  });
+
+  describe("inactivity counts from leaving a tab", () => {
+    const settings = { unloadDelayMinutes: 5 };
+    const wait = (ms) => vi.advanceTimersByTimeAsync(ms);
+
+    // Tab 1 is open since startup and has been read for 10 minutes
+    async function readTab1(options = {}) {
+      const worker = await wakeWorker({ settings, ...options });
+      await worker.startup();
+      await wait(10 * MINUTE);
+      return worker;
+    }
+
+    // Chrome stops the worker: only storage is left when the next event wakes it
+    async function restartWorker(options = {}) {
+      const time = Date.now();
+      vi.clearAllTimers(); // Also sets the fake clock back
+      vi.setSystemTime(time);
+      chrome.tabs.onReplaced.addListener.mockClear();
+      return wakeWorker({ settings, activity: savedActivity(), stored: local, ...options });
+    }
+
+    async function unloadedByTimer(worker) {
+      chrome.tabs.discard.mockClear();
+      await worker.alarm(ALARM_NAMES.TAB_CHECK);
+      return discardedIds();
+    }
+
+    for (const restarted of [false, true]) {
+      it(`keeps a tab read for longer than the delay, ${restarted ? "the switch wakes the worker" : "worker running"}`, async () => {
+        let worker = await readTab1();
+        if (restarted) worker = await restartWorker();
+
+        worker.activate(2);
+        await wait(MINUTE);
+        expect(await unloadedByTimer(worker)).toEqual([3, 4]);
+
+        await wait(4 * MINUTE);
+        expect(await unloadedByTimer(worker)).toEqual([1]);
+      });
+    }
+
+    it("the RAM check takes the tab left last after the ones unused for longer", async () => {
+      const ram = { ...settings, memoryThresholdPercent: 60 };
+      const activity = { 1: now - 9 * MINUTE, 3: now - 8 * MINUTE, 4: now - 7 * MINUTE };
+      let worker = await readTab1({ settings: ram, activity });
+      worker = await restartWorker({ settings: ram });
+
+      worker.activate(2);
+      await worker.alarm(ALARM_NAMES.MEMORY_CHECK);
+
+      expect(discardedIds()).toEqual([3, 4, 1]);
+    });
+
+    it("the popup countdown starts at the full delay when the tab is left", async () => {
+      await readTab1();
+      const worker = await restartWorker();
+
+      worker.activate(2);
+      await wait(2 * MINUTE);
+
+      const result = await worker.send({ command: "get-tabs-with-status" });
+      expect(result.find((t) => t.id === 1).timeUntilUnload).toBe(3 * MINUTE);
+    });
+
+    it("tracks the open tab of each window separately", async () => {
+      Object.assign(tabs[2], { windowId: 2, active: true });
+      Object.assign(tabs[3], { windowId: 2 });
+      await readTab1();
+      let worker = await restartWorker();
+
+      worker.activate(4, 2);
+      await wait(2 * MINUTE);
+      worker = await restartWorker();
+      worker.activate(2, 1);
+      await wait(1100);
+
+      const start = now + 5000; // startup() runs the timers for 5 seconds
+      expect(savedActivity()[3]).toBe(start + 10 * MINUTE);
+      expect(savedActivity()[1]).toBe(start + 12 * MINUTE);
+    });
+
+    it("counts from the move when the open tab goes to another window in the background", async () => {
+      Object.assign(tabs[2], { windowId: 2, active: true });
+      await readTab1();
+      const worker = await restartWorker();
+
+      Object.assign(tabs[0], { windowId: 2, active: false });
+      for (const [listener] of chrome.tabs.onDetached.addListener.mock.calls) {
+        listener(1, { oldWindowId: 1, oldPosition: 0 });
+      }
+      await wait(MINUTE);
+
+      expect(await unloadedByTimer(worker)).not.toContain(1);
+    });
+
+    for (const order of ["activate first", "close first"]) {
+      it(`closing the open tab leaves no entry and tracks the next one, ${order}`, async () => {
+        await readTab1();
+        let worker = await restartWorker();
+
+        tabs.shift();
+        if (order === "close first") worker.close(1);
+        worker.activate(2);
+        if (order === "activate first") worker.close(1);
+        await wait(1100);
+        expect(savedActivity()).not.toHaveProperty("1");
+
+        await wait(10 * MINUTE);
+        worker = await restartWorker();
+        worker.activate(3);
+        await wait(MINUTE);
+        expect(await unloadedByTimer(worker)).toEqual([4]);
+      });
+    }
+
+    it("follows the open tab when Chrome changes its id", async () => {
+      await readTab1();
+      let worker = await restartWorker();
+      worker.replace(10, 1);
+      tabs[0].discarded = false;
+      await wait(10 * MINUTE);
+
+      worker = await restartWorker();
+      worker.activate(2);
+      await wait(MINUTE);
+
+      expect(await unloadedByTimer(worker)).toEqual([3, 4]);
+    });
+
+    it("a page loading in the background does not restart the time", async () => {
+      const worker = await readTab1();
+
+      worker.update(3, { status: "loading", url: "https://site3.example/next" });
+      worker.update(3, { status: "complete" });
+      await wait(MINUTE);
+
+      expect(await unloadedByTimer(worker)).toContain(3);
+    });
+
+    // Chrome reports discarded: false only when an unloaded tab loads again
+    for (const restarted of [false, true]) {
+      it(`an unloaded tab reloaded in the background gets the full delay, ${restarted ? "the reload wakes the worker" : "worker running"}`, async () => {
+        let worker = await readTab1();
+        tabs[2].discarded = true;
+        if (restarted) worker = await restartWorker();
+
+        tabs[2].discarded = false;
+        worker.update(3, { discarded: false, status: "loading" });
+        worker.update(3, { status: "loading", url: "https://site3.example/" });
+        worker.update(3, { status: "complete" });
+        const result = await worker.send({ command: "get-tabs-with-status" });
+        expect(result.find((t) => t.id === 3).timeUntilUnload).toBe(5 * MINUTE);
+        expect(await unloadedByTimer(worker)).toEqual([2, 4]);
+
+        // The page reloading itself afterwards does not keep it in memory
+        await wait(4 * MINUTE);
+        worker.update(3, { status: "loading" });
+        worker.update(3, { status: "complete" });
+        await wait(MINUTE);
+        expect(await unloadedByTimer(worker)).toEqual([3]);
+      });
+    }
+
+    // After a browser restart Chrome leaves tabs unloaded without discarding them,
+    // and reports only the loading status when one of them loads
+    it("a restored tab that was never loaded counts from its first load", async () => {
+      tabs[2].status = "unloaded";
+      await readTab1();
+      const worker = await restartWorker();
+      const countdown = async () =>
+        (await worker.send({ command: "get-tabs-with-status" })).find((t) => t.id === 3)
+          .timeUntilUnload;
+      expect(await countdown()).toBeNull();
+
+      worker.update(3, { status: "loading", url: "https://site3.example/" });
+      tabs[2].status = "complete";
+      worker.update(3, { status: "complete" });
+      expect(await countdown()).toBe(5 * MINUTE);
+      expect(await unloadedByTimer(worker)).toEqual([2, 4]);
+
+      await wait(5 * MINUTE);
+      expect(await unloadedByTimer(worker)).toEqual([3]);
+    });
+
+    it("never-loaded tabs do not count toward the minimum number of inactive tabs", async () => {
+      tabs[2].status = "unloaded";
+      const worker = await readTab1({ settings: { ...settings, minTabsBeforeAutoDiscard: 2 } });
+
+      expect(await unloadedByTimer(worker)).toEqual([]);
+    });
+
+    it("an old time saved for a never-loaded tab is dropped at startup", async () => {
+      tabs[2].status = "unloaded";
+      const worker = await readTab1({ activity: { 3: now - 60 * MINUTE } });
+
+      tabs[2].status = "complete";
+      worker.update(3, { status: "complete" });
+
+      expect(await unloadedByTimer(worker)).toEqual([2, 4]);
+    });
+
+    it("a tab opened in the background and never visited counts from opening", async () => {
+      const worker = await readTab1();
+      tabs.push({ ...tabs[1], id: 5, active: false });
+
+      worker.update(5, { status: "complete" });
+      await wait(4 * MINUTE);
+      worker.update(5, { status: "complete" });
+      expect(await unloadedByTimer(worker)).not.toContain(5);
+
+      await wait(MINUTE);
+      expect(await unloadedByTimer(worker)).toContain(5);
+    });
+
+    it("a tab left while the RAM check is running goes to the end of its order", async () => {
+      const at = (minutes) => now - minutes * MINUTE;
+      tabs.push({ ...tabs[1], id: 5 });
+      const worker = await wakeWorker({
+        settings: { memoryThresholdPercent: 60 },
+        activity: { 1: at(10), 2: at(20), 3: at(8), 4: at(7), 5: at(6) },
+        stored: { [STORAGE_KEYS.ACTIVE_TABS]: { 1: 1 } },
+      });
+      const discard = chrome.tabs.discard.getMockImplementation();
+      chrome.tabs.discard.mockImplementationOnce((id) => {
+        worker.activate(5);
+        return discard(id);
+      });
+
+      await worker.alarm(ALARM_NAMES.MEMORY_CHECK);
+
+      expect(discardedIds()).toEqual([2, 3, 4]);
+    });
+
+    it("moving a background tab to another window does not restart its time", async () => {
+      await readTab1();
+      const worker = await restartWorker();
+
+      for (const [listener] of chrome.tabs.onDetached.addListener.mock.calls) {
+        listener(3, { oldWindowId: 1, oldPosition: 2 });
+      }
+
+      expect(await unloadedByTimer(worker)).toContain(3);
+    });
+
+    it("a tab left while a check is running is not unloaded by that check", async () => {
+      const worker = await readTab1({ settings });
+      const discard = chrome.tabs.discard.getMockImplementation();
+      // The user visits tab 4 and goes back while tab 2 is being unloaded
+      chrome.tabs.discard.mockImplementationOnce((id) => {
+        worker.activate(4);
+        worker.activate(1);
+        return discard(id);
+      });
+
+      expect(await unloadedByTimer(worker)).toEqual([2, 3]);
+    });
   });
 
   // Unloading a tab can give it a new id (chrome.tabs.onReplaced)

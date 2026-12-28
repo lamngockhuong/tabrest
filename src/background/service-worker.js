@@ -80,10 +80,13 @@ import {
   getTabActivityMap,
   initTabTracker,
   moveTabActivity,
+  recordTabActivated,
+  recordTabDetached,
+  recordTabLoaded,
+  recordTabRestored,
   removeTabActivity,
   setupTabCheckAlarm,
   syncAllTabs,
-  updateTabActivity,
 } from "./tab-tracker.js";
 import {
   closeDuplicateTabs,
@@ -403,15 +406,23 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   updateBadge();
 });
 
-// Tab activated - update activity timestamp
+// Tab activated - start the inactivity time of the tab the user left
 chrome.tabs.onActivated.addListener((activeInfo) => {
-  updateTabActivity(activeInfo.tabId);
+  recordTabActivated(activeInfo.tabId, activeInfo.windowId);
 });
 
-// Tab updated (navigation complete) - update activity and badge
+// Tab moved out of a window - it may have been the active tab there
+chrome.tabs.onDetached.addListener((tabId, detachInfo) => {
+  recordTabDetached(tabId, detachInfo.oldWindowId);
+});
+
+// Tab updated (navigation complete) - track new tabs and update badge
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === "complete" || changeInfo.url) {
-    updateTabActivity(tabId);
+  if (changeInfo.discarded === false) {
+    // Only for a tab that was unloaded; a page reloading itself does not set this
+    recordTabRestored(tabId);
+  } else if (changeInfo.status === "complete" || changeInfo.url) {
+    recordTabLoaded(tabId);
   }
   if (changeInfo.status === "loading" || changeInfo.discarded === true) {
     // Page navigating or Chrome dropped the tab - injected form-checker is
@@ -834,7 +845,9 @@ async function getTabsWithStatus(windowId) {
       snoozeInfo,
       protectionReason,
       timeUntilUnload:
-        paused || tab.active || tab.discarded || isProtected ? null : timeUntilUnload,
+        paused || tab.active || tab.discarded || tab.status === "unloaded" || isProtected
+          ? null
+          : timeUntilUnload,
     };
   });
 }

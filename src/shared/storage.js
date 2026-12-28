@@ -55,7 +55,16 @@ export async function getTabActivity() {
   return result[STORAGE_KEYS.TAB_ACTIVITY] || {};
 }
 
-// Save tab activity to local storage
-export async function saveTabActivity(activity) {
-  await chrome.storage.local.set({ [STORAGE_KEYS.TAB_ACTIVITY]: activity });
+// Get the last known active tab of each window from local storage
+export async function getActiveTabs() {
+  const result = await chrome.storage.local.get(STORAGE_KEYS.ACTIVE_TABS);
+  return result[STORAGE_KEYS.ACTIVE_TABS] || {};
+}
+
+// Save tab activity and the active tab of each window to local storage
+export async function saveTabActivity(activity, activeTabs) {
+  await chrome.storage.local.set({
+    [STORAGE_KEYS.TAB_ACTIVITY]: activity,
+    [STORAGE_KEYS.ACTIVE_TABS]: activeTabs,
+  });
 }

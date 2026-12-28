@@ -59,6 +59,7 @@ service-worker.js
 │   ├── chrome.tabs.onUpdated
 │   ├── chrome.tabs.onRemoved
 │   ├── chrome.tabs.onReplaced
+│   ├── chrome.tabs.onDetached
 │   ├── chrome.alarms.onAlarm
 │   ├── chrome.commands.onCommand
 │   ├── chrome.contextMenus.onClicked
@@ -244,8 +245,14 @@ service-worker.js
 {
   // Tab activity tracking
   tabActivity: {
-    123: 1712345678000,  // tabId: lastActiveTimestamp
+    123: 1712345678000,  // tabId: when the user left the tab, or first seen / reloaded after an unload if later; none if not loaded since a restart
     456: 1712345600000,
+    // ...
+  },
+
+  // Active tab of each window, to know which tab a switch leaves
+  activeTabs: {
+    10: 123,             // windowId: tabId
     // ...
   },
 
@@ -294,8 +301,9 @@ service-worker.js
 | ------------------------ | ------------------------------------------------ | ------------------------ |
 | `runtime.onStartup`      | Initialize trackers, sync tabs, force-discard all non-active tabs (all windows, skipped while globally paused) | Startup                  |
 | `runtime.onInstalled`    | Same as startup + show onboarding/changelog      | Install/Update           |
-| `tabs.onActivated`       | Update tab activity timestamp                    | Tab focus                |
-| `tabs.onUpdated`         | Update activity, refresh badge                   | Tab navigation           |
+| `tabs.onActivated`       | Start the inactivity time of the tab being left; remember the new active tab of the window | Tab focus                |
+| `tabs.onDetached`        | Start the inactivity time of a tab moved out of the window where it was active | Tab moved to another window |
+| `tabs.onUpdated`         | Start the time of a tab not seen before or loaded again after an unload (other loads do not restart it), refresh badge | Tab navigation           |
 | `tabs.onRemoved`         | Cleanup activity, memory & scroll entries        | Tab close                |
 | `tabs.onReplaced`        | Move activity, snooze & scroll entries to the new tab ID; drop memory, injection & form-flag entries of the old document | Unload that changes the tab ID (Chrome does not fire `onRemoved` for the old ID; some Chrome builds keep the ID and fire nothing) |
 | `windows.onFocusChanged` | Update badge across windows (side panel mode)    | Window focus change      |

@@ -216,6 +216,14 @@ describe("memory-monitor", () => {
       expect(chrome.tabs.query).not.toHaveBeenCalled();
     });
 
+    it("skips tabs restored by Chrome but never loaded", async () => {
+      chrome.tabs.query.mockResolvedValue([
+        { id: 4, url: "https://a.com", active: false, discarded: false, status: "unloaded" },
+      ]);
+      await checkPerTabMemory();
+      expect(isTabSnoozed).not.toHaveBeenCalled();
+    });
+
     it("skips active tabs", async () => {
       await checkPerTabMemory();
       // Tab 3 is active, should never be considered for discard
