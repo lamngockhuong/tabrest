@@ -11,7 +11,7 @@
     "@astrojs/mdx": "8.2.1",
     "@astrojs/sitemap": "3.7.8",
     "astro": "7.5.3",
-    "marked": "18.4.4",
+    "marked": "18.4.5",
     "sanitize-html": "2.19.0"
   },
   "devDependencies": {
