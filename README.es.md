@@ -8,7 +8,7 @@
 <h1 align="center">TabRest</h1>
 
 <p align="center">
-  Dé descanso a sus pestañas, libere su memoria - una extensión de Chrome que descarga automáticamente las pestañas inactivas.
+  Dé descanso a sus pestañas, libere su memoria - una extensión de Chrome que suspende automáticamente las pestañas inactivas.
 </p>
 
 <p align="center">
@@ -49,45 +49,45 @@
 
 ## Funcionalidades
 
-- **Descarga automática de pestañas inactivas** - Temporizador de inactividad configurable (5 min a 4 horas)
-- **Umbral de memoria** - Descargar cuando el RAM supera el 60-95%
-- **Límite de memoria por pestaña** - Descargar pestañas que usen >100 MB-1 GB de JS heap
-- **Descarga al inicio** - Liberar memoria cuando se abre el navegador
-- **Controles manuales** - Descargar la pestaña actual/izquierda/derecha/otras
+- **Suspensión automática de pestañas inactivas** - Temporizador de inactividad configurable (5 min a 4 horas)
+- **Umbral de memoria** - Suspender cuando el RAM supera el 60-95%
+- **Límite de memoria por pestaña** - Suspender pestañas que usen >100 MB-1 GB de JS heap
+- **Suspensión al inicio** - Liberar memoria cuando se abre el navegador
+- **Controles manuales** - Suspender la pestaña actual/izquierda/derecha/otras
 - **Cerrar pestañas duplicadas** - Deduplicación con un clic en la ventana actual
 - **Búsqueda de pestañas** - Filtrar la lista de pestañas por título o URL
-- **Grupos de pestañas** - Descargar grupos de pestañas completos
+- **Grupos de pestañas** - Suspender grupos de pestañas completos
 - **Modo panel lateral** - Abrir TabRest en el panel lateral de Chrome (opcional como acción predeterminada del icono, o mediante un botón en el encabezado del popup)
 - **Posponer pestañas/sitios** - Proteger temporalmente pestañas o dominios (30 min-2 horas)
-- **Pausa global** - Detener temporalmente toda la descarga automática (30 min, 1 h, 2 h, o hasta reanudar)
-- **Aviso antes de descartar** - Notificación en pantalla de 3 s antes del descarte automático
-- **Indicador visual** - Prefijo personalizable (💤) en los títulos de las pestañas descartadas
-- **Lista blanca** - Proteger sitios del descarte automático (compatible con localhost e IP)
+- **Pausa global** - Detener temporalmente toda la suspensión automática (30 min, 1 h, 2 h, o hasta reanudar)
+- **Aviso antes de suspender** - Notificación en pantalla de 3 s antes de la suspensión automática
+- **Indicador visual** - Prefijo personalizable (💤) en los títulos de las pestañas suspendidas
+- **Lista blanca** - Proteger sitios de la suspensión automática (compatible con localhost e IP)
 - **Importar/Exportar** - Hacer copia de seguridad de listas blancas, listas negras y sesiones en JSON
 - **Sesiones** - Guardar y restaurar conjuntos de pestañas
 - **Restaurar posición de desplazamiento** - Restaurar la posición de desplazamiento al recargar pestañas
 - **Marca de tiempo de YouTube** - Reanudar videos en la última posición tras recargar
-- **Omitir sin conexión** - No descartar pestañas cuando la red no está disponible
-- **Modo solo inactivo** - Descargar automáticamente solo cuando el equipo está inactivo
+- **Omitir sin conexión** - No suspender pestañas cuando la red no está disponible
+- **Modo solo inactivo** - Suspender automáticamente solo cuando el equipo está inactivo
 - **Modo de energía** - Perfiles de ahorro de batería, normal o rendimiento
-- **Notificaciones de descarga automática** - Recibir notificaciones cuando se descargan pestañas
+- **Notificaciones de suspensión automática** - Recibir notificaciones cuando se suspenden pestañas
 - **Información sobre herramientas de memoria** - Ver el RAM estimado ahorrado por pestaña al pasar el cursor
 - **Asistente de configuración** - Configuración interactiva de varios pasos en el primer inicio
 - **Informe de errores opcional** - Informes de fallos anónimos a través de Sentry (desactivado por defecto) y envío manual de errores
 - **Apertura automática del registro de cambios** - Abre las notas de la versión en actualizaciones menores/mayores
 - **Permisos de host opcionales** - La protección de formularios solo solicita acceso cuando está habilitada
 - **Visualización del uso de RAM** - Porcentaje de RAM en tiempo real en la cabecera de la ventana emergente
-- **Estadísticas** - Seguimiento de pestañas descargadas y memoria ahorrada
+- **Estadísticas** - Seguimiento de pestañas suspendidas y memoria ahorrada
 - **Multiidioma** - Compatible con 11 idiomas
 
 ## Atajos de teclado
 
 | Atajo         | Acción                            |
 | ------------- | --------------------------------- |
-| `Alt+Shift+U` | Descargar la pestaña actual       |
-| `Alt+Shift+O` | Descargar las otras pestañas      |
-| `Alt+Shift+→` | Descargar pestañas a la derecha   |
-| `Alt+Shift+←` | Descargar pestañas a la izquierda |
+| `Alt+Shift+U` | Suspender la pestaña actual       |
+| `Alt+Shift+O` | Suspender las otras pestañas      |
+| `Alt+Shift+→` | Suspender pestañas a la derecha   |
+| `Alt+Shift+←` | Suspender pestañas a la izquierda |
 
 ## Instalación
 
@@ -105,7 +105,7 @@
 
 ## Cómo funciona
 
-TabRest utiliza la API nativa `chrome.tabs.discard()` de Chrome para descargar pestañas. Las pestañas descartadas:
+TabRest utiliza la API nativa `chrome.tabs.discard()` de Chrome para suspender pestañas. Las pestañas suspendidas:
 
 - Permanecen visibles en la barra de pestañas
 - Conservan su posición de desplazamiento y los datos de formulario

@@ -3,7 +3,7 @@
     "message": "TabRest - Rest your tabs, free your RAM"
   },
   "extDescription": {
-    "message": "Reposez vos onglets, libérez votre mémoire - décharger automatiquement les onglets inactifs"
+    "message": "Reposez vos onglets, libérez votre mémoire - décharge automatiquement les onglets inactifs"
   },
   "sleeping": {
     "message": "en veille"
@@ -15,10 +15,10 @@
     "message": "économisé"
   },
   "unloadOthers": {
-    "message": "Décharger les autres"
+    "message": "Décharger les autres onglets"
   },
   "unloadCurrent": {
-    "message": "Décharger l'actuel"
+    "message": "Décharger l'onglet actuel"
   },
   "tabsInWindow": {
     "message": "Onglets dans cette fenêtre"
@@ -69,7 +69,7 @@
     "message": "RAM économisée (est.)"
   },
   "memberSince": {
-    "message": "Membre depuis"
+    "message": "Utilisé depuis"
   },
   "enjoyingTabRest": {
     "message": "Vous appréciez TabRest ?"
@@ -111,19 +111,19 @@
     "message": "Liste des onglets copiée dans le presse-papiers"
   },
   "timerUpdated": {
-    "message": "Minuteur mis à jour"
+    "message": "Délai mis à jour"
   },
   "thresholdUpdated": {
     "message": "Seuil mis à jour"
   },
   "resetDefaults": {
-    "message": "Réinitialiser par défaut"
+    "message": "Rétablir les valeurs par défaut"
   },
   "confirmResetDefaults": {
-    "message": "Réinitialiser tous les paramètres par défaut ? Cette action est irréversible."
+    "message": "Rétablir les valeurs par défaut de tous les paramètres ? Cette action est irréversible."
   },
   "settingsReset": {
-    "message": "Paramètres réinitialisés par défaut"
+    "message": "Paramètres par défaut rétablis"
   },
   "confirmResetShort": {
     "message": "Êtes-vous sûr ?"
@@ -144,16 +144,16 @@
     "message": "Non déchargé : le site est sur la liste blanche"
   },
   "cannotUnloadAudio": {
-    "message": "Non déchargé : l'onglet lit de l'audio"
+    "message": "Non déchargé : l'onglet diffuse du son"
   },
   "cannotUnloadForm": {
     "message": "Non déchargé : l'onglet contient un formulaire non enregistré"
   },
   "failedToSave": {
-    "message": "Echec de l'enregistrement"
+    "message": "Échec de l'enregistrement"
   },
   "settingsTitle": {
-    "message": "Paramètres TabRest"
+    "message": "Paramètres de TabRest"
   },
   "settingsSubtitle": {
     "message": "Configurez la façon dont TabRest gère vos onglets et votre mémoire"
@@ -186,25 +186,25 @@
     "message": "Gestion de la mémoire"
   },
   "unloadWhenRamExceeds": {
-    "message": "Décharger les onglets quand le RAM dépasse :"
+    "message": "Décharger les onglets quand la RAM dépasse :"
   },
   "behavior": {
     "message": "Comportement"
   },
   "includePinnedTabs": {
-    "message": "Inclure les onglets épinglés"
+    "message": "Décharger aussi les onglets épinglés"
   },
   "showUnloadedCount": {
     "message": "Afficher le nombre d'onglets déchargés sur l'icône"
   },
   "trackStatistics": {
-    "message": "Suivre les statistiques"
+    "message": "Enregistrer les statistiques"
   },
   "protectAudioTabs": {
     "message": "Protéger les onglets en lecture audio/vidéo"
   },
   "protectFormTabs": {
-    "message": "Protéger les onglets avec des formulaires non enregistrés"
+    "message": "Protéger les onglets contenant des formulaires non enregistrés"
   },
   "whitelist": {
     "message": "Liste blanche"
@@ -213,7 +213,7 @@
     "message": "Sites qui ne seront jamais déchargés automatiquement"
   },
   "neverUnloadSite": {
-    "message": "Ne pas décharger"
+    "message": "Ne jamais décharger"
   },
   "whitelistedClickRemove": {
     "message": "Protégé"
@@ -276,7 +276,7 @@
     "message": "Le domaine existe déjà"
   },
   "domainConflict": {
-    "message": "$1 est déjà dans $2 - supprimez-le d'abord",
+    "message": "$1 est déjà dans $2 - retirez-le d'abord de cette liste",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -328,55 +328,55 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "Ajouter un symbole aux onglets ignorés"
+    "message": "Ajouter un symbole au titre des onglets déchargés"
   },
   "discardedPrefixLabel": {
     "message": "Symbole :"
   },
   "prefixHelp": {
-    "message": "Nécessite la permission d'accès aux sites. Ne fonctionne pas sur les pages protégées (Chrome Web Store, comptes Google, etc.)"
+    "message": "Nécessite l'autorisation d'accès aux sites web. Ne fonctionne pas sur les pages protégées (Chrome Web Store, comptes Google, etc.)"
   },
   "prefixPermDenied": {
-    "message": "Le préfixe d'onglet nécessite la permission d'accès aux sites. Bascule ignorée."
+    "message": "L'ajout d'un symbole aux onglets nécessite l'autorisation d'accès aux sites web. L'option n'a pas été activée."
   },
   "minTabsLabel": {
-    "message": "Décharger automatiquement uniquement quand les onglets inactifs dépassent :"
+    "message": "Décharger automatiquement seulement si le nombre d'onglets inactifs dépasse :"
   },
   "toolbarAction": {
     "message": "Action de la barre d'outils"
   },
   "toolbarClickLabel": {
-    "message": "En cliquant sur l'icône de l'extension :"
+    "message": "Lors d'un clic sur l'icône de l'extension :"
   },
   "actionOpenPopup": {
     "message": "Ouvrir le popup"
   },
   "actionDiscardCurrent": {
-    "message": "Ignorer l'onglet actuel"
+    "message": "Décharger l'onglet actuel"
   },
   "actionDiscardOthers": {
-    "message": "Ignorer les autres onglets"
+    "message": "Décharger les autres onglets"
   },
   "useSidePanel": {
     "message": "Ouvrir dans le panneau latéral plutôt que dans le popup"
   },
   "useSidePanelHelp": {
-    "message": "Le panneau latéral reste ouvert lors du changement d'onglet. Nécessite Chrome 114+."
+    "message": "Le panneau latéral reste ouvert quand vous changez d'onglet. Nécessite Chrome 114 ou version ultérieure."
   },
   "saveYouTubeTimestamp": {
     "message": "Enregistrer la position de lecture YouTube"
   },
   "saveYouTubeHelp": {
-    "message": "Reprendre les vidéos depuis la position enregistrée lors du rechargement de l'onglet"
+    "message": "Reprend les vidéos à la position enregistrée quand l'onglet est rechargé"
   },
   "onlyDiscardWhenIdle": {
-    "message": "Décharger automatiquement uniquement quand l'ordinateur est inactif"
+    "message": "Décharger automatiquement seulement quand l'ordinateur n'est pas utilisé"
   },
   "idleThreshold": {
-    "message": "Seuil d'inactivité :"
+    "message": "Durée d'inactivité :"
   },
   "perTabMemoryLabel": {
-    "message": "Décharger les onglets utilisant plus de (JS heap) :"
+    "message": "Décharger les onglets dont la mémoire JavaScript dépasse :"
   },
   "perTabMemoryHelp": {
     "message": "Mesure uniquement la mémoire JavaScript, pas la mémoire totale de l'onglet"
@@ -385,13 +385,13 @@
     "message": "Mode d'alimentation"
   },
   "powerModeHelp": {
-    "message": "Ajustez l'agressivité selon votre situation d'alimentation"
+    "message": "Ajuste la fréquence de déchargement selon l'alimentation de votre ordinateur"
   },
   "batterySaver": {
     "message": "Économiseur de batterie"
   },
   "batterySaverDesc": {
-    "message": "Plus agressif, économise l'énergie"
+    "message": "Décharge les onglets plus tôt, économise l'énergie"
   },
   "normalMode": {
     "message": "Normal"
@@ -403,46 +403,46 @@
     "message": "Performance"
   },
   "performanceModeDesc": {
-    "message": "Moins agressif, conserve les onglets plus longtemps"
+    "message": "Décharge moins souvent, conserve les onglets plus longtemps"
   },
   "skipWhenOffline": {
-    "message": "Ignorer le déchargement automatique hors ligne"
+    "message": "Ne pas décharger automatiquement hors ligne"
   },
   "skipWhenOfflineHelp": {
-    "message": "Empêche les onglets d'être ignorés quand le réseau est indisponible"
+    "message": "Évite de décharger les onglets quand le réseau est indisponible"
   },
   "restoreScrollPosition": {
     "message": "Restaurer la position de défilement"
   },
   "restoreScrollHelp": {
-    "message": "Enregistre et restaure la position de défilement quand les onglets sont ignorés et rechargés"
+    "message": "Enregistre la position de défilement au déchargement de l'onglet et la restaure à son rechargement"
   },
   "tabSnoozed": {
-    "message": "Onglet reporté"
+    "message": "Déchargement de l'onglet reporté"
   },
   "domainSnoozed": {
-    "message": "Site reporté"
+    "message": "Déchargement du site reporté"
   },
   "snoozeRemoved": {
     "message": "Report annulé"
   },
   "snoozeTab30": {
-    "message": "Reporter l'onglet (30 min)"
+    "message": "Reporter le déchargement de l'onglet (30 min)"
   },
   "snoozeTab60": {
-    "message": "Reporter l'onglet (1 heure)"
+    "message": "Reporter le déchargement de l'onglet (1 heure)"
   },
   "snoozeDomain60": {
-    "message": "Reporter le site (1 heure)"
+    "message": "Reporter le déchargement du site (1 heure)"
   },
   "openLinkSuspended": {
-    "message": "Ouvrir le lien dans un onglet suspendu"
+    "message": "Ouvrir le lien dans un nouvel onglet et le décharger"
   },
   "notifyOnAutoUnload": {
-    "message": "Notifier lors du déchargement automatique des onglets"
+    "message": "Me prévenir quand des onglets sont déchargés automatiquement"
   },
   "notifyOnAutoUnloadHelp": {
-    "message": "Affiche une notification avec la raison (minuteur/RAM)"
+    "message": "Affiche une notification avec la raison (délai/RAM)"
   },
   "reportBug": {
     "message": "Signaler un bug"
@@ -451,7 +451,7 @@
     "message": "Décrivez le problème (facultatif) :"
   },
   "bugDescPlaceholder": {
-    "message": "Qu'est-ce qui s'est mal passé ?"
+    "message": "Que s'est-il passé ?"
   },
   "debugInfoAttached": {
     "message": "Les informations de débogage seront jointes"
@@ -460,16 +460,16 @@
     "message": "Copier et ouvrir GitHub"
   },
   "copiedToClipboard": {
-    "message": "Copié ! Collez dans une issue GitHub."
+    "message": "Copié ! Collez le texte dans l'issue GitHub."
   },
   "supportFeedback": {
-    "message": "Support et commentaires"
+    "message": "Assistance et commentaires"
   },
   "enableErrorReporting": {
     "message": "Envoyer des rapports d'erreur anonymes"
   },
   "errorReportingHelp": {
-    "message": "Signale automatiquement les plantages pour améliorer TabRest. Aucune donnée personnelle collectée."
+    "message": "Signale automatiquement les plantages pour aider à améliorer TabRest. Aucune donnée personnelle n'est collectée."
   },
   "reportIssue": {
     "message": "Signaler un problème"
@@ -481,13 +481,13 @@
     "message": "Fermer les doublons"
   },
   "closedNDuplicates": {
-    "message": "Fermé $COUNT$ onglet(s) en doublon",
+    "message": "$COUNT$ onglet(s) en doublon fermé(s)",
     "placeholders": {
       "count": { "content": "$1" }
     }
   },
   "noDuplicatesFound": {
-    "message": "Aucun onglet en doublon trouvé"
+    "message": "Aucun onglet en doublon"
   },
   "searchTabs": {
     "message": "Rechercher des onglets"
@@ -496,13 +496,13 @@
     "message": "Rechercher des onglets..."
   },
   "ramEstimateTooltip": {
-    "message": "Basé sur ~150 Mo par onglet ignoré. Les économies réelles varient selon le contenu de la page."
+    "message": "Basé sur environ 150 Mo par onglet déchargé. L'économie réelle varie selon le contenu de la page."
   },
   "formProtectPermDenied": {
-    "message": "La protection des formulaires nécessite la permission d'accès aux sites. Bascule ignorée."
+    "message": "La protection des formulaires nécessite l'autorisation d'accès aux sites web. L'option n'a pas été activée."
   },
   "formPermBannerText": {
-    "message": "Les permissions du site ont été réinitialisées. Activez pour restaurer les paramètres concernés."
+    "message": "Les autorisations d'accès aux sites ont été réinitialisées. Activez-les pour restaurer les paramètres concernés."
   },
   "enable": {
     "message": "Activer"
@@ -511,16 +511,16 @@
     "message": "Paramètres restaurés"
   },
   "showSuspendWarningLabel": {
-    "message": "Afficher un avertissement avant la suspension automatique"
+    "message": "Afficher un avertissement avant le déchargement automatique"
   },
   "showSuspendWarningHelp": {
-    "message": "Affiche un bref toast sur la page pour vous permettre d'interagir avec l'onglet et le maintenir actif"
+    "message": "Affiche un bref message sur la page pour vous permettre d'interagir avec l'onglet et de le garder actif"
   },
   "suspendWarningDelayLabel": {
     "message": "Délai d'avertissement :"
   },
   "suspendWarningMessage": {
-    "message": "TabRest va suspendre cet onglet pour libérer de la mémoire..."
+    "message": "TabRest va décharger cet onglet pour libérer de la mémoire..."
   },
   "exportList": {
     "message": "Exporter"
@@ -538,35 +538,35 @@
     "message": "Copié dans le presse-papiers"
   },
   "exportFailed": {
-    "message": "Echec de l'exportation"
+    "message": "Échec de l'exportation"
   },
   "pasteImportJson": {
     "message": "Collez le JSON exporté ci-dessous :"
   },
   "importedNAdded": {
-    "message": "Ajouté $1, ignoré $2",
+    "message": "Ajoutés : $1, ignorés : $2",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
     }
   },
   "importFailed_invalidJson": {
-    "message": "Importation échouée : JSON invalide"
+    "message": "Échec de l'importation : JSON non valide"
   },
   "importFailed_invalidShape": {
-    "message": "Importation échouée : format invalide"
+    "message": "Échec de l'importation : format non valide"
   },
   "importFailed_unsupportedVersion": {
-    "message": "Importation échouée : version non prise en charge"
+    "message": "Échec de l'importation : version non prise en charge"
   },
   "importFailed_wrongType": {
-    "message": "Importation échouée : type incorrect pour cette liste"
+    "message": "Échec de l'importation : type incorrect pour cette liste"
   },
   "privacyDiagnosticsHeader": {
     "message": "Confidentialité et diagnostics"
   },
   "errorReportingHint": {
-    "message": "Aidez à améliorer TabRest en envoyant des rapports d'erreur anonymes. Désactivé par défaut. Aucune URL, titre de page ou donnée personnelle n'est envoyé."
+    "message": "Aidez à améliorer TabRest en envoyant des rapports d'erreur anonymes. Désactivé par défaut. Aucune URL, aucun titre de page ni aucune donnée personnelle ne sont envoyés."
   },
   "enableErrorReportingLabel": {
     "message": "Activer les rapports d'erreur anonymes"
@@ -581,7 +581,7 @@
     "message": "Voir la politique de confidentialité"
   },
   "invalidDsnMessage": {
-    "message": "Format DSN invalide. Attendu : https://KEY@HOST/PROJECT_ID"
+    "message": "Format de DSN non valide. Format attendu : https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "DSN personnalisé enregistré"
@@ -605,22 +605,22 @@
     "message": "Rapport envoyé. Merci !"
   },
   "reportSentFailed": {
-    "message": "Echec de l'envoi. Essayez la copie GitHub à la place."
+    "message": "Échec de l'envoi. Copiez le rapport et envoyez-le via GitHub."
   },
   "reportCooldown": {
     "message": "Veuillez attendre une minute avant d'envoyer un autre rapport."
   },
   "reportDailyCap": {
-    "message": "Limite quotidienne de rapports atteinte. Utilisez la copie GitHub à la place."
+    "message": "Limite quotidienne de rapports atteinte. Copiez le rapport et envoyez-le via GitHub."
   },
   "optionsRerunOnboarding": {
     "message": "Relancer la configuration"
   },
   "obWizardTitle": {
-    "message": "Configuration TabRest"
+    "message": "Configuration de TabRest"
   },
   "obSkipAll": {
-    "message": "Tout ignorer"
+    "message": "Tout passer"
   },
   "obBack": {
     "message": "Retour"
@@ -629,13 +629,13 @@
     "message": "Suivant"
   },
   "obSkip": {
-    "message": "Ignorer"
+    "message": "Passer"
   },
   "obFinish": {
     "message": "Terminer"
   },
   "obProgressLabel": {
-    "message": "Etape $1 sur $2",
+    "message": "Étape $1 sur $2",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -645,16 +645,16 @@
     "message": "Bienvenue dans TabRest"
   },
   "obWelcomeBody": {
-    "message": "Une configuration rapide adapte TabRest à votre façon de naviguer. Vous pouvez tout modifier ultérieurement dans les paramètres."
+    "message": "Quelques étapes suffisent pour adapter TabRest à votre façon de naviguer. Vous pourrez tout modifier plus tard dans les paramètres."
   },
   "obWelcomeStart": {
-    "message": "Commençons"
+    "message": "C'est parti"
   },
   "obAutoUnloadTitle": {
     "message": "Décharger automatiquement les onglets inactifs"
   },
   "obAutoUnloadDesc": {
-    "message": "Choisissez combien de temps un onglet inactif attend avant d'être déchargé."
+    "message": "Choisissez la durée d'inactivité au bout de laquelle un onglet est déchargé."
   },
   "obAutoUnloadOpt30": {
     "message": "30 minutes"
@@ -669,28 +669,28 @@
     "message": "Toujours garder ces sites actifs"
   },
   "obWhitelistDesc": {
-    "message": "Les sites que vous cochez sont protégés contre le déchargement automatique."
+    "message": "Les sites que vous cochez ne seront pas déchargés automatiquement."
   },
   "obWhitelistHint": {
-    "message": "Vous pouvez modifier cette liste ultérieurement dans les paramètres."
+    "message": "Vous pourrez modifier cette liste plus tard dans les paramètres."
   },
   "obPowerModeTitle": {
     "message": "Choisissez un mode d'alimentation"
   },
   "obPowerModeDesc": {
-    "message": "Choisissez l'agressivité avec laquelle TabRest décharge les onglets."
+    "message": "Choisissez à quelle fréquence TabRest décharge les onglets."
   },
   "obNotificationsTitle": {
-    "message": "Recevoir une notification lors du déchargement automatique"
+    "message": "Être prévenu des déchargements automatiques"
   },
   "obNotificationsDesc": {
     "message": "Afficher une notification système quand TabRest décharge des onglets en arrière-plan."
   },
   "obNotificationsToggle": {
-    "message": "Me notifier quand les onglets sont déchargés automatiquement"
+    "message": "Me prévenir quand des onglets sont déchargés automatiquement"
   },
   "obDoneTitle": {
-    "message": "Vous êtes prêt"
+    "message": "Tout est prêt"
   },
   "obDoneSubtitle": {
     "message": "Vos paramètres ont été enregistrés."
@@ -699,7 +699,7 @@
     "message": "Épinglez TabRest à votre barre d'outils"
   },
   "obPinDesc": {
-    "message": "Cliquez sur l'icône puzzle en haut à droite de votre navigateur, puis épinglez TabRest pour un accès en un clic."
+    "message": "Cliquez sur l'icône en forme de pièce de puzzle en haut à droite du navigateur, puis épinglez TabRest pour y accéder en un clic."
   },
   "obPinnedTitle": {
     "message": "Épinglé !"
@@ -711,7 +711,7 @@
     "message": "Déchargement auto après"
   },
   "obDoneSummaryWhitelist": {
-    "message": "Toujours garder actif"
+    "message": "Toujours actifs"
   },
   "obDoneSummaryWhitelistN": {
     "message": "$1 sites",
@@ -756,10 +756,10 @@
     "message": "Marquer les onglets déchargés d'un anneau sur le favicon"
   },
   "faviconIndicatorHelp": {
-    "message": "Ajoute un anneau en pointillés à l'icône d'un onglet lors de son déchargement, afin de repérer les onglets déchargés même lorsque de nombreux onglets masquent le titre. Nécessite l'autorisation d'accès au site web."
+    "message": "Ajoute un anneau en pointillés à l'icône d'un onglet déchargé, pour le repérer même quand trop d'onglets ouverts masquent les titres. Nécessite l'autorisation d'accès aux sites web."
   },
   "faviconPermDenied": {
-    "message": "L'indicateur de favicon nécessite l'autorisation d'accès au site web. Option ignorée."
+    "message": "Le marquage de l'icône des onglets nécessite l'autorisation d'accès aux sites web. L'option n'a pas été activée."
   },
   "pause": {
     "message": "Pause"
@@ -789,7 +789,7 @@
     "message": "Déchargement auto en pause"
   },
   "resumedToast": {
-    "message": "Déchargement auto repris"
+    "message": "Déchargement auto réactivé"
   },
   "localeCode": {
     "message": "fr"
@@ -828,7 +828,7 @@
     "message": "Formulaire non enregistré"
   },
   "tooltipSnoozed": {
-    "message": "Reporté"
+    "message": "Déchargement reporté"
   },
   "tooltipTimeLeft": {
     "message": "Temps avant le déchargement auto"
@@ -877,7 +877,7 @@
     "message": "Paramètres"
   },
   "dismiss": {
-    "message": "Ignorer"
+    "message": "Fermer"
   },
   "leaveReview": {
     "message": "Laisser un avis"
@@ -900,7 +900,7 @@
     "message": "Mettre en pause le déchargement auto"
   },
   "resumeAutoSuspend": {
-    "message": "Reprendre le déchargement auto"
+    "message": "Réactiver le déchargement auto"
   },
   "refresh": {
     "message": "Actualiser"
@@ -961,7 +961,7 @@
     "message": "Nouvel onglet"
   },
   "notifyTimerTitle": {
-    "message": "💤 Onglet déchargé (minuteur)"
+    "message": "💤 Onglet déchargé (délai écoulé)"
   },
   "notifyRamTitle": {
     "message": "💤 Onglet déchargé (RAM)"

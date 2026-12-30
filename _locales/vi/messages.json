@@ -69,10 +69,10 @@
     "message": "RAM tiết kiệm (ước tính)"
   },
   "memberSince": {
-    "message": "Thành viên từ"
+    "message": "Sử dụng từ"
   },
   "enjoyingTabRest": {
-    "message": "Bạn thích TabRest không?"
+    "message": "Bạn có thích TabRest không?"
   },
   "yes": {
     "message": "Có!"
@@ -107,7 +107,7 @@
     "message": "Đã sao chép danh sách tab"
   },
   "timerUpdated": {
-    "message": "Đã cập nhật hẹn giờ"
+    "message": "Đã cập nhật thời gian chờ"
   },
   "thresholdUpdated": {
     "message": "Đã cập nhật ngưỡng"
@@ -122,7 +122,7 @@
     "message": "Đã khôi phục cài đặt mặc định"
   },
   "confirmResetShort": {
-    "message": "Bạn chắc chắn?"
+    "message": "Bạn chắc chứ?"
   },
   "cancel": {
     "message": "Hủy"
@@ -134,16 +134,16 @@
     "message": "Không thể giải phóng tab đang hoạt động"
   },
   "cannotUnloadPinned": {
-    "message": "Không giải phóng: tab đang được ghim"
+    "message": "Chưa giải phóng: tab đang được ghim"
   },
   "cannotUnloadWhitelist": {
-    "message": "Không giải phóng: trang nằm trong danh sách trắng"
+    "message": "Chưa giải phóng: trang nằm trong danh sách trắng"
   },
   "cannotUnloadAudio": {
-    "message": "Không giải phóng: tab đang phát âm thanh"
+    "message": "Chưa giải phóng: tab đang phát âm thanh"
   },
   "cannotUnloadForm": {
-    "message": "Không giải phóng: tab có biểu mẫu chưa lưu"
+    "message": "Chưa giải phóng: tab có biểu mẫu chưa lưu"
   },
   "failedToSave": {
     "message": "Lưu thất bại"
@@ -164,7 +164,7 @@
     "message": "Bảo vệ"
   },
   "behaviorSmart": {
-    "message": "Hành vi thông minh"
+    "message": "Xử lý thông minh"
   },
   "behaviorIndicators": {
     "message": "Hiển thị và thông báo"
@@ -185,16 +185,16 @@
     "message": "Giải phóng tab khi RAM vượt quá:"
   },
   "behavior": {
-    "message": "Hành vi"
+    "message": "Cách hoạt động"
   },
   "includePinnedTabs": {
-    "message": "Bao gồm tab đã ghim"
+    "message": "Giải phóng cả tab đã ghim"
   },
   "showUnloadedCount": {
     "message": "Hiện số tab đã giải phóng trên biểu tượng"
   },
   "trackStatistics": {
-    "message": "Theo dõi thống kê"
+    "message": "Ghi lại số liệu thống kê"
   },
   "protectAudioTabs": {
     "message": "Bảo vệ tab đang phát âm thanh/video"
@@ -266,13 +266,13 @@
     "message": "Đã xóa tên miền"
   },
   "invalidDomain": {
-    "message": "Nhập tên miền, địa chỉ IP, hoặc 'localhost'"
+    "message": "Nhập tên miền, địa chỉ IP hoặc 'localhost'"
   },
   "domainExists": {
     "message": "Tên miền đã tồn tại"
   },
   "domainConflict": {
-    "message": "$1 đã có trong $2 - xóa khỏi đó trước",
+    "message": "$1 đã có trong $2 - hãy xóa khỏi đó trước",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -285,10 +285,10 @@
     "message": "Đã đặt lại thống kê"
   },
   "unloadRight": {
-    "message": "Giải phóng tab bên phải"
+    "message": "Giải phóng các tab bên phải"
   },
   "unloadLeft": {
-    "message": "Giải phóng tab bên trái"
+    "message": "Giải phóng các tab bên trái"
   },
   "shortcutUnloadCurrent": {
     "message": "Giải phóng tab hiện tại"
@@ -300,7 +300,7 @@
     "message": "Danh sách đen"
   },
   "blacklistHelp": {
-    "message": "Các trang luôn bị tự động giải phóng (kể cả khi vừa hoạt động)"
+    "message": "Các trang luôn bị tự động giải phóng (kể cả khi bạn vừa dùng)"
   },
   "enableTabGroups": {
     "message": "Hiện nhóm tab trong cửa sổ bật lên"
@@ -324,7 +324,7 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "Thêm ký hiệu vào tab đã giải phóng"
+    "message": "Thêm ký hiệu vào đầu tiêu đề tab đã giải phóng"
   },
   "discardedPrefixLabel": {
     "message": "Ký hiệu:"
@@ -333,13 +333,13 @@
     "message": "Cần quyền truy cập trang web. Không hoạt động trên các trang được bảo vệ (Chrome Web Store, tài khoản Google, v.v.)"
   },
   "prefixPermDenied": {
-    "message": "Tiền tố tab cần quyền truy cập trang web. Thay đổi này đã bị bỏ qua."
+    "message": "Cần quyền truy cập trang web để thêm ký hiệu vào tab. Tùy chọn chưa được bật."
   },
   "minTabsLabel": {
     "message": "Chỉ tự động giải phóng khi số tab không hoạt động vượt quá:"
   },
   "toolbarAction": {
-    "message": "Thao tác thanh công cụ"
+    "message": "Thao tác trên thanh công cụ"
   },
   "toolbarClickLabel": {
     "message": "Khi nhấp vào biểu tượng tiện ích:"
@@ -360,85 +360,85 @@
     "message": "Bảng bên vẫn mở khi bạn chuyển tab. Yêu cầu Chrome 114 trở lên."
   },
   "saveYouTubeTimestamp": {
-    "message": "Lưu vị trí phát YouTube"
+    "message": "Lưu vị trí đang phát trên YouTube"
   },
   "saveYouTubeHelp": {
-    "message": "Tiếp tục video từ vị trí đã lưu khi tab tải lại"
+    "message": "Phát tiếp video từ vị trí đã lưu khi tab tải lại"
   },
   "onlyDiscardWhenIdle": {
-    "message": "Chỉ tự động giải phóng khi máy tính ở trạng thái rảnh"
+    "message": "Chỉ tự động giải phóng khi bạn không dùng máy tính"
   },
   "idleThreshold": {
-    "message": "Ngưỡng không hoạt động:"
+    "message": "Thời gian không dùng máy:"
   },
   "perTabMemoryLabel": {
-    "message": "Giải phóng tab dùng nhiều hơn mức sau (vùng nhớ JavaScript):"
+    "message": "Giải phóng tab khi bộ nhớ JavaScript vượt quá:"
   },
   "perTabMemoryHelp": {
-    "message": "Chỉ đo bộ nhớ JavaScript, không phải tổng bộ nhớ tab"
+    "message": "Chỉ đo bộ nhớ JavaScript, không phải tổng bộ nhớ của tab"
   },
   "powerMode": {
     "message": "Chế độ nguồn"
   },
   "powerModeHelp": {
-    "message": "Điều chỉnh mức giải phóng theo tình trạng nguồn điện"
+    "message": "Điều chỉnh mức độ giải phóng tab theo tình trạng nguồn điện"
   },
   "batterySaver": {
     "message": "Tiết kiệm pin"
   },
   "batterySaverDesc": {
-    "message": "Tích cực hơn, tiết kiệm năng lượng"
+    "message": "Giải phóng tab sớm hơn, tiết kiệm pin"
   },
   "normalMode": {
     "message": "Bình thường"
   },
   "normalModeDesc": {
-    "message": "Cân bằng hiệu suất"
+    "message": "Hiệu suất cân bằng"
   },
   "performanceMode": {
     "message": "Hiệu suất"
   },
   "performanceModeDesc": {
-    "message": "Ít tích cực hơn, giữ tab lâu hơn"
+    "message": "Giải phóng ít hơn, giữ tab lâu hơn"
   },
   "skipWhenOffline": {
-    "message": "Bỏ qua khi mất mạng"
+    "message": "Không tự động giải phóng khi mất mạng"
   },
   "skipWhenOfflineHelp": {
-    "message": "Không tự động giải phóng tab khi mất kết nối mạng"
+    "message": "Giữ nguyên các tab khi không có kết nối mạng"
   },
   "restoreScrollPosition": {
     "message": "Khôi phục vị trí cuộn"
   },
   "restoreScrollHelp": {
-    "message": "Lưu và khôi phục vị trí cuộn khi tab được tải lại"
+    "message": "Lưu vị trí cuộn khi giải phóng tab và khôi phục khi tab tải lại"
   },
   "tabSnoozed": {
-    "message": "Đã tạm hoãn tab"
+    "message": "Đã tạm hoãn giải phóng tab"
   },
   "domainSnoozed": {
-    "message": "Đã tạm hoãn trang web"
+    "message": "Đã tạm hoãn giải phóng trang web"
   },
   "snoozeRemoved": {
     "message": "Đã hủy tạm hoãn"
   },
   "snoozeTab30": {
-    "message": "Tạm hoãn tab (30 phút)"
+    "message": "Tạm hoãn giải phóng tab (30 phút)"
   },
   "snoozeTab60": {
-    "message": "Tạm hoãn tab (1 giờ)"
+    "message": "Tạm hoãn giải phóng tab (1 giờ)"
   },
   "snoozeDomain60": {
-    "message": "Tạm hoãn trang web (1 giờ)"
+    "message": "Tạm hoãn giải phóng trang web (1 giờ)"
   },
   "openLinkSuspended": {
-    "message": "Mở liên kết trong tab đã giải phóng"
+    "message": "Mở liên kết trong tab mới rồi giải phóng"
   },
   "notifyOnAutoUnload": {
     "message": "Thông báo khi tab được tự động giải phóng"
   },
   "notifyOnAutoUnloadHelp": {
-    "message": "Hiển thị thông báo với lý do (hết thời gian/RAM)"
+    "message": "Hiển thị thông báo kèm lý do (hết thời gian chờ/RAM)"
   },
   "reportBug": {
     "message": "Báo lỗi"
@@ -447,7 +447,7 @@
     "message": "Mô tả vấn đề (tùy chọn):"
   },
   "bugDescPlaceholder": {
-    "message": "Có gì sai?"
+    "message": "Bạn gặp sự cố gì?"
   },
   "debugInfoAttached": {
     "message": "Thông tin chẩn đoán sẽ được đính kèm"
@@ -462,7 +462,7 @@
     "message": "Hỗ trợ và phản hồi"
   },
   "enableErrorReporting": {
-    "message": "Gửi báo lỗi ẩn danh"
+    "message": "Gửi báo cáo lỗi ẩn danh"
   },
   "errorReportingHelp": {
     "message": "Tự động báo cáo sự cố để cải thiện TabRest. Không thu thập dữ liệu cá nhân."
@@ -492,10 +492,10 @@
     "message": "Tìm tab..."
   },
   "ramEstimateTooltip": {
-    "message": "Ước tính dựa trên ~150 MB mỗi tab. Mức tiết kiệm thực tế thay đổi theo nội dung trang."
+    "message": "Ước tính khoảng 150 MB cho mỗi tab đã giải phóng. Mức tiết kiệm thực tế tùy vào nội dung trang."
   },
   "formProtectPermDenied": {
-    "message": "Tính năng bảo vệ biểu mẫu cần quyền truy cập trang web. Thay đổi này đã bị bỏ qua."
+    "message": "Cần quyền truy cập trang web để bảo vệ biểu mẫu. Tùy chọn chưa được bật."
   },
   "formPermBannerText": {
     "message": "Quyền truy cập trang web đã bị đặt lại. Hãy bật quyền để khôi phục các tùy chọn liên quan."
@@ -562,7 +562,7 @@
     "message": "Quyền riêng tư và chẩn đoán"
   },
   "errorReportingHint": {
-    "message": "Giúp cải thiện TabRest bằng cách gửi báo cáo lỗi ẩn danh. Tắt mặc định. Không gửi URL, tiêu đề trang hay dữ liệu cá nhân."
+    "message": "Giúp cải thiện TabRest bằng cách gửi báo cáo lỗi ẩn danh. Mặc định tắt. Không gửi URL, tiêu đề trang hay dữ liệu cá nhân."
   },
   "enableErrorReportingLabel": {
     "message": "Bật báo cáo lỗi ẩn danh"
@@ -577,7 +577,7 @@
     "message": "Xem chính sách quyền riêng tư"
   },
   "invalidDsnMessage": {
-    "message": "Định dạng DSN không hợp lệ. Cần dạng: https://KEY@HOST/PROJECT_ID"
+    "message": "DSN không hợp lệ. Định dạng đúng: https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "Đã lưu DSN tùy chỉnh"
@@ -595,25 +595,25 @@
     "message": "Bật báo cáo lỗi trong "
   },
   "optionsLink": {
-    "message": "tùy chọn"
+    "message": "phần Cài đặt"
   },
   "reportSentSuccess": {
     "message": "Đã gửi báo cáo. Cảm ơn bạn!"
   },
   "reportSentFailed": {
-    "message": "Gửi thất bại. Hãy thử sao chép cho GitHub."
+    "message": "Gửi thất bại. Hãy thử sao chép và gửi qua GitHub."
   },
   "reportCooldown": {
     "message": "Vui lòng chờ 1 phút trước khi gửi báo cáo tiếp theo."
   },
   "reportDailyCap": {
-    "message": "Đã đạt giới hạn báo cáo trong ngày. Hãy sao chép cho GitHub."
+    "message": "Đã đạt giới hạn báo cáo trong ngày. Hãy sao chép và gửi qua GitHub."
   },
   "optionsRerunOnboarding": {
-    "message": "Chạy lại cài đặt nhanh"
+    "message": "Chạy lại thiết lập ban đầu"
   },
   "obWizardTitle": {
-    "message": "Cài đặt TabRest"
+    "message": "Thiết lập TabRest"
   },
   "obSkipAll": {
     "message": "Bỏ qua tất cả"
@@ -631,7 +631,7 @@
     "message": "Hoàn tất"
   },
   "obProgressLabel": {
-    "message": "Bước $1 trên $2",
+    "message": "Bước $1/$2",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -641,7 +641,7 @@
     "message": "Chào mừng đến với TabRest"
   },
   "obWelcomeBody": {
-    "message": "Cài đặt nhanh giúp TabRest chạy hợp với cách bạn duyệt web. Bạn có thể đổi mọi tùy chọn trong phần Cài đặt sau."
+    "message": "Vài bước thiết lập nhanh giúp TabRest phù hợp với cách bạn duyệt web. Bạn có thể thay đổi mọi thứ sau này trong phần Cài đặt."
   },
   "obWelcomeStart": {
     "message": "Bắt đầu thôi"
@@ -650,7 +650,7 @@
     "message": "Tự động giải phóng tab không hoạt động"
   },
   "obAutoUnloadDesc": {
-    "message": "Chọn thời gian chờ trước khi tab không hoạt động được giải phóng."
+    "message": "Chọn khoảng thời gian tab không hoạt động trước khi được giải phóng."
   },
   "obAutoUnloadOpt30": {
     "message": "30 phút"
@@ -668,22 +668,22 @@
     "message": "Các trang được chọn sẽ không bị tự động giải phóng."
   },
   "obWhitelistHint": {
-    "message": "Bạn có thể chỉnh danh sách này trong Cài đặt sau."
+    "message": "Bạn có thể chỉnh sửa danh sách này sau trong phần Cài đặt."
   },
   "obPowerModeTitle": {
-    "message": "Chọn chế độ hoạt động"
+    "message": "Chọn chế độ nguồn"
   },
   "obPowerModeDesc": {
-    "message": "Chọn mức độ giải phóng tab của TabRest."
+    "message": "Chọn mức độ giải phóng tab nhiều hay ít."
   },
   "obNotificationsTitle": {
     "message": "Nhận thông báo khi tự động giải phóng"
   },
   "obNotificationsDesc": {
-    "message": "Hiển thị thông báo hệ thống khi TabRest giải phóng tab ở chế độ nền."
+    "message": "Hiển thị thông báo hệ thống khi TabRest giải phóng tab trong nền."
   },
   "obNotificationsToggle": {
-    "message": "Thông báo khi tab được tự động giải phóng"
+    "message": "Thông báo cho tôi khi tab được tự động giải phóng"
   },
   "obDoneTitle": {
     "message": "Hoàn tất rồi"
@@ -716,7 +716,7 @@
     }
   },
   "obDoneSummaryPowerMode": {
-    "message": "Chế độ hoạt động"
+    "message": "Chế độ nguồn"
   },
   "obDoneSummaryNotifs": {
     "message": "Thông báo"
@@ -752,10 +752,10 @@
     "message": "Đánh dấu tab đã giải phóng bằng vòng nét đứt trên biểu tượng"
   },
   "faviconIndicatorHelp": {
-    "message": "Thêm vòng nét đứt quanh biểu tượng của tab đã giải phóng, giúp bạn dễ nhận ra tab ngay cả khi mở quá nhiều tab khiến tiêu đề bị ẩn. Cần quyền truy cập trang web."
+    "message": "Thêm vòng nét đứt quanh biểu tượng của tab đã giải phóng, giúp bạn dễ nhận ra ngay cả khi mở nhiều tab đến mức không còn thấy tiêu đề. Cần quyền truy cập trang web."
   },
   "faviconPermDenied": {
-    "message": "Chỉ báo trên biểu tượng cần quyền truy cập trang web. Thay đổi này đã bị bỏ qua."
+    "message": "Cần quyền truy cập trang web để đánh dấu biểu tượng tab. Tùy chọn chưa được bật."
   },
   "pause": {
     "message": "Tạm dừng"
@@ -764,7 +764,7 @@
     "message": "Tiếp tục"
   },
   "pauseActiveTitle": {
-    "message": "Đang tự động giải phóng tab"
+    "message": "Đang bật tự động giải phóng tab"
   },
   "pauseActiveSubtitle": {
     "message": "Tab sẽ tự động được giải phóng"
@@ -776,7 +776,7 @@
     "message": "Đến khi bật lại"
   },
   "pauseResumesIn": {
-    "message": "Tiếp tục sau $1",
+    "message": "Bật lại sau $1",
     "placeholders": {
       "1": { "content": "$1" }
     }
@@ -785,7 +785,7 @@
     "message": "Đã tạm dừng tự động giải phóng tab"
   },
   "resumedToast": {
-    "message": "Đã tiếp tục tự động giải phóng tab"
+    "message": "Đã bật lại tự động giải phóng tab"
   },
   "localeCode": {
     "message": "vi"
@@ -794,7 +794,7 @@
     "message": "Tất cả"
   },
   "badgeActive": {
-    "message": "đang mở"
+    "message": "đang xem"
   },
   "badgePinned": {
     "message": "ghim"
@@ -824,7 +824,7 @@
     "message": "Biểu mẫu chưa lưu"
   },
   "tooltipSnoozed": {
-    "message": "Đang tạm hoãn"
+    "message": "Đang tạm hoãn giải phóng"
   },
   "tooltipTimeLeft": {
     "message": "Thời gian còn lại trước khi tự động giải phóng"
@@ -873,7 +873,7 @@
     "message": "Cài đặt"
   },
   "dismiss": {
-    "message": "Bỏ qua"
+    "message": "Đóng"
   },
   "leaveReview": {
     "message": "Viết đánh giá"
@@ -896,7 +896,7 @@
     "message": "Tạm dừng tự động giải phóng tab"
   },
   "resumeAutoSuspend": {
-    "message": "Tiếp tục tự động giải phóng tab"
+    "message": "Bật lại tự động giải phóng tab"
   },
   "refresh": {
     "message": "Làm mới"
@@ -957,7 +957,7 @@
     "message": "Tab mới"
   },
   "notifyTimerTitle": {
-    "message": "💤 Đã giải phóng tab (Hẹn giờ)"
+    "message": "💤 Đã giải phóng tab (Hết thời gian chờ)"
   },
   "notifyRamTitle": {
     "message": "💤 Đã giải phóng tab (RAM)"

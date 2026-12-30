@@ -171,7 +171,7 @@ Dùng chrome.system.memory.getInfo() để đọc tổng RAM và RAM còn trốn
 ### `contextMenus`
 
 ```text
-Thêm các mục vào menu chuột phải của tab (Giải phóng tab, Giải phóng tab khác, Tạm hoãn tab 30 phút / 1 giờ, Tạm hoãn trang 1 giờ, Mở liên kết trong tab đã giải phóng) để người dùng quản lý tab mà không cần mở cửa sổ TabRest. Tiện ích không đọc nội dung trang qua menu này.
+Thêm các mục vào menu chuột phải của tab (Giải phóng tab, Giải phóng tab khác, Tạm hoãn tab 30 phút / 1 giờ, Tạm hoãn trang 1 giờ, Mở liên kết trong tab mới rồi giải phóng) để người dùng quản lý tab mà không cần mở cửa sổ TabRest. Tiện ích không đọc nội dung trang qua menu này.
 ```
 
 ### `tabGroups`
@@ -345,7 +345,7 @@ Cách chụp 5 ảnh cần thiết cho trang Chrome Web Store.
 **Các bước:**
 
 1. Nhấp chuột phải vào tab bất kỳ
-2. Chụp toàn bộ menu có các mục "Tạm hoãn tab (30 phút)", "Tạm hoãn tab (1 giờ)", "Tạm hoãn trang (1 giờ)", "Mở liên kết trong tab đã giải phóng"
+2. Chụp toàn bộ menu có các mục "Tạm hoãn giải phóng tab (30 phút)", "Tạm hoãn giải phóng tab (1 giờ)", "Tạm hoãn giải phóng trang web (1 giờ)", "Mở liên kết trong tab mới rồi giải phóng"
 3. Trên macOS, cần dùng `Cmd+Shift+5` để quay video rồi trích một khung hình vì menu sẽ đóng khi mất tiêu điểm
 4. Cắt và ghép lên nền màu chàm
 

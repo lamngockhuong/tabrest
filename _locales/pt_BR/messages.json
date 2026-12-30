@@ -57,7 +57,7 @@
     "message": "Hoje"
   },
   "allTime": {
-    "message": "Sempre"
+    "message": "Total"
   },
   "tabsUnloadedToday": {
     "message": "Abas descarregadas hoje"
@@ -66,13 +66,13 @@
     "message": "Total de abas descarregadas"
   },
   "ramSaved": {
-    "message": "RAM economizado (est.)"
+    "message": "RAM economizada (est.)"
   },
   "memberSince": {
-    "message": "Membro desde"
+    "message": "Em uso desde"
   },
   "enjoyingTabRest": {
-    "message": "Gostando do TabRest?"
+    "message": "Está gostando do TabRest?"
   },
   "yes": {
     "message": "Sim!"
@@ -111,19 +111,19 @@
     "message": "Lista de abas copiada para a área de transferência"
   },
   "timerUpdated": {
-    "message": "Temporizador atualizado"
+    "message": "Tempo de espera atualizado"
   },
   "thresholdUpdated": {
     "message": "Limite atualizado"
   },
   "resetDefaults": {
-    "message": "Restaurar padrões"
+    "message": "Restaurar padrão"
   },
   "confirmResetDefaults": {
-    "message": "Restaurar todas as configurações para os padrões? Isso não pode ser desfeito."
+    "message": "Restaurar todas as configurações para o padrão? Essa ação não pode ser desfeita."
   },
   "settingsReset": {
-    "message": "Configurações restauradas para os padrões"
+    "message": "Configurações padrão restauradas"
   },
   "confirmResetShort": {
     "message": "Tem certeza?"
@@ -159,7 +159,7 @@
     "message": "Ajuste como o TabRest gerencia suas abas e memória"
   },
   "footerTagline": {
-    "message": "Gerenciamento tranquilo de abas"
+    "message": "Gerencie suas abas com tranquilidade"
   },
   "noDomainsYet": {
     "message": "Nenhum domínio ainda"
@@ -186,22 +186,22 @@
     "message": "Gerenciamento de Memória"
   },
   "unloadWhenRamExceeds": {
-    "message": "Descarregar abas quando RAM exceder:"
+    "message": "Descarregar abas quando a RAM exceder:"
   },
   "behavior": {
     "message": "Comportamento"
   },
   "includePinnedTabs": {
-    "message": "Incluir abas fixadas"
+    "message": "Descarregar também as abas fixadas"
   },
   "showUnloadedCount": {
-    "message": "Mostrar contagem de abas descarregadas no ícone"
+    "message": "Mostrar no ícone o número de abas descarregadas"
   },
   "trackStatistics": {
-    "message": "Rastrear estatísticas"
+    "message": "Registrar estatísticas"
   },
   "protectAudioTabs": {
-    "message": "Proteger abas reproduzindo áudio/vídeo"
+    "message": "Proteger abas que estão reproduzindo áudio/vídeo"
   },
   "protectFormTabs": {
     "message": "Proteger abas com formulários não salvos"
@@ -213,7 +213,7 @@
     "message": "Sites que nunca serão descarregados automaticamente"
   },
   "neverUnloadSite": {
-    "message": "Não descarregar"
+    "message": "Nunca descarregar"
   },
   "whitelistedClickRemove": {
     "message": "Protegido"
@@ -231,7 +231,7 @@
     "message": "Site removido da lista branca"
   },
   "memorySaverNoteBody": {
-    "message": "O Economizador de memória integrado do Chrome é executado separadamente e ainda pode descarregar esses sites."
+    "message": "A Economia de memória integrada do Chrome funciona separadamente e ainda pode descarregar esses sites."
   },
   "learnMoreLink": {
     "message": "Saiba mais"
@@ -273,7 +273,7 @@
     "message": "Insira um domínio, endereço IP ou 'localhost'"
   },
   "domainExists": {
-    "message": "Domínio já existe"
+    "message": "O domínio já existe"
   },
   "domainConflict": {
     "message": "$1 já está em $2 - remova-o de lá primeiro",
@@ -328,7 +328,7 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "Adicionar símbolo às abas descartadas"
+    "message": "Adicionar um símbolo ao título das abas descarregadas"
   },
   "discardedPrefixLabel": {
     "message": "Símbolo:"
@@ -337,10 +337,10 @@
     "message": "Requer permissão de acesso ao site. Não funciona em páginas protegidas (Chrome Web Store, contas Google, etc.)"
   },
   "prefixPermDenied": {
-    "message": "O prefixo de aba requer permissão de acesso ao site. Alternância ignorada."
+    "message": "O símbolo nas abas requer permissão de acesso ao site. A opção não foi ativada."
   },
   "minTabsLabel": {
-    "message": "Descarregar automaticamente apenas quando abas inativas excederem:"
+    "message": "Descarregar automaticamente apenas quando o número de abas inativas exceder:"
   },
   "toolbarAction": {
     "message": "Ação da Barra de Ferramentas"
@@ -352,31 +352,31 @@
     "message": "Abrir popup"
   },
   "actionDiscardCurrent": {
-    "message": "Descartar aba atual"
+    "message": "Descarregar aba atual"
   },
   "actionDiscardOthers": {
-    "message": "Descartar outras abas"
+    "message": "Descarregar outras abas"
   },
   "useSidePanel": {
     "message": "Abrir no painel lateral em vez do popup"
   },
   "useSidePanelHelp": {
-    "message": "O painel lateral permanece aberto ao trocar de abas. Requer Chrome 114+."
+    "message": "O painel lateral permanece aberto ao trocar de aba. Requer o Chrome 114 ou mais recente."
   },
   "saveYouTubeTimestamp": {
     "message": "Salvar posição de reprodução do YouTube"
   },
   "saveYouTubeHelp": {
-    "message": "Retomar vídeos da posição salva quando a aba é recarregada"
+    "message": "Retoma os vídeos da posição salva quando a aba é recarregada"
   },
   "onlyDiscardWhenIdle": {
-    "message": "Descarregar automaticamente apenas quando o computador estiver ocioso"
+    "message": "Descarregar automaticamente apenas quando o computador não estiver em uso"
   },
   "idleThreshold": {
-    "message": "Limite de ociosidade:"
+    "message": "Tempo sem uso do computador:"
   },
   "perTabMemoryLabel": {
-    "message": "Descarregar abas usando mais do que (JS heap):"
+    "message": "Descarregar abas cuja memória JavaScript exceder:"
   },
   "perTabMemoryHelp": {
     "message": "Mede apenas a memória JavaScript, não a memória total da aba"
@@ -385,13 +385,13 @@
     "message": "Modo de Energia"
   },
   "powerModeHelp": {
-    "message": "Ajuste a agressividade com base na sua situação de energia"
+    "message": "Ajusta a frequência de descarregamento conforme a fonte de energia"
   },
   "batterySaver": {
-    "message": "Economia de Bateria"
+    "message": "Economia de bateria"
   },
   "batterySaverDesc": {
-    "message": "Mais agressivo, economiza energia"
+    "message": "Descarrega as abas mais cedo, economiza energia"
   },
   "normalMode": {
     "message": "Normal"
@@ -403,49 +403,49 @@
     "message": "Desempenho"
   },
   "performanceModeDesc": {
-    "message": "Menos agressivo, mantém abas por mais tempo"
+    "message": "Descarrega menos, mantém as abas por mais tempo"
   },
   "skipWhenOffline": {
-    "message": "Ignorar descarregamento automático quando offline"
+    "message": "Não descarregar automaticamente quando offline"
   },
   "skipWhenOfflineHelp": {
-    "message": "Evita que abas sejam descartadas quando a rede estiver indisponível"
+    "message": "Evita que as abas sejam descarregadas quando não há conexão de rede"
   },
   "restoreScrollPosition": {
     "message": "Restaurar posição de rolagem"
   },
   "restoreScrollHelp": {
-    "message": "Salva e restaura a posição de rolagem quando as abas são descartadas e recarregadas"
+    "message": "Salva a posição de rolagem ao descarregar a aba e a restaura ao recarregar"
   },
   "tabSnoozed": {
-    "message": "Aba adiada"
+    "message": "Descarregamento da aba adiado"
   },
   "domainSnoozed": {
-    "message": "Site adiado"
+    "message": "Descarregamento do site adiado"
   },
   "snoozeRemoved": {
-    "message": "Adiamento removido"
+    "message": "Adiamento cancelado"
   },
   "snoozeTab30": {
-    "message": "Adiar Aba (30 min)"
+    "message": "Adiar Descarregamento da Aba (30 min)"
   },
   "snoozeTab60": {
-    "message": "Adiar Aba (1 hora)"
+    "message": "Adiar Descarregamento da Aba (1 hora)"
   },
   "snoozeDomain60": {
-    "message": "Adiar Site (1 hora)"
+    "message": "Adiar Descarregamento do Site (1 hora)"
   },
   "openLinkSuspended": {
-    "message": "Abrir Link em Aba Suspensa"
+    "message": "Abrir Link em Nova Aba e Descarregar"
   },
   "notifyOnAutoUnload": {
-    "message": "Notificar quando abas forem descarregadas automaticamente"
+    "message": "Avisar quando abas forem descarregadas automaticamente"
   },
   "notifyOnAutoUnloadHelp": {
-    "message": "Exibe notificação com o motivo (temporizador/RAM)"
+    "message": "Exibe uma notificação com o motivo (tempo de espera/RAM)"
   },
   "reportBug": {
-    "message": "Reportar um Bug"
+    "message": "Relatar um Bug"
   },
   "describeIssue": {
     "message": "Descreva o problema (opcional):"
@@ -469,10 +469,10 @@
     "message": "Enviar relatórios de erro anônimos"
   },
   "errorReportingHelp": {
-    "message": "Reporta falhas automaticamente para ajudar a melhorar o TabRest. Nenhum dado pessoal é coletado."
+    "message": "Relata falhas automaticamente para ajudar a melhorar o TabRest. Nenhum dado pessoal é coletado."
   },
   "reportIssue": {
-    "message": "Reportar um Problema"
+    "message": "Relatar um Problema"
   },
   "askQuestion": {
     "message": "Fazer uma Pergunta"
@@ -481,7 +481,7 @@
     "message": "Fechar Duplicadas"
   },
   "closedNDuplicates": {
-    "message": "Fechadas $COUNT$ aba(s) duplicada(s)",
+    "message": "$COUNT$ aba(s) duplicada(s) fechada(s)",
     "placeholders": {
       "count": { "content": "$1" }
     }
@@ -496,13 +496,13 @@
     "message": "Pesquisar abas..."
   },
   "ramEstimateTooltip": {
-    "message": "Baseado em ~150 MB por aba descartada. A economia real varia conforme o conteúdo da página."
+    "message": "Com base em cerca de 150 MB por aba descarregada. A economia real varia conforme o conteúdo da página."
   },
   "formProtectPermDenied": {
-    "message": "A proteção de formulários requer permissão de acesso ao site. Alternância ignorada."
+    "message": "A proteção de formulários requer permissão de acesso ao site. A opção não foi ativada."
   },
   "formPermBannerText": {
-    "message": "As permissões do site foram redefinidas. Ative para restaurar as configurações afetadas."
+    "message": "As permissões de sites foram redefinidas. Ative-as para restaurar as configurações afetadas."
   },
   "enable": {
     "message": "Ativar"
@@ -511,16 +511,16 @@
     "message": "Configurações restauradas"
   },
   "showSuspendWarningLabel": {
-    "message": "Mostrar aviso antes da suspensão automática"
+    "message": "Mostrar aviso antes do descarregamento automático"
   },
   "showSuspendWarningHelp": {
     "message": "Exibe uma breve notificação na página para que você possa interagir com a aba e mantê-la ativa"
   },
   "suspendWarningDelayLabel": {
-    "message": "Atraso do aviso:"
+    "message": "Antecedência do aviso:"
   },
   "suspendWarningMessage": {
-    "message": "TabRest vai suspender esta aba para liberar memória..."
+    "message": "O TabRest vai descarregar esta aba para liberar memória..."
   },
   "exportList": {
     "message": "Exportar"
@@ -544,7 +544,7 @@
     "message": "Cole o JSON exportado abaixo:"
   },
   "importedNAdded": {
-    "message": "Adicionados $1, ignorados $2",
+    "message": "Adicionados: $1, ignorados: $2",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -557,13 +557,13 @@
     "message": "Falha na importação: formato inválido"
   },
   "importFailed_unsupportedVersion": {
-    "message": "Falha na importação: versão não suportada"
+    "message": "Falha na importação: versão não compatível"
   },
   "importFailed_wrongType": {
     "message": "Falha na importação: tipo incorreto para esta lista"
   },
   "privacyDiagnosticsHeader": {
-    "message": "Privacidade e Diagnósticos"
+    "message": "Privacidade e Diagnóstico"
   },
   "errorReportingHint": {
     "message": "Ajude a melhorar o TabRest enviando relatórios de erro anônimos. Desativado por padrão. Nenhuma URL, título de página ou dado pessoal é enviado."
@@ -581,40 +581,40 @@
     "message": "Ver política de privacidade"
   },
   "invalidDsnMessage": {
-    "message": "Formato de DSN inválido. Esperado: https://KEY@HOST/PROJECT_ID"
+    "message": "Formato de DSN inválido. Formato correto: https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "DSN personalizado salvo"
   },
   "errorReportingEnabledToast": {
-    "message": "Relatório de erros ativado"
+    "message": "Relatórios de erro ativados"
   },
   "errorReportingDisabledToast": {
-    "message": "Relatório de erros desativado"
+    "message": "Relatórios de erro desativados"
   },
   "sendToSentry": {
-    "message": "Enviar para Sentry"
+    "message": "Enviar para o Sentry"
   },
   "sentryDisabledHint": {
-    "message": "Ative o relatório de erros em "
+    "message": "Ative os relatórios de erro em "
   },
   "optionsLink": {
-    "message": "opções"
+    "message": "Configurações"
   },
   "reportSentSuccess": {
     "message": "Relatório enviado. Obrigado!"
   },
   "reportSentFailed": {
-    "message": "Falha ao enviar. Tente copiar pelo GitHub."
+    "message": "Falha ao enviar. Copie o relatório e envie pelo GitHub."
   },
   "reportCooldown": {
     "message": "Aguarde um minuto antes de enviar outro relatório."
   },
   "reportDailyCap": {
-    "message": "Limite diário de relatórios atingido. Use a cópia pelo GitHub."
+    "message": "Limite diário de relatórios atingido. Copie o relatório e envie pelo GitHub."
   },
   "optionsRerunOnboarding": {
-    "message": "Executar configuração novamente"
+    "message": "Refazer a configuração inicial"
   },
   "obWizardTitle": {
     "message": "Configuração do TabRest"
@@ -642,19 +642,19 @@
     }
   },
   "obWelcomeTitle": {
-    "message": "Bem-vindo ao TabRest"
+    "message": "Boas-vindas ao TabRest"
   },
   "obWelcomeBody": {
-    "message": "Uma configuração rápida ajusta o TabRest para o seu modo de navegar. Você pode alterar tudo depois nas Configurações."
+    "message": "Em poucos passos, ajuste o TabRest ao seu jeito de navegar. Você pode mudar tudo depois nas Configurações."
   },
   "obWelcomeStart": {
-    "message": "Vamos configurar"
+    "message": "Vamos começar"
   },
   "obAutoUnloadTitle": {
     "message": "Descarregar abas inativas automaticamente"
   },
   "obAutoUnloadDesc": {
-    "message": "Escolha quanto tempo uma aba inativa aguarda antes de ser descarregada."
+    "message": "Escolha por quanto tempo uma aba deve ficar inativa antes de ser descarregada."
   },
   "obAutoUnloadOpt30": {
     "message": "30 minutos"
@@ -666,10 +666,10 @@
     "message": "2 horas"
   },
   "obWhitelistTitle": {
-    "message": "Manter estas sempre ativas"
+    "message": "Manter estes sites sempre ativos"
   },
   "obWhitelistDesc": {
-    "message": "Sites marcados são protegidos do descarregamento automático."
+    "message": "Os sites marcados não serão descarregados automaticamente."
   },
   "obWhitelistHint": {
     "message": "Você pode editar esta lista depois nas Configurações."
@@ -678,16 +678,16 @@
     "message": "Escolha um modo de energia"
   },
   "obPowerModeDesc": {
-    "message": "Escolha o quão agressivamente o TabRest descarrega abas."
+    "message": "Escolha com que frequência o TabRest descarrega abas."
   },
   "obNotificationsTitle": {
-    "message": "Receba notificações ao descarregar automaticamente"
+    "message": "Receba avisos de descarregamento automático"
   },
   "obNotificationsDesc": {
     "message": "Exibe uma notificação do sistema quando o TabRest descarrega abas em segundo plano."
   },
   "obNotificationsToggle": {
-    "message": "Notificar quando abas forem descarregadas automaticamente"
+    "message": "Avisar quando abas forem descarregadas automaticamente"
   },
   "obDoneTitle": {
     "message": "Tudo pronto"
@@ -711,7 +711,7 @@
     "message": "Descarregar automaticamente após"
   },
   "obDoneSummaryWhitelist": {
-    "message": "Manter sempre ativas"
+    "message": "Sempre ativos"
   },
   "obDoneSummaryWhitelistN": {
     "message": "$1 sites",
@@ -756,10 +756,10 @@
     "message": "Marcar abas descarregadas com um anel no favicon"
   },
   "faviconIndicatorHelp": {
-    "message": "Adiciona um anel tracejado ao ícone da aba quando ela é descarregada, para reconhecer as abas descarregadas mesmo quando muitas abas ocultam o título. Requer permissão de acesso ao site."
+    "message": "Adiciona um anel tracejado ao ícone da aba descarregada, para você reconhecê-la mesmo quando há tantas abas abertas que o título não aparece. Requer permissão de acesso ao site."
   },
   "faviconPermDenied": {
-    "message": "O indicador de favicon requer permissão de acesso ao site. Alternância ignorada."
+    "message": "O indicador de favicon requer permissão de acesso ao site. A opção não foi ativada."
   },
   "pause": {
     "message": "Pausar"
@@ -777,10 +777,10 @@
     "message": "Descarregamento automático pausado"
   },
   "pauseUntilResume": {
-    "message": "Até retomar"
+    "message": "Até eu retomar"
   },
   "pauseResumesIn": {
-    "message": "Retoma em $1",
+    "message": "Será retomado em $1",
     "placeholders": {
       "1": { "content": "$1" }
     }
@@ -828,7 +828,7 @@
     "message": "Formulário não salvo"
   },
   "tooltipSnoozed": {
-    "message": "Adiada"
+    "message": "Descarregamento adiado"
   },
   "tooltipTimeLeft": {
     "message": "Tempo até o descarregamento automático"
@@ -877,7 +877,7 @@
     "message": "Configurações"
   },
   "dismiss": {
-    "message": "Dispensar"
+    "message": "Fechar"
   },
   "leaveReview": {
     "message": "Deixar uma avaliação"
@@ -938,10 +938,10 @@
     "message": "Não foi possível carregar as abas"
   },
   "copyFailed": {
-    "message": "Falha ao copiar. Copie manualmente."
+    "message": "Não foi possível copiar. Copie manualmente."
   },
   "sessionLimitReached": {
-    "message": "Máximo de sessões atingido ($1)",
+    "message": "Número máximo de sessões atingido ($1)",
     "placeholders": {
       "1": {
         "content": "$1"
@@ -949,19 +949,19 @@
     }
   },
   "noSaveableTabs": {
-    "message": "Nenhuma aba que possa ser salva na janela"
+    "message": "Não há abas que possam ser salvas nesta janela"
   },
   "sessionNotFound": {
     "message": "Sessão não encontrada"
   },
   "noRestorableTabs": {
-    "message": "Nenhuma aba que possa ser restaurada"
+    "message": "Não há abas que possam ser restauradas"
   },
   "newTab": {
     "message": "Nova aba"
   },
   "notifyTimerTitle": {
-    "message": "💤 Aba descarregada (temporizador)"
+    "message": "💤 Aba descarregada (tempo de espera)"
   },
   "notifyRamTitle": {
     "message": "💤 Aba descarregada (RAM)"

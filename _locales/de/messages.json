@@ -36,7 +36,7 @@
     "message": "Weitere Aktionen"
   },
   "autoUnloadAfter": {
-    "message": "Auto-Entladen nach"
+    "message": "Automatisch entladen nach"
   },
   "ramThreshold": {
     "message": "RAM-Schwelle"
@@ -66,10 +66,10 @@
     "message": "Insgesamt entladene Tabs"
   },
   "ramSaved": {
-    "message": "RAM gespart (ca.)"
+    "message": "Gesparter RAM (ca.)"
   },
   "memberSince": {
-    "message": "Mitglied seit"
+    "message": "Genutzt seit"
   },
   "enjoyingTabRest": {
     "message": "Gefällt Ihnen TabRest?"
@@ -153,10 +153,10 @@
     "message": "Speichern fehlgeschlagen"
   },
   "settingsTitle": {
-    "message": "TabRest Einstellungen"
+    "message": "TabRest-Einstellungen"
   },
   "settingsSubtitle": {
-    "message": "Passen Sie an, wie TabRest Tabs und Speicher verwaltet"
+    "message": "Legen Sie fest, wie TabRest Ihre Tabs und Ihren Speicher verwaltet"
   },
   "footerTagline": {
     "message": "Entspanntes Tab-Management"
@@ -174,7 +174,7 @@
     "message": "Anzeigen & Darstellung"
   },
   "autoUnload": {
-    "message": "Auto-Entladen"
+    "message": "Automatisches Entladen"
   },
   "unloadOnStartup": {
     "message": "Tabs beim Browserstart entladen"
@@ -186,22 +186,22 @@
     "message": "Speicherverwaltung"
   },
   "unloadWhenRamExceeds": {
-    "message": "Tabs entladen wenn RAM überschreitet:"
+    "message": "Tabs entladen, wenn die RAM-Auslastung höher ist als:"
   },
   "behavior": {
     "message": "Verhalten"
   },
   "includePinnedTabs": {
-    "message": "Angeheftete Tabs einschließen"
+    "message": "Auch angeheftete Tabs entladen"
   },
   "showUnloadedCount": {
-    "message": "Entladene Anzahl im Symbol zeigen"
+    "message": "Anzahl entladener Tabs im Symbol anzeigen"
   },
   "trackStatistics": {
     "message": "Statistiken erfassen"
   },
   "protectAudioTabs": {
-    "message": "Tabs mit Audio/Video schützen"
+    "message": "Tabs mit laufender Audio-/Videowiedergabe schützen"
   },
   "protectFormTabs": {
     "message": "Tabs mit ungespeicherten Formularen schützen"
@@ -210,7 +210,7 @@
     "message": "Whitelist"
   },
   "whitelistHelp": {
-    "message": "Sites, die nie automatisch entladen werden"
+    "message": "Websites, die nie automatisch entladen werden"
   },
   "neverUnloadSite": {
     "message": "Nie entladen"
@@ -225,13 +225,13 @@
     "message": "Aktiv"
   },
   "siteWhitelisted": {
-    "message": "Site zur Whitelist hinzugefügt"
+    "message": "Website zur Whitelist hinzugefügt"
   },
   "siteRemovedFromWhitelist": {
-    "message": "Site von der Whitelist entfernt"
+    "message": "Website von der Whitelist entfernt"
   },
   "memorySaverNoteBody": {
-    "message": "Chromes integrierter Speichersparmodus läuft separat und kann diese Sites trotzdem entladen."
+    "message": "Der in Chrome integrierte Arbeitsspeicher-Sparmodus läuft unabhängig davon und kann diese Websites trotzdem entladen."
   },
   "learnMoreLink": {
     "message": "Mehr erfahren"
@@ -246,10 +246,10 @@
     "message": "Statistiken"
   },
   "tabsUnloadedLabel": {
-    "message": "Tabs entladen"
+    "message": "Entladene Tabs"
   },
   "memorySavedLabel": {
-    "message": "Speicher gespart"
+    "message": "Gesparter Speicher"
   },
   "resetStatistics": {
     "message": "Statistiken zurücksetzen"
@@ -276,7 +276,7 @@
     "message": "Domain bereits vorhanden"
   },
   "domainConflict": {
-    "message": "$1 ist bereits in $2 - dort zuerst entfernen",
+    "message": "$1 steht bereits in $2 - bitte zuerst dort entfernen",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -304,7 +304,7 @@
     "message": "Blacklist"
   },
   "blacklistHelp": {
-    "message": "Sites, die immer automatisch entladen werden (auch wenn kürzlich aktiv)"
+    "message": "Websites, die immer automatisch entladen werden (auch wenn sie kürzlich aktiv waren)"
   },
   "enableTabGroups": {
     "message": "Tab-Gruppen im Popup anzeigen"
@@ -328,19 +328,19 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "Symbol verworfenen Tabs voranstellen"
+    "message": "Entladenen Tabs ein Symbol voranstellen"
   },
   "discardedPrefixLabel": {
     "message": "Symbol:"
   },
   "prefixHelp": {
-    "message": "Erfordert Website-Zugriffsberechtigung. Funktioniert nicht auf geschützten Seiten (Chrome Web Store, Google-Konten usw.)"
+    "message": "Erfordert die Berechtigung für den Website-Zugriff. Funktioniert nicht auf geschützten Seiten (Chrome Web Store, Google-Konten usw.)"
   },
   "prefixPermDenied": {
-    "message": "Tab-Präfix erfordert Website-Zugriffsberechtigung. Umschalten übersprungen."
+    "message": "Für das Tab-Symbol ist die Berechtigung für den Website-Zugriff nötig. Die Option wurde nicht aktiviert."
   },
   "minTabsLabel": {
-    "message": "Nur auto-entladen wenn inaktive Tabs überschreiten:"
+    "message": "Nur automatisch entladen, wenn mehr inaktive Tabs offen sind als:"
   },
   "toolbarAction": {
     "message": "Symbolleisten-Aktion"
@@ -352,10 +352,10 @@
     "message": "Popup öffnen"
   },
   "actionDiscardCurrent": {
-    "message": "Aktuellen Tab verwerfen"
+    "message": "Aktuellen Tab entladen"
   },
   "actionDiscardOthers": {
-    "message": "Andere Tabs verwerfen"
+    "message": "Andere Tabs entladen"
   },
   "useSidePanel": {
     "message": "In Seitenleiste statt Popup öffnen"
@@ -370,13 +370,13 @@
     "message": "Videos ab gespeicherter Position fortsetzen, wenn der Tab neu geladen wird"
   },
   "onlyDiscardWhenIdle": {
-    "message": "Nur auto-entladen wenn Computer inaktiv"
+    "message": "Nur automatisch entladen, wenn der Computer nicht benutzt wird"
   },
   "idleThreshold": {
-    "message": "Leerlauf-Schwelle:"
+    "message": "Als inaktiv gilt der Computer nach:"
   },
   "perTabMemoryLabel": {
-    "message": "Tabs entladen, die mehr als (JS heap) verwenden:"
+    "message": "Tabs entladen, deren JavaScript-Speicher größer ist als:"
   },
   "perTabMemoryHelp": {
     "message": "Misst nur JavaScript-Speicher, nicht den gesamten Tab-Speicher"
@@ -385,13 +385,13 @@
     "message": "Energiemodus"
   },
   "powerModeHelp": {
-    "message": "Aggressivität je nach Energiezustand anpassen"
+    "message": "Legt je nach Stromversorgung fest, wie schnell Tabs entladen werden"
   },
   "batterySaver": {
     "message": "Energiesparmodus"
   },
   "batterySaverDesc": {
-    "message": "Aggressiver, spart Energie"
+    "message": "Entlädt Tabs früher, spart Energie"
   },
   "normalMode": {
     "message": "Normal"
@@ -403,43 +403,43 @@
     "message": "Leistung"
   },
   "performanceModeDesc": {
-    "message": "Weniger aggressiv, Tabs länger behalten"
+    "message": "Entlädt seltener, behält Tabs länger"
   },
   "skipWhenOffline": {
-    "message": "Auto-Entladen im Offline-Betrieb überspringen"
+    "message": "Offline nicht automatisch entladen"
   },
   "skipWhenOfflineHelp": {
-    "message": "Verhindert, dass Tabs verworfen werden, wenn kein Netzwerk verfügbar ist"
+    "message": "Verhindert, dass Tabs ohne Netzwerkverbindung entladen werden"
   },
   "restoreScrollPosition": {
     "message": "Scroll-Position wiederherstellen"
   },
   "restoreScrollHelp": {
-    "message": "Scroll-Position speichern und wiederherstellen, wenn Tabs verworfen und neu geladen werden"
+    "message": "Speichert die Scroll-Position beim Entladen und stellt sie beim Neuladen des Tabs wieder her"
   },
   "tabSnoozed": {
-    "message": "Tab gesnoozed"
+    "message": "Entladen des Tabs aufgeschoben"
   },
   "domainSnoozed": {
-    "message": "Site gesnoozed"
+    "message": "Entladen der Website aufgeschoben"
   },
   "snoozeRemoved": {
-    "message": "Snooze entfernt"
+    "message": "Aufschub beendet"
   },
   "snoozeTab30": {
-    "message": "Tab snoozen (30 Min.)"
+    "message": "Entladen des Tabs aufschieben (30 Min.)"
   },
   "snoozeTab60": {
-    "message": "Tab snoozen (1 Std.)"
+    "message": "Entladen des Tabs aufschieben (1 Std.)"
   },
   "snoozeDomain60": {
-    "message": "Site snoozen (1 Std.)"
+    "message": "Entladen der Website aufschieben (1 Std.)"
   },
   "openLinkSuspended": {
-    "message": "Link in suspendiertem Tab öffnen"
+    "message": "Link in neuem Tab öffnen und entladen"
   },
   "notifyOnAutoUnload": {
-    "message": "Bei Auto-Entladen benachrichtigen"
+    "message": "Benachrichtigen, wenn Tabs automatisch entladen werden"
   },
   "notifyOnAutoUnloadHelp": {
     "message": "Benachrichtigung mit Grund anzeigen (Timer/RAM)"
@@ -460,7 +460,7 @@
     "message": "Kopieren & GitHub öffnen"
   },
   "copiedToClipboard": {
-    "message": "Kopiert! In GitHub-Issue einfügen."
+    "message": "Kopiert! Fügen Sie den Text in das GitHub-Issue ein."
   },
   "supportFeedback": {
     "message": "Support & Feedback"
@@ -469,7 +469,7 @@
     "message": "Anonyme Fehlerberichte senden"
   },
   "errorReportingHelp": {
-    "message": "Abstürze automatisch melden, um TabRest zu verbessern. Keine persönlichen Daten erfasst."
+    "message": "Meldet Abstürze automatisch, um TabRest zu verbessern. Es werden keine personenbezogenen Daten erfasst."
   },
   "reportIssue": {
     "message": "Problem melden"
@@ -481,7 +481,7 @@
     "message": "Duplikate schließen"
   },
   "closedNDuplicates": {
-    "message": "$COUNT$ doppelten Tab(s) geschlossen",
+    "message": "$COUNT$ doppelte Tab(s) geschlossen",
     "placeholders": {
       "count": { "content": "$1" }
     }
@@ -496,13 +496,13 @@
     "message": "Tabs suchen..."
   },
   "ramEstimateTooltip": {
-    "message": "Basierend auf ca. 150 MB pro verworfenem Tab. Tatsächliche Ersparnis variiert je nach Seiteninhalt."
+    "message": "Basierend auf ca. 150 MB pro entladenem Tab. Die tatsächliche Ersparnis hängt vom Seiteninhalt ab."
   },
   "formProtectPermDenied": {
-    "message": "Formularschutz erfordert Website-Zugriffsberechtigung. Umschalten übersprungen."
+    "message": "Für den Formularschutz ist die Berechtigung für den Website-Zugriff nötig. Die Option wurde nicht aktiviert."
   },
   "formPermBannerText": {
-    "message": "Site-Berechtigungen wurden zurückgesetzt. Aktivieren Sie diese, um betroffene Einstellungen wiederherzustellen."
+    "message": "Die Website-Berechtigungen wurden zurückgesetzt. Aktivieren Sie sie, um die betroffenen Einstellungen wiederherzustellen."
   },
   "enable": {
     "message": "Aktivieren"
@@ -511,16 +511,16 @@
     "message": "Einstellungen wiederhergestellt"
   },
   "showSuspendWarningLabel": {
-    "message": "Warnung vor Auto-Suspendierung anzeigen"
+    "message": "Vor dem automatischen Entladen warnen"
   },
   "showSuspendWarningHelp": {
-    "message": "Zeigt kurz einen Hinweis auf der Seite an, damit Sie mit dem Tab interagieren können, um ihn aktiv zu halten"
+    "message": "Zeigt kurz einen Hinweis auf der Seite an. Interagieren Sie mit dem Tab, um ihn aktiv zu halten"
   },
   "suspendWarningDelayLabel": {
-    "message": "Warnverzögerung:"
+    "message": "Vorwarnzeit:"
   },
   "suspendWarningMessage": {
-    "message": "TabRest wird diesen Tab suspendieren, um Speicher freizugeben..."
+    "message": "TabRest entlädt diesen Tab gleich, um Speicher freizugeben..."
   },
   "exportList": {
     "message": "Exportieren"
@@ -541,7 +541,7 @@
     "message": "Export fehlgeschlagen"
   },
   "pasteImportJson": {
-    "message": "Exportiertes JSON einfügen:"
+    "message": "Exportiertes JSON hier einfügen:"
   },
   "importedNAdded": {
     "message": "$1 hinzugefügt, $2 übersprungen",
@@ -566,16 +566,16 @@
     "message": "Datenschutz & Diagnose"
   },
   "errorReportingHint": {
-    "message": "Helfen Sie, TabRest zu verbessern, indem Sie anonyme Fehlerberichte senden. Standardmäßig deaktiviert. Keine URLs, Seitentitel oder persönlichen Daten werden übermittelt."
+    "message": "Helfen Sie mit anonymen Fehlerberichten, TabRest zu verbessern. Standardmäßig deaktiviert. Es werden keine URLs, Seitentitel oder personenbezogenen Daten übermittelt."
   },
   "enableErrorReportingLabel": {
     "message": "Anonyme Fehlerberichte aktivieren"
   },
   "advancedDsnSummary": {
-    "message": "Erweitert: Benutzerdefinierter Sentry DSN"
+    "message": "Erweitert: Eigener Sentry-DSN"
   },
   "customDsnHint": {
-    "message": "Leer lassen für Standard. Nur HTTPS DSNs werden akzeptiert."
+    "message": "Leer lassen, um den Standard zu verwenden. Nur HTTPS-DSNs werden akzeptiert."
   },
   "viewPrivacyPolicy": {
     "message": "Datenschutzrichtlinie anzeigen"
@@ -584,7 +584,7 @@
     "message": "Ungültiges DSN-Format. Erwartet: https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
-    "message": "Benutzerdefinierter DSN gespeichert"
+    "message": "Eigener DSN gespeichert"
   },
   "errorReportingEnabledToast": {
     "message": "Fehlerberichte aktiviert"
@@ -596,7 +596,7 @@
     "message": "An Sentry senden"
   },
   "sentryDisabledHint": {
-    "message": "Fehlerberichte aktivieren unter "
+    "message": "Fehlerberichte aktivieren in den "
   },
   "optionsLink": {
     "message": "Einstellungen"
@@ -605,13 +605,13 @@
     "message": "Bericht gesendet. Danke!"
   },
   "reportSentFailed": {
-    "message": "Senden fehlgeschlagen. GitHub-Kopie verwenden."
+    "message": "Senden fehlgeschlagen. Bitte kopieren und über GitHub melden."
   },
   "reportCooldown": {
     "message": "Bitte eine Minute warten, bevor Sie einen weiteren Bericht senden."
   },
   "reportDailyCap": {
-    "message": "Tägliches Berichtslimit erreicht. GitHub-Kopie verwenden."
+    "message": "Tägliches Limit für Berichte erreicht. Bitte kopieren und über GitHub melden."
   },
   "optionsRerunOnboarding": {
     "message": "Einrichtung erneut starten"
@@ -645,7 +645,7 @@
     "message": "Willkommen bei TabRest"
   },
   "obWelcomeBody": {
-    "message": "Eine kurze Einrichtung stimmt TabRest auf Ihre Surfgewohnheiten ab. Sie können alles später in den Einstellungen ändern."
+    "message": "Mit wenigen Schritten passen Sie TabRest an Ihr Surfverhalten an. Sie können alles später in den Einstellungen ändern."
   },
   "obWelcomeStart": {
     "message": "Los geht's"
@@ -654,7 +654,7 @@
     "message": "Inaktive Tabs automatisch entladen"
   },
   "obAutoUnloadDesc": {
-    "message": "Wählen Sie, wie lange ein inaktiver Tab wartet, bevor er entladen wird."
+    "message": "Wählen Sie, wie lange ein Tab inaktiv sein muss, bevor er entladen wird."
   },
   "obAutoUnloadOpt30": {
     "message": "30 Minuten"
@@ -666,10 +666,10 @@
     "message": "2 Stunden"
   },
   "obWhitelistTitle": {
-    "message": "Diese immer aktiv halten"
+    "message": "Diese Websites immer aktiv halten"
   },
   "obWhitelistDesc": {
-    "message": "Markierte Sites sind vor Auto-Entladen geschützt."
+    "message": "Ausgewählte Websites werden nicht automatisch entladen."
   },
   "obWhitelistHint": {
     "message": "Diese Liste können Sie später in den Einstellungen bearbeiten."
@@ -678,28 +678,28 @@
     "message": "Energiemodus wählen"
   },
   "obPowerModeDesc": {
-    "message": "Wählen Sie, wie aggressiv TabRest entlädt."
+    "message": "Wählen Sie, wie schnell TabRest Tabs entlädt."
   },
   "obNotificationsTitle": {
-    "message": "Bei Auto-Entladen benachrichtigen"
+    "message": "Benachrichtigung beim automatischen Entladen"
   },
   "obNotificationsDesc": {
     "message": "Systembenachrichtigung anzeigen, wenn TabRest Tabs im Hintergrund entlädt."
   },
   "obNotificationsToggle": {
-    "message": "Benachrichtigen, wenn Tabs auto-entladen werden"
+    "message": "Benachrichtigen, wenn Tabs automatisch entladen werden"
   },
   "obDoneTitle": {
-    "message": "Alles bereit"
+    "message": "Alles bereit!"
   },
   "obDoneSubtitle": {
     "message": "Ihre Einstellungen wurden gespeichert."
   },
   "obPinTitle": {
-    "message": "TabRest an Symbolleiste anheften"
+    "message": "TabRest an die Symbolleiste anheften"
   },
   "obPinDesc": {
-    "message": "Klicken Sie auf das Puzzle-Symbol oben rechts im Browser und heften Sie TabRest für schnellen Zugriff an."
+    "message": "Klicken Sie oben rechts im Browser auf das Puzzle-Symbol und heften Sie TabRest an, um es mit einem Klick zu öffnen."
   },
   "obPinnedTitle": {
     "message": "Angeheftet!"
@@ -708,13 +708,13 @@
     "message": "Klicken Sie jederzeit auf das TabRest-Symbol, um Ihre Tabs zu verwalten."
   },
   "obDoneSummaryDelay": {
-    "message": "Auto-Entladen nach"
+    "message": "Automatisch entladen nach"
   },
   "obDoneSummaryWhitelist": {
     "message": "Immer aktiv halten"
   },
   "obDoneSummaryWhitelistN": {
-    "message": "$1 Sites",
+    "message": "$1 Websites",
     "placeholders": {
       "1": { "content": "$1" }
     }
@@ -756,10 +756,10 @@
     "message": "Entladene Tabs mit einem Favicon-Ring markieren"
   },
   "faviconIndicatorHelp": {
-    "message": "Fügt dem Symbol eines Tabs beim Entladen einen gestrichelten Ring hinzu, damit entladene Tabs auch dann erkennbar sind, wenn viele Tabs den Titel verdecken. Erfordert die Berechtigung für den Website-Zugriff."
+    "message": "Zeigt beim Entladen einen gestrichelten Ring um das Tab-Symbol, damit Sie entladene Tabs auch dann erkennen, wenn bei vielen offenen Tabs der Titel nicht mehr sichtbar ist. Erfordert die Berechtigung für den Website-Zugriff."
   },
   "faviconPermDenied": {
-    "message": "Die Favicon-Markierung erfordert die Berechtigung für den Website-Zugriff. Umschalter übersprungen."
+    "message": "Für die Favicon-Markierung ist die Berechtigung für den Website-Zugriff nötig. Die Option wurde nicht aktiviert."
   },
   "pause": {
     "message": "Pausieren"
@@ -777,7 +777,7 @@
     "message": "Automatisches Entladen pausiert"
   },
   "pauseUntilResume": {
-    "message": "Bis zur Fortsetzung"
+    "message": "Bis zum Fortsetzen"
   },
   "pauseResumesIn": {
     "message": "Fortsetzung in $1",
@@ -813,7 +813,7 @@
     "message": "Formular"
   },
   "badgeSnoozed": {
-    "message": "Snooze"
+    "message": "aufgeschoben"
   },
   "tooltipPinned": {
     "message": "Angeheftet"
@@ -828,7 +828,7 @@
     "message": "Ungespeichertes Formular"
   },
   "tooltipSnoozed": {
-    "message": "Gesnoozed"
+    "message": "Entladen aufgeschoben"
   },
   "tooltipTimeLeft": {
     "message": "Zeit bis zum automatischen Entladen"
@@ -840,13 +840,13 @@
     "message": "Trotzdem entladen"
   },
   "snooze": {
-    "message": "Snoozen"
+    "message": "Aufschieben"
   },
   "cancelSnooze": {
-    "message": "Snooze beenden"
+    "message": "Aufschub beenden"
   },
   "snoozeSiteFor": {
-    "message": "Site $1",
+    "message": "Website $1",
     "placeholders": {
       "1": {
         "content": "$1"

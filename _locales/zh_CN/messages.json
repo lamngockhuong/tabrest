@@ -3,7 +3,7 @@
     "message": "TabRest - Rest your tabs, free your RAM"
   },
   "extDescription": {
-    "message": "释放标签页，释放内存 - 自动释放不活跃的标签页"
+    "message": "让标签页休息，释放内存 - 自动释放不活跃的标签页"
   },
   "sleeping": {
     "message": "休眠中"
@@ -21,7 +21,7 @@
     "message": "释放当前标签页"
   },
   "tabsInWindow": {
-    "message": "本窗口标签页"
+    "message": "此窗口中的标签页"
   },
   "sessions": {
     "message": "会话"
@@ -51,7 +51,7 @@
     "message": "保存"
   },
   "saveFirstSession": {
-    "message": "保存第一个会话"
+    "message": "保存你的第一个会话"
   },
   "today": {
     "message": "今天"
@@ -69,7 +69,7 @@
     "message": "已节省 RAM（估计）"
   },
   "memberSince": {
-    "message": "使用起始日期"
+    "message": "开始使用日期"
   },
   "enjoyingTabRest": {
     "message": "喜欢 TabRest 吗？"
@@ -78,7 +78,7 @@
     "message": "喜欢！"
   },
   "notReally": {
-    "message": "还好"
+    "message": "不太喜欢"
   },
   "sessionSaved": {
     "message": "会话已保存"
@@ -111,7 +111,7 @@
     "message": "标签页列表已复制到剪贴板"
   },
   "timerUpdated": {
-    "message": "计时器已更新"
+    "message": "等待时间已更新"
   },
   "thresholdUpdated": {
     "message": "阈值已更新"
@@ -120,7 +120,7 @@
     "message": "恢复默认设置"
   },
   "confirmResetDefaults": {
-    "message": "将所有设置恢复为默认值？此操作无法撤销。"
+    "message": "要将所有设置恢复为默认值吗？此操作无法撤销。"
   },
   "settingsReset": {
     "message": "设置已恢复为默认值"
@@ -147,7 +147,7 @@
     "message": "未释放：标签页正在播放音频"
   },
   "cannotUnloadForm": {
-    "message": "未释放：标签页含未保存的表单数据"
+    "message": "未释放：标签页中有未保存的表单数据"
   },
   "failedToSave": {
     "message": "保存失败"
@@ -156,7 +156,7 @@
     "message": "TabRest 设置"
   },
   "settingsSubtitle": {
-    "message": "精细调整 TabRest 管理标签页和内存的方式"
+    "message": "细致调整 TabRest 管理标签页和内存的方式"
   },
   "footerTagline": {
     "message": "轻松管理标签页"
@@ -168,10 +168,10 @@
     "message": "保护"
   },
   "behaviorSmart": {
-    "message": "智能行为"
+    "message": "智能功能"
   },
   "behaviorIndicators": {
-    "message": "指示器与显示"
+    "message": "标识与显示"
   },
   "autoUnload": {
     "message": "自动释放"
@@ -180,22 +180,22 @@
     "message": "浏览器启动时释放标签页"
   },
   "unloadInactiveAfter": {
-    "message": "不活跃标签页释放时间："
+    "message": "标签页不活跃多久后释放："
   },
   "memoryManagement": {
     "message": "内存管理"
   },
   "unloadWhenRamExceeds": {
-    "message": "RAM 超出以下值时释放标签页："
+    "message": "RAM 使用率超过以下值时释放标签页："
   },
   "behavior": {
-    "message": "行为"
+    "message": "运行方式"
   },
   "includePinnedTabs": {
-    "message": "包含已固定标签页"
+    "message": "同时释放已固定的标签页"
   },
   "showUnloadedCount": {
-    "message": "在图标上显示已释放数量"
+    "message": "在图标上显示已释放的标签页数量"
   },
   "trackStatistics": {
     "message": "记录统计数据"
@@ -204,7 +204,7 @@
     "message": "保护正在播放音频/视频的标签页"
   },
   "protectFormTabs": {
-    "message": "保护含未保存表单的标签页"
+    "message": "保护有未保存表单的标签页"
   },
   "whitelist": {
     "message": "白名单"
@@ -213,13 +213,13 @@
     "message": "这些网站不会被自动释放"
   },
   "neverUnloadSite": {
-    "message": "不释放"
+    "message": "永不释放"
   },
   "whitelistedClickRemove": {
-    "message": "已加白名单"
+    "message": "已保护"
   },
   "whitelistedStatus": {
-    "message": "已加白名单 - 不会被释放"
+    "message": "已保护 - 不会被释放"
   },
   "activeStatus": {
     "message": "活跃"
@@ -231,7 +231,7 @@
     "message": "网站已从白名单移除"
   },
   "memorySaverNoteBody": {
-    "message": "Chrome 内置的内存节省程序独立运行，仍可能释放这些网站。"
+    "message": "Chrome 内置的内存节省程序独立运行，仍可能会释放这些网站。"
   },
   "learnMoreLink": {
     "message": "了解更多"
@@ -261,7 +261,7 @@
     "message": "在 chrome://extensions/shortcuts 中配置"
   },
   "configureIn": {
-    "message": "配置于"
+    "message": "配置位置："
   },
   "settingsSaved": {
     "message": "设置已保存"
@@ -276,7 +276,7 @@
     "message": "域名已存在"
   },
   "domainConflict": {
-    "message": "$1 已在 $2 中 - 请先从那里移除",
+    "message": "$1 已在$2中 - 请先从该列表移除",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -304,7 +304,7 @@
     "message": "黑名单"
   },
   "blacklistHelp": {
-    "message": "这些网站将始终被自动释放（即使最近处于活跃状态）"
+    "message": "这些网站始终会被自动释放（即使最近使用过）"
   },
   "enableTabGroups": {
     "message": "在弹窗中显示标签组"
@@ -328,7 +328,7 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "在已丢弃标签页前添加符号"
+    "message": "在已释放标签页的标题前添加符号"
   },
   "discardedPrefixLabel": {
     "message": "符号："
@@ -337,10 +337,10 @@
     "message": "需要网站访问权限。在受保护页面（Chrome 应用商店、Google 账号等）上不可用。"
   },
   "prefixPermDenied": {
-    "message": "标签页前缀需要网站访问权限。切换已跳过。"
+    "message": "为标签页添加符号需要网站访问权限。该选项未启用。"
   },
   "minTabsLabel": {
-    "message": "仅在不活跃标签页超过以下数量时自动释放："
+    "message": "仅当不活跃标签页超过以下数量时自动释放："
   },
   "toolbarAction": {
     "message": "工具栏操作"
@@ -352,16 +352,16 @@
     "message": "打开弹窗"
   },
   "actionDiscardCurrent": {
-    "message": "丢弃当前标签页"
+    "message": "释放当前标签页"
   },
   "actionDiscardOthers": {
-    "message": "丢弃其他标签页"
+    "message": "释放其他标签页"
   },
   "useSidePanel": {
-    "message": "在侧边栏中打开，而非弹窗"
+    "message": "在侧边栏而非弹窗中打开"
   },
   "useSidePanelHelp": {
-    "message": "侧边栏在切换标签页时保持打开。需要 Chrome 114+。"
+    "message": "切换标签页时侧边栏保持打开。需要 Chrome 114 或更高版本。"
   },
   "saveYouTubeTimestamp": {
     "message": "保存 YouTube 播放位置"
@@ -370,16 +370,16 @@
     "message": "标签页重新加载时从保存的位置继续播放"
   },
   "onlyDiscardWhenIdle": {
-    "message": "仅在计算机空闲时自动释放"
+    "message": "仅在未使用计算机时自动释放"
   },
   "idleThreshold": {
-    "message": "空闲阈值："
+    "message": "未使用计算机的时长："
   },
   "perTabMemoryLabel": {
-    "message": "释放内存超过以下值的标签页（JS heap）："
+    "message": "释放 JavaScript 内存超过以下值的标签页："
   },
   "perTabMemoryHelp": {
-    "message": "仅测量 JavaScript 内存，不包含标签页总内存"
+    "message": "仅测量 JavaScript 内存，而非标签页的总内存"
   },
   "powerMode": {
     "message": "电源模式"
@@ -391,58 +391,58 @@
     "message": "省电模式"
   },
   "batterySaverDesc": {
-    "message": "更激进，节省电量"
+    "message": "更早释放标签页，节省电量"
   },
   "normalMode": {
     "message": "普通"
   },
   "normalModeDesc": {
-    "message": "均衡性能"
+    "message": "性能均衡"
   },
   "performanceMode": {
     "message": "性能模式"
   },
   "performanceModeDesc": {
-    "message": "较温和，保留标签页更长时间"
+    "message": "减少释放，让标签页保留更久"
   },
   "skipWhenOffline": {
-    "message": "离线时跳过自动释放"
+    "message": "离线时不自动释放"
   },
   "skipWhenOfflineHelp": {
-    "message": "网络不可用时防止标签页被丢弃"
+    "message": "网络不可用时，避免标签页被释放"
   },
   "restoreScrollPosition": {
     "message": "恢复滚动位置"
   },
   "restoreScrollHelp": {
-    "message": "标签页被丢弃并重新加载时保存并恢复滚动位置"
+    "message": "释放标签页时保存滚动位置，重新加载时恢复"
   },
   "tabSnoozed": {
-    "message": "标签页已暂停"
+    "message": "已暂缓释放标签页"
   },
   "domainSnoozed": {
-    "message": "网站已暂停"
+    "message": "已暂缓释放网站"
   },
   "snoozeRemoved": {
-    "message": "暂停已取消"
+    "message": "已取消暂缓"
   },
   "snoozeTab30": {
-    "message": "暂停标签页（30 分钟）"
+    "message": "暂缓释放标签页（30 分钟）"
   },
   "snoozeTab60": {
-    "message": "暂停标签页（1 小时）"
+    "message": "暂缓释放标签页（1 小时）"
   },
   "snoozeDomain60": {
-    "message": "暂停网站（1 小时）"
+    "message": "暂缓释放网站（1 小时）"
   },
   "openLinkSuspended": {
-    "message": "在已暂停标签页中打开链接"
+    "message": "在新标签页中打开链接并释放"
   },
   "notifyOnAutoUnload": {
     "message": "自动释放标签页时发送通知"
   },
   "notifyOnAutoUnloadHelp": {
-    "message": "显示通知并说明原因（计时器/RAM）"
+    "message": "显示通知并说明原因（超时/RAM）"
   },
   "reportBug": {
     "message": "报告问题"
@@ -451,10 +451,10 @@
     "message": "描述问题（可选）："
   },
   "bugDescPlaceholder": {
-    "message": "哪里出错了？"
+    "message": "遇到了什么问题？"
   },
   "debugInfoAttached": {
-    "message": "调试信息将被附加"
+    "message": "将附上调试信息"
   },
   "copyForGithub": {
     "message": "复制并打开 GitHub"
@@ -496,13 +496,13 @@
     "message": "搜索标签页..."
   },
   "ramEstimateTooltip": {
-    "message": "基于每个已丢弃标签页约 150 MB 估算。实际节省因页面内容而异。"
+    "message": "按每个已释放标签页约 150 MB 估算。实际节省量因页面内容而异。"
   },
   "formProtectPermDenied": {
-    "message": "表单保护需要网站访问权限。切换已跳过。"
+    "message": "表单保护需要网站访问权限。该选项未启用。"
   },
   "formPermBannerText": {
-    "message": "网站权限已被重置。请启用以恢复受影响的设置。"
+    "message": "网站权限已被重置。请重新启用以恢复受影响的设置。"
   },
   "enable": {
     "message": "启用"
@@ -511,16 +511,16 @@
     "message": "设置已恢复"
   },
   "showSuspendWarningLabel": {
-    "message": "自动暂停前显示警告"
+    "message": "自动释放前显示警告"
   },
   "showSuspendWarningHelp": {
-    "message": "在页面上短暂显示提示，让你可以与标签页交互以保持其活跃"
+    "message": "在页面上短暂显示提示，你可以操作该标签页以保持其活跃"
   },
   "suspendWarningDelayLabel": {
-    "message": "警告延迟："
+    "message": "提前警告时间："
   },
   "suspendWarningMessage": {
-    "message": "TabRest 即将暂停此标签页以释放内存..."
+    "message": "TabRest 即将释放此标签页以腾出内存..."
   },
   "exportList": {
     "message": "导出"
@@ -544,7 +544,7 @@
     "message": "请在下方粘贴导出的 JSON："
   },
   "importedNAdded": {
-    "message": "已添加 $1，已跳过 $2",
+    "message": "已添加 $1 项，已跳过 $2 项",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
@@ -560,13 +560,13 @@
     "message": "导入失败：版本不受支持"
   },
   "importFailed_wrongType": {
-    "message": "导入失败：列表类型不匹配"
+    "message": "导入失败：数据类型与此列表不符"
   },
   "privacyDiagnosticsHeader": {
     "message": "隐私与诊断"
   },
   "errorReportingHint": {
-    "message": "发送匿名错误报告以帮助改进 TabRest。默认禁用。不发送 URL、页面标题或个人数据。"
+    "message": "发送匿名错误报告，帮助改进 TabRest。默认关闭。不会发送 URL、页面标题或个人数据。"
   },
   "enableErrorReportingLabel": {
     "message": "启用匿名错误报告"
@@ -581,7 +581,7 @@
     "message": "查看隐私政策"
   },
   "invalidDsnMessage": {
-    "message": "DSN 格式无效。预期格式：https://KEY@HOST/PROJECT_ID"
+    "message": "DSN 格式无效。正确格式：https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "自定义 DSN 已保存"
@@ -596,7 +596,7 @@
     "message": "发送到 Sentry"
   },
   "sentryDisabledHint": {
-    "message": "请在"
+    "message": "启用错误报告："
   },
   "optionsLink": {
     "message": "设置"
@@ -605,16 +605,16 @@
     "message": "报告已发送。谢谢！"
   },
   "reportSentFailed": {
-    "message": "发送失败。请改用 GitHub 复制。"
+    "message": "发送失败。请复制报告并通过 GitHub 提交。"
   },
   "reportCooldown": {
-    "message": "请等待一分钟后再发送另一份报告。"
+    "message": "请等待一分钟后再发送下一份报告。"
   },
   "reportDailyCap": {
-    "message": "已达到每日报告上限。请改用 GitHub 复制。"
+    "message": "已达到每日报告上限。请复制报告并通过 GitHub 提交。"
   },
   "optionsRerunOnboarding": {
-    "message": "重新运行设置"
+    "message": "重新运行设置向导"
   },
   "obWizardTitle": {
     "message": "TabRest 设置向导"
@@ -645,7 +645,7 @@
     "message": "欢迎使用 TabRest"
   },
   "obWelcomeBody": {
-    "message": "快速设置可根据你的浏览习惯调整 TabRest。之后可在设置中随时更改。"
+    "message": "只需几步，即可让 TabRest 适应你的浏览习惯。之后可随时在设置中更改。"
   },
   "obWelcomeStart": {
     "message": "开始设置"
@@ -654,7 +654,7 @@
     "message": "自动释放不活跃标签页"
   },
   "obAutoUnloadDesc": {
-    "message": "选择不活跃标签页等待多长时间后被释放。"
+    "message": "选择标签页不活跃多久后被释放。"
   },
   "obAutoUnloadOpt30": {
     "message": "30 分钟"
@@ -666,13 +666,13 @@
     "message": "2 小时"
   },
   "obWhitelistTitle": {
-    "message": "始终保持这些标签页活跃"
+    "message": "让这些网站始终保持活跃"
   },
   "obWhitelistDesc": {
-    "message": "勾选的网站将受到保护，不会被自动释放。"
+    "message": "勾选的网站不会被自动释放。"
   },
   "obWhitelistHint": {
-    "message": "之后可在设置中编辑此列表。"
+    "message": "之后可以在设置中编辑此列表。"
   },
   "obPowerModeTitle": {
     "message": "选择电源模式"
@@ -699,7 +699,7 @@
     "message": "将 TabRest 固定到工具栏"
   },
   "obPinDesc": {
-    "message": "点击浏览器右上角的拼图图标，然后固定 TabRest 以便一键访问。"
+    "message": "点击浏览器右上角的拼图图标，然后固定 TabRest，即可一键打开。"
   },
   "obPinnedTitle": {
     "message": "已固定！"
@@ -756,10 +756,10 @@
     "message": "用虚线圈标记已释放的标签页图标"
   },
   "faviconIndicatorHelp": {
-    "message": "标签页被释放时在其图标上添加一个虚线圈，即使标签页过多导致标题被压缩看不见，也能识别已释放的标签页。需要网站访问权限。"
+    "message": "在已释放标签页的图标上添加虚线圈，即使标签页太多导致标题看不见，也能轻松识别。需要网站访问权限。"
   },
   "faviconPermDenied": {
-    "message": "图标标识需要网站访问权限。已跳过此开关。"
+    "message": "标记标签页图标需要网站访问权限。该选项未启用。"
   },
   "pause": {
     "message": "暂停"
@@ -777,7 +777,7 @@
     "message": "自动释放已暂停"
   },
   "pauseUntilResume": {
-    "message": "直到恢复"
+    "message": "直到手动恢复"
   },
   "pauseResumesIn": {
     "message": "$1后恢复",
@@ -813,13 +813,13 @@
     "message": "表单"
   },
   "badgeSnoozed": {
-    "message": "暂停"
+    "message": "暂缓"
   },
   "tooltipPinned": {
     "message": "已固定"
   },
   "tooltipWhitelisted": {
-    "message": "已加白名单"
+    "message": "在白名单中"
   },
   "tooltipAudio": {
     "message": "正在播放音频"
@@ -828,10 +828,10 @@
     "message": "未保存的表单"
   },
   "tooltipSnoozed": {
-    "message": "已暂停"
+    "message": "已暂缓释放"
   },
   "tooltipTimeLeft": {
-    "message": "距自动释放的时间"
+    "message": "距离自动释放的剩余时间"
   },
   "unloadTab": {
     "message": "释放"
@@ -840,10 +840,10 @@
     "message": "强制释放"
   },
   "snooze": {
-    "message": "暂停"
+    "message": "暂缓"
   },
   "cancelSnooze": {
-    "message": "取消暂停"
+    "message": "取消暂缓"
   },
   "snoozeSiteFor": {
     "message": "网站 $1",
@@ -961,7 +961,7 @@
     "message": "新标签页"
   },
   "notifyTimerTitle": {
-    "message": "💤 标签页已释放（计时器）"
+    "message": "💤 标签页已释放（超时）"
   },
   "notifyRamTitle": {
     "message": "💤 标签页已释放（RAM）"
