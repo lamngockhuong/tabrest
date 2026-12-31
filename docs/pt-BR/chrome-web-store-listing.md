@@ -6,13 +6,13 @@ Cole o conteúdo abaixo no campo "O que há de novo" do Chrome Web Store a cada 
 
 ```
 DESCARREGAMENTO MAIS PRECISO:
-- O tempo de inatividade de uma aba agora conta a partir do momento em que você sai dela
-- Com várias janelas abertas, o popup age na janela em que você o abriu
-- "Descarregar Atual" mantém aberta uma aba protegida e explica o motivo
-- As abas adiadas continuam adiadas depois de descarregadas
+- O tempo de inatividade de uma aba agora é contado a partir do momento em que você sai dela
+- Com várias janelas abertas, o TabRest age apenas na janela em que você o abriu
+- "Descarregar Atual" não mexe mais em uma aba protegida e explica o motivo
+- Se você adiou o descarregamento de uma aba, o adiamento continua valendo mesmo depois que ela é descarregada
 
 MUDANÇAS NO POPUP:
-- O convite para avaliar foi para a parte de baixo, então os botões de descarregar não mudam mais de lugar
+- O convite para avaliar agora fica na parte de baixo, então os botões de descarregar não mudam mais de lugar
 - No mesmo espaço pode aparecer um link para outro projeto do autor. Depois de fechado, ele não volta a aparecer
 
 E MAIS:
@@ -28,7 +28,7 @@ As configurações ficam no seu navegador e só são sincronizadas entre seus di
 Máximo de 132 caracteres. Usada como slogan da listagem na loja.
 
 ```text
-Descanse suas abas, libere memória - descarregue automaticamente abas inativas para manter o Chrome rápido e responsivo.
+Dê um descanso às suas abas e libere memória: descarregue automaticamente as inativas e mantenha o Chrome sempre rápido.
 ```
 
 ## Full Description / Descrição completa
@@ -36,80 +36,80 @@ Descanse suas abas, libere memória - descarregue automaticamente abas inativas 
 Texto de marketing longo usado no campo de descrição do Chrome Web Store.
 
 ```text
-TabRest descarrega automaticamente abas inativas do navegador para liberar memória e manter seu computador funcionando sem problemas.
+O TabRest descarrega automaticamente as abas inativas para liberar memória e deixar seu computador mais leve.
 
 🎯 PERFEITO PARA:
-• Usuários com muitas abas abertas
-• Computadores com RAM limitada
-• Quem quer uma experiência de navegação mais rápida
+• Quem vive com muitas abas abertas
+• Computadores com pouca memória RAM
+• Quem quer navegar mais rápido
 
 ✨ RECURSOS PRINCIPAIS:
 
-📌 Descarregamento Automático Inteligente
-• Temporizador de inatividade configurável (5 minutos a 4 horas)
-• Gatilho por limiar de memória (60-95% de uso de RAM)
-• Limite de memória por aba (descarta abas usando >100MB-1GB de JS heap)
-• Opção de descarregar ao iniciar - libera memória quando o navegador abre
-• Ignorar quando offline - não descarregar abas quando a rede estiver indisponível
+📌 Descarregamento automático inteligente
+• Descarrega as abas depois de um tempo sem uso (de 5 minutos a 4 horas)
+• Descarrega abas quando o uso de RAM chega ao limite que você definir (60-95%)
+• Limite de memória por aba (de 100 MB a 1 GB de memória JavaScript)
+• Opção de descarregar as abas ao abrir o navegador
+• Não descarrega abas quando você está sem internet
 
-⌨️ Controles Manuais e Atalhos de Teclado
+⌨️ Controle manual e atalhos de teclado
 • Descarregar aba atual: Alt+Shift+U
 • Descarregar outras abas: Alt+Shift+O
 • Descarregar abas à direita: Alt+Shift+Right
 • Descarregar abas à esquerda: Alt+Shift+Left
 • O atalho "Descarregar aba atual" agora é Alt+Shift+U. Você pode alterá-lo em chrome://extensions/shortcuts.
-• Menu de contexto (clique com o botão direito) para acesso rápido
+• Acesso rápido pelo menu do botão direito
 
-🛡️ Recursos de Proteção
-• Lista branca de domínios para nunca descarregar
-• Adiar abas individuais (30 min - 2 horas)
-• Adiar domínios inteiros temporariamente
-• Pausa global - interrompe TODO o descarregamento automático por 30 min, 1 h, 2 h ou até retomar
-• Ignorar abas com áudio/vídeo em reprodução
-• Ignorar abas com formulários não salvos
-• Opção de proteger abas fixadas
+🛡️ Proteção
+• Lista branca de sites que nunca são descarregados
+• Adie o descarregamento de uma aba (de 30 minutos a 2 horas)
+• Adie o descarregamento de um site inteiro
+• Pausa global - interrompe o descarregamento automático de TODAS as abas por 30 minutos, 1 hora, 2 horas ou até você retomar
+• Não descarrega abas que estão tocando áudio ou vídeo
+• Não descarrega abas com formulários não salvos
+• Opção de proteger as abas fixadas
 
-📊 Estatísticas e Monitoramento
-• Exibição de uso de RAM em tempo real no popup
-• Rastrear total de abas descarregadas
-• Rastrear total de memória economizada
-• Indicador visual (💤) nos títulos das abas descartadas
-• Anel no favicon marca abas descarregadas de forma rápida
+📊 Estatísticas
+• Uso de RAM em tempo real no popup
+• Total de abas descarregadas
+• Total de memória economizada
+• Símbolo 💤 no título das abas descarregadas
+• Um anel em volta do ícone do site ajuda a reconhecer as abas descarregadas na hora
 
-🔧 Recursos Adicionais
-• Suporte a grupos de abas - descarregar grupos inteiros
-• Restauração de posição do YouTube - retome de onde parou
-• Restauração de posição de rolagem quando as abas recarregam
-• Notificações de descarregamento automático
-• Fechar abas duplicadas - deduplicação com um clique no popup
-• Busca de abas - filtro em tempo real por título ou URL
-• Tooltip de estimativa de memória - passe o mouse para ver o detalhamento de memória por aba
-• Toast de aviso de suspensão - aviso suave de 3 segundos antes do descarregamento automático
-• Modo de painel lateral - abra a interface na barra lateral persistente do navegador em vez do popup (permanece visível enquanto você troca de aba)
-• Importar/exportar configurações - faça backup e restaure listas brancas, listas negras e sessões para JSON na área de transferência
-• Assistente de configuração interativo - integração guiada de 6 etapas na instalação (execute novamente a qualquer momento em Opções)
-• Relatório de erros anônimo opcional (opt-in) - nos ajuda a corrigir bugs enquanto protege sua privacidade
-• Suporte a múltiplos idiomas
-• Abertura automática do registro de alterações - veja as novidades nas atualizações (apenas versões menores/maiores)
+🔧 E mais
+• Grupos de abas - descarregue um grupo inteiro
+• Vídeos do YouTube continuam de onde você parou
+• Ao recarregar, a aba volta ao ponto da página em que você estava
+• Notificação quando abas são descarregadas automaticamente
+• Feche abas duplicadas com um clique
+• Busque abas por título ou URL, com resultados enquanto você digita
+• Passe o mouse sobre uma aba para ver quanta memória ela usa, aproximadamente
+• Aviso discreto 3 segundos antes do descarregamento automático
+• Painel lateral - abra o TabRest ao lado da página; ele continua visível quando você troca de aba
+• Importe e exporte as configurações - salve e restaure lista branca, lista negra e sessões em JSON pela área de transferência
+• Assistente de configuração em 6 passos na instalação (você pode refazê-lo quando quiser em Opções)
+• Relatórios de erros anônimos e opcionais - ajudam a corrigir falhas sem abrir mão da sua privacidade
+• Disponível em vários idiomas
+• Mostra as novidades automaticamente depois das atualizações com novos recursos
 
 💡 COMO FUNCIONA:
-TabRest usa a API nativa tabs.discard() do Chrome. Abas descartadas:
-• Permanecem visíveis na sua barra de abas
-• Preservam a posição de rolagem e os dados de formulário
-• Recarregam instantaneamente ao clicar
-• Liberam memória enquanto inativas
+O TabRest usa o recurso tabs.discard() do próprio Chrome. As abas descarregadas:
+• Continuam visíveis na barra de abas
+• Mantêm a posição na página e os dados dos formulários
+• Recarregam na hora quando você clica nelas
+• Não ocupam memória enquanto você não as usa
 
 🔒 PRIVACIDADE:
-• Nenhuma coleta de dados por padrão
-• Relatório de erros anônimo opcional (desativado por padrão, totalmente transparente)
-• Quando ativado: erros anonimizados, PII (URLs, e-mails, IPs) removido, máximo de 100 relatórios automáticos/dia, deduplicação + amostragem para reduzir ruído
+• Por padrão, nenhum dado é coletado
+• Os relatórios de erros anônimos são opcionais, vêm desativados e são totalmente transparentes
+• Se você ativar, URLs, e-mails e endereços IP são removidos antes do envio. São enviados no máximo 100 relatórios automáticos por dia, e parte dos erros repetidos é descartada
 • As configurações ficam no seu navegador e só são sincronizadas entre seus dispositivos se você usar o Chrome Sync
 • O popup pode mostrar um link para outro projeto do autor. Depois de fechado, ele não volta a aparecer
 • Código aberto: https://github.com/lamngockhuong/tabrest
 
 🌐 SITE: https://tabrest.ohnice.app
 
-Feito com ❤️ para acumuladores de abas de todo o mundo.
+Feito com ❤️ para quem sempre tem abas demais abertas.
 ```
 
 ## Data Usage / Uso de dados

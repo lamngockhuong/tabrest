@@ -6,10 +6,10 @@ Pegue el contenido a continuación en el campo "Novedades" de Chrome Web Store e
 
 ```
 SUSPENSIÓN MÁS PRECISA:
-- El tiempo de inactividad de una pestaña ahora se cuenta desde que usted la deja
-- Con varias ventanas abiertas, la ventana emergente actúa sobre la ventana en la que la abrió
-- «Suspender actual» mantiene abierta una pestaña protegida y le explica el motivo
-- Las pestañas pospuestas siguen pospuestas después de suspenderse
+- El tiempo de inactividad de una pestaña ahora se cuenta desde el momento en que sale de ella
+- Si tiene varias ventanas abiertas, TabRest actúa solo en la ventana desde la que lo abrió
+- «Suspender actual» ya no suspende una pestaña protegida y le explica el motivo
+- Si pospuso la suspensión de una pestaña, el aplazamiento se mantiene aunque la pestaña se suspenda
 
 CAMBIOS EN LA VENTANA EMERGENTE:
 - La invitación a dejar una reseña está ahora en la parte inferior, así que los botones de suspender ya no se mueven
@@ -28,7 +28,7 @@ La configuración se guarda en su navegador y solo se sincroniza entre sus dispo
 Máximo 132 caracteres. Se usa como eslogan del listado en la tienda.
 
 ```text
-Descanse sus pestañas, libere su memoria - suspenda automáticamente las pestañas inactivas para mantener Chrome rápido y ágil.
+Dé un descanso a sus pestañas y libere memoria: suspenda automáticamente las inactivas para que Chrome vaya siempre rápido.
 ```
 
 ## Full Description / Descripción completa
@@ -36,80 +36,80 @@ Descanse sus pestañas, libere su memoria - suspenda automáticamente las pesta�
 Texto de marketing largo utilizado en el campo de descripción de Chrome Web Store.
 
 ```text
-TabRest suspende automáticamente las pestañas del navegador inactivas para liberar memoria y mantener su computadora funcionando sin problemas.
+TabRest suspende automáticamente las pestañas inactivas para liberar memoria y que su equipo funcione con fluidez.
 
 🎯 IDEAL PARA:
-• Usuarios con muchas pestañas abiertas
-• Computadoras con RAM limitada
-• Quienes desean una experiencia de navegación más rápida
+• Quienes tienen muchas pestañas abiertas
+• Equipos con poca memoria RAM
+• Quienes quieren navegar más rápido
 
 ✨ CARACTERÍSTICAS PRINCIPALES:
 
 📌 Suspensión automática inteligente
-• Temporizador de inactividad configurable (5 minutos a 4 horas)
-• Activación por umbral de memoria (60-95% de uso de RAM)
-• Límite de memoria por pestaña (suspende pestañas que usan >100MB-1GB de JS heap)
-• Opción de suspender al inicio para liberar memoria al abrir el navegador
-• Omitir cuando está sin conexión - no suspende pestañas cuando la red no está disponible
+• Suspende las pestañas tras un tiempo sin usarlas (de 5 minutos a 4 horas)
+• Suspende pestañas cuando el uso de RAM llega al límite que usted elija (60-95 %)
+• Límite de memoria por pestaña (de 100 MB a 1 GB de memoria de JavaScript)
+• Opción de suspender pestañas al abrir el navegador
+• No suspende pestañas si no hay conexión a internet
 
-⌨️ Controles manuales y atajos de teclado
+⌨️ Control manual y atajos de teclado
 • Suspender pestaña actual: Alt+Shift+U
 • Suspender otras pestañas: Alt+Shift+O
 • Suspender pestañas a la derecha: Alt+Shift+Right
 • Suspender pestañas a la izquierda: Alt+Shift+Left
 • El atajo para «Suspender pestaña actual» ahora es Alt+Shift+U. Puede cambiarlo en chrome://extensions/shortcuts.
-• Menú contextual para acceso rápido
+• Acceso rápido desde el menú del clic derecho
 
 🛡️ Funciones de protección
-• Lista blanca de dominios para nunca suspender
-• Posponer pestañas individuales (30 min - 2 horas)
-• Posponer dominios completos temporalmente
-• Pausa global - detiene TODA la suspensión automática durante 30 min, 1 h, 2 h o hasta que se reanude
-• Omitir pestañas con audio/video en reproducción
-• Omitir pestañas con formularios sin guardar
-• Opción para proteger pestañas fijadas
+• Lista blanca de sitios que nunca se suspenden
+• Posponga la suspensión de una pestaña (de 30 minutos a 2 horas)
+• Posponga la suspensión de un sitio completo
+• Pausa global - detiene la suspensión automática de TODAS las pestañas durante 30 minutos, 1 hora, 2 horas o hasta que usted la reanude
+• No suspende pestañas que reproducen audio o video
+• No suspende pestañas con formularios sin guardar
+• Opción para proteger las pestañas fijadas
 
-📊 Estadísticas y monitoreo
-• Visualización en vivo del uso de RAM en la ventana emergente
-• Seguimiento del total de pestañas suspendidas
-• Seguimiento del total de memoria ahorrada
-• Indicador visual (💤) en los títulos de pestañas suspendidas
-• Anillo en el favicon que marca las pestañas suspendidas de un vistazo
+📊 Estadísticas
+• Uso de RAM en tiempo real en la ventana emergente
+• Total de pestañas suspendidas
+• Total de memoria ahorrada
+• Icono 💤 en el título de las pestañas suspendidas
+• Un anillo alrededor del icono del sitio permite reconocer las pestañas suspendidas de un vistazo
 
-🔧 Funciones adicionales
-• Soporte para grupos de pestañas - suspender grupos completos
-• Restauración de posición en YouTube - reanudar donde lo dejó
-• Restauración de posición de desplazamiento al recargar pestañas
-• Notificaciones de suspensión automática
-• Cerrar pestañas duplicadas - deduplicación con un clic en la ventana emergente
-• Búsqueda de pestañas - filtro en vivo por título o URL
-• Información sobre uso de memoria - pase el cursor para ver el desglose de memoria por pestaña
-• Aviso de suspensión - advertencia suave de 3 segundos antes de la suspensión automática
-• Modo de panel lateral - abra la interfaz en la barra lateral persistente del navegador en lugar de la ventana emergente (permanece visible al cambiar de pestañas)
-• Importar/exportar configuración - haga copia de seguridad y restaure listas blancas, listas negras y sesiones en JSON al portapapeles
-• Asistente de configuración interactivo - incorporación guiada de 6 pasos al instalar (vuelva a ejecutarlo en cualquier momento desde Opciones)
-• Informe de errores anónimo opcional (opt-in) - nos ayuda a corregir errores mientras protege su privacidad
-• Soporte multilingüe
-• Apertura automática del registro de cambios - vea las novedades en las actualizaciones (solo versiones menores/mayores)
+🔧 Y además
+• Grupos de pestañas - suspenda un grupo entero
+• Los videos de YouTube continúan donde los dejó
+• Al recargarse, la pestaña vuelve al punto de la página donde estaba
+• Notificaciones cuando se suspenden pestañas automáticamente
+• Cierre las pestañas duplicadas con un solo clic
+• Busque pestañas por título o URL, con resultados mientras escribe
+• Pase el cursor sobre una pestaña para ver cuánta memoria usa aproximadamente
+• Aviso discreto 3 segundos antes de la suspensión automática
+• Panel lateral - abra TabRest junto a la página; sigue visible al cambiar de pestaña
+• Importar y exportar la configuración - guarde y restaure la lista blanca, la lista negra y las sesiones en formato JSON mediante el portapapeles
+• Asistente de configuración en 6 pasos al instalar (puede repetirlo cuando quiera desde Opciones)
+• Informes de errores anónimos y opcionales - nos ayudan a corregir fallos sin comprometer su privacidad
+• Disponible en varios idiomas
+• Muestra las novedades automáticamente tras las actualizaciones importantes
 
 💡 CÓMO FUNCIONA:
-TabRest usa la API nativa tabs.discard() de Chrome. Las pestañas suspendidas:
-• Permanecen visibles en la barra de pestañas
-• Conservan la posición de desplazamiento y los datos de formulario
-• Se recargan al instante al hacer clic
-• Liberan memoria mientras están inactivas
+TabRest usa la función tabs.discard() incluida en Chrome. Las pestañas suspendidas:
+• Siguen visibles en la barra de pestañas
+• Conservan la posición en la página y los datos de los formularios
+• Se recargan al instante cuando hace clic en ellas
+• No ocupan memoria mientras no las usa
 
 🔒 PRIVACIDAD:
-• Sin recopilación de datos de forma predeterminada
-• Informe de errores anónimo opcional (desactivado de forma predeterminada, totalmente transparente)
-• Cuando está habilitado: errores anonimizados, PII (URLs, emails, IPs) redactado, máximo 100 reportes automáticos/día, deduplicación + muestreo para reducir ruido
+• De forma predeterminada no se recopila ningún dato
+• Los informes de errores anónimos son opcionales, están desactivados de forma predeterminada y son totalmente transparentes
+• Si los activa, las URL, los correos y las direcciones IP se eliminan antes del envío. Se envían como máximo 100 informes automáticos al día y se descarta parte de los errores repetidos
 • La configuración se guarda en su navegador y solo se sincroniza entre sus dispositivos si usa Chrome Sync
 • La ventana emergente puede mostrar un enlace a otro proyecto del autor. Si lo cierra una vez, no vuelve a aparecer
 • Código abierto: https://github.com/lamngockhuong/tabrest
 
 🌐 SITIO WEB: https://tabrest.ohnice.app
 
-Hecho con ❤️ para los coleccionistas de pestañas de todo el mundo.
+Hecho con ❤️ para quienes siempre tienen demasiadas pestañas abiertas.
 ```
 
 ## Data Usage / Uso de datos
