@@ -1,6 +1,9 @@
 ---
 // Footer with CTA and links
 import { useTranslations, getLocalizedPath, type Locale } from '../i18n';
+import { CHROME_STORE_URL, GITHUB_URL } from '../links';
+import Icon from './Icon.astro';
+import Pillow from './landing/Pillow.astro';
 
 interface Props {
   locale?: Locale;
@@ -11,44 +14,38 @@ const t = useTranslations(locale);
 const homeLink = getLocalizedPath('/', locale);
 ---
 
-<footer class="bg-card-light dark:bg-card-dark border-t border-border-light dark:border-border-dark">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- CTA Section -->
-    <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold text-primary dark:text-primary-light mb-4">
-        {t.footer.cta.title}
-      </h2>
-      <p class="text-text-muted dark:text-text-muted-dark mb-6">
-        {t.footer.cta.subtitle}
-      </p>
-      <a
-        href="https://chromewebstore.google.com/detail/tabrest-rest-your-tabs-fr/agajndkecodedlklmpnjgikglkpeopib"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-block px-8 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg font-semibold transition-colors"
-      >
-        {t.footer.cta.button}
-      </a>
-    </div>
+<section class="shell">
+  <div class="night">
+    <div class="night-stars" aria-hidden="true"></div>
+    <Pillow class="night-pillow" />
+    <h2>{t.footer.cta.title}</h2>
+    <p>{t.footer.cta.subtitle}</p>
+    <a class="btn night-btn" href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer">
+      {t.footer.cta.button}<Icon name="arrowRight" size={18} class="btn-arrow" />
+    </a>
+  </div>
+</section>
 
+<footer>
+  <div class="shell pb-10">
     <!-- Footer Links -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 mb-10">
       <!-- Product -->
       <div>
-        <h3 class="font-semibold text-primary dark:text-primary-light mb-3">{t.footer.sections.product}</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold mb-2">{t.footer.sections.product}</h3>
+        <ul>
           <li>
-            <a href={`${homeLink}#features`} class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
+            <a href={`${homeLink}#features`} class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
               {t.footer.links.features}
             </a>
           </li>
           <li>
-            <a href={`${homeLink}#how-it-works`} class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
+            <a href={`${homeLink}#how-it-works`} class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
               {t.footer.links.howItWorks}
             </a>
           </li>
           <li>
-            <a href={`${homeLink}#faq`} class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
+            <a href={`${homeLink}#faq`} class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors">
               {t.footer.links.faq}
             </a>
           </li>
@@ -57,34 +54,34 @@ const homeLink = getLocalizedPath('/', locale);
 
       <!-- Resources -->
       <div>
-        <h3 class="font-semibold text-primary dark:text-primary-light mb-3">{t.footer.sections.resources}</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold mb-2">{t.footer.sections.resources}</h3>
+        <ul>
           <li>
             <a
-              href="https://github.com/lamngockhuong/tabrest"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+              class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
             >
               {t.footer.links.github}
             </a>
           </li>
           <li>
             <a
-              href="https://github.com/lamngockhuong/tabrest/issues"
+              href={`${GITHUB_URL}/issues`}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+              class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
             >
               {t.footer.links.reportIssue}
             </a>
           </li>
           <li>
             <a
-              href="https://chromewebstore.google.com/detail/tabrest-rest-your-tabs-fr/agajndkecodedlklmpnjgikglkpeopib"
+              href={CHROME_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+              class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
             >
               {t.footer.links.chromeStore}
             </a>
@@ -92,7 +89,7 @@ const homeLink = getLocalizedPath('/', locale);
           <li>
             <a
               href="/changelog"
-              class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+              class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
             >
               Changelog
             </a>
@@ -102,14 +99,14 @@ const homeLink = getLocalizedPath('/', locale);
 
       <!-- Legal -->
       <div>
-        <h3 class="font-semibold text-primary dark:text-primary-light mb-3">{t.footer.sections.legal}</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold mb-2">{t.footer.sections.legal}</h3>
+        <ul>
           <li>
             <a
-              href="https://github.com/lamngockhuong/tabrest/blob/main/LICENSE"
+              href={`${GITHUB_URL}/blob/main/LICENSE`}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+              class="inline-block py-2 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
             >
               {t.footer.links.license}
             </a>
@@ -135,3 +132,77 @@ const homeLink = getLocalizedPath('/', locale);
     </div>
   </div>
 </footer>
+
+<style>
+  /* Always night here, in both themes */
+  .night {
+    --pillow-z: #c0b6ff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem);
+    padding: clamp(4.5rem, 9vw, 7rem) 1.5rem clamp(3.5rem, 7vw, 5rem);
+    border-radius: 1.5rem;
+    background: radial-gradient(40rem 24rem at 50% 0%, #4a37a8, transparent 75%), #1d1440;
+    color: #ede8fa;
+    text-align: center;
+  }
+
+  .night > * {
+    position: relative;
+  }
+
+  .night-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 24%, #d9d0ff, transparent),
+      radial-gradient(1px 1px at 21% 62%, #d9d0ff, transparent),
+      radial-gradient(2px 2px at 29% 18%, #d9d0ff, transparent),
+      radial-gradient(1px 1px at 71% 14%, #d9d0ff, transparent),
+      radial-gradient(1.5px 1.5px at 82% 58%, #d9d0ff, transparent),
+      radial-gradient(2px 2px at 92% 28%, #d9d0ff, transparent),
+      radial-gradient(1px 1px at 14% 86%, #d9d0ff, transparent),
+      radial-gradient(1.5px 1.5px at 88% 84%, #d9d0ff, transparent);
+    animation: night-twinkle 5s ease-in-out infinite;
+  }
+
+  @keyframes night-twinkle {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .night :global(.night-pillow) {
+    width: 8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .night h2 {
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .night p {
+    margin-block: 0.75rem 2rem;
+    font-size: 1.125rem;
+    color: #c8bfe6;
+  }
+
+  .night-btn {
+    background: #ede8fa;
+    color: #1d1440;
+  }
+
+  .night-btn:hover {
+    background: #ffffff;
+  }
+
+  .night-btn:focus-visible {
+    outline-color: #c0b6ff;
+  }
+</style>

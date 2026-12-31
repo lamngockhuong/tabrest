@@ -1,0 +1,480 @@
+---
+// Five lead features with small live illustrations, then the rest as a compact list
+import { useTranslations, type Locale } from '../../i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const LEAD_ICONS = ['clock', 'database', 'shield', 'keyboard', 'scroll'];
+const lead = LEAD_ICONS.map((icon) => t.features.items.find((item) => item.icon === icon)!);
+const rest = t.features.items.filter((item) => !LEAD_ICONS.includes(item.icon));
+---
+
+<div class="bento" data-reveal="stagger">
+  {lead.map((feature) => (
+    <article class:list={['tile', `tile-${feature.icon}`]} data-glow>
+      <div class="art" aria-hidden="true">
+        {feature.icon === 'clock' && (
+          <div class="timer">
+            <div class="timer-track"><span></span></div>
+            <div class="timer-knob"><Icon name="moon" size={18} /></div>
+            <div class="timer-marks"><b>5m</b><b>30m</b><b>1h</b><b>2h</b><b>4h</b></div>
+          </div>
+        )}
+        {feature.icon === 'database' && (
+          <div class="gauge">
+            <div class="gauge-bar"><span></span></div>
+            <div class="gauge-mark"><b>90%</b></div>
+          </div>
+        )}
+        {feature.icon === 'shield' && (
+          <div class="sites">
+            {['youtube.com', 'meet.google.com', 'localhost'].map((site) => (
+              <span class="site"><Icon name="shield" size={14} />{site}</span>
+            ))}
+          </div>
+        )}
+        {feature.icon === 'keyboard' && (
+          <div class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>U</kbd></div>
+        )}
+        {feature.icon === 'scroll' && (
+          <div class="reader">
+            <div class="reader-page">{Array.from({ length: 9 }, () => <i></i>)}</div>
+            <span class="reader-bar"></span>
+          </div>
+        )}
+      </div>
+      <h3>{feature.title}</h3>
+      <p>{feature.description}</p>
+    </article>
+  ))}
+</div>
+
+<h3 class="more-title">{t.features.moreTitle}</h3>
+<ul class="more" data-reveal="stagger">
+  {rest.map((feature) => (
+    <li>
+      <span class="more-icon"><Icon name={feature.icon} size={20} /></span>
+      <div>
+        <h4>{feature.title}</h4>
+        <p>{feature.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    grid-column: span 2;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    outline: 1px solid var(--line);
+    transition: outline-color 250ms var(--ease-out);
+  }
+
+  .tile:hover {
+    outline-color: var(--brand);
+  }
+
+  /* Soft light that follows the pointer; --x and --y are set in LandingPage.astro */
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 0%), var(--glow), transparent 70%);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .tile:hover::before {
+    opacity: 1;
+  }
+
+  .tile > * {
+    position: relative;
+  }
+
+  .tile-clock {
+    grid-column: span 4;
+  }
+
+  .tile h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .tile p {
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+
+  .art {
+    display: grid;
+    align-items: center;
+    grid-template-rows: minmax(0, 1fr);
+    height: 9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Timer: the knob glides to 30 minutes, the default */
+  .timer {
+    position: relative;
+    padding-inline: 1.25rem;
+  }
+
+  .timer-track {
+    overflow: hidden;
+    height: 0.625rem;
+    border-radius: 1rem;
+    background: var(--surface-2);
+  }
+
+  .timer-track span {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    transform: scaleX(0.25);
+    transform-origin: 0 50%;
+  }
+
+  .timer-knob {
+    position: absolute;
+    top: -1.0625rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    color: var(--on-brand);
+    transform: translateX(25%);
+  }
+
+  .timer-knob :global(svg) {
+    box-sizing: content-box;
+    padding: 0.8125rem;
+    border-radius: 50%;
+    background: var(--brand);
+    transform: translateX(-50%);
+  }
+
+  .timer-marks {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.75rem -1.25rem 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-marks b {
+    width: 2.5rem;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .timer-marks b:nth-child(2) {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .is-seen .timer-track span {
+    animation: timer-fill 2.4s var(--ease-out) both 300ms;
+  }
+
+  .is-seen .timer-knob {
+    animation: timer-knob 2.4s var(--ease-out) both 300ms;
+  }
+
+  @keyframes timer-fill {
+    0% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes timer-knob {
+    0% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Memory gauge: climbs to the threshold, then unloading brings it back down */
+  .gauge {
+    position: relative;
+    padding-top: 1.5rem;
+  }
+
+  .gauge-bar {
+    overflow: hidden;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+  }
+
+  .gauge-bar span {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    transform: scaleX(0.45);
+    transform-origin: 0 50%;
+    animation: gauge 6s ease-in-out infinite;
+  }
+
+  .gauge-mark {
+    position: absolute;
+    top: 0;
+    bottom: -0.5rem;
+    left: 90%;
+    border-left: 2px dashed var(--ink-2);
+  }
+
+  .gauge-mark b {
+    position: absolute;
+    top: -0.25rem;
+    right: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  @keyframes gauge {
+    0%,
+    100% {
+      transform: scaleX(0.45);
+    }
+    55%,
+    62% {
+      transform: scaleX(0.9);
+    }
+    78% {
+      transform: scaleX(0.45);
+    }
+  }
+
+  /* Protected sites */
+  .sites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 2rem;
+    background: var(--lamp-soft);
+    color: var(--lamp-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .tile:hover .site {
+    transform: translateY(-3px);
+  }
+
+  .tile:hover .site:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .tile:hover .site:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
+  /* Key caps press down one after another */
+  .keys {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  kbd {
+    display: grid;
+    place-items: center;
+    min-width: 3.25rem;
+    height: 3.25rem;
+    padding-inline: 0.9rem;
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+    box-shadow: 0 5px 0 var(--line);
+    font: 650 1rem var(--font-sans);
+    animation: press 4s var(--ease-out) infinite;
+  }
+
+  kbd:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  kbd:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  @keyframes press {
+    0%,
+    8%,
+    30%,
+    100% {
+      transform: none;
+      box-shadow: 0 5px 0 var(--line);
+    }
+    12%,
+    24% {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+  }
+
+  /* Page scrolls to the saved position */
+  .reader {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    padding: 0.9rem 1.5rem 0 0.9rem;
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+  }
+
+  .reader-page {
+    display: grid;
+    gap: 0.7rem;
+    transform: translateY(-4.5rem);
+    animation: reader 6s var(--ease-out) infinite;
+  }
+
+  .reader-page i {
+    height: 0.6rem;
+    border-radius: 1rem;
+    background: var(--line);
+  }
+
+  .reader-page i:nth-child(3n) {
+    width: 65%;
+  }
+
+  .reader-page i:nth-child(7) {
+    background: var(--brand);
+  }
+
+  .reader-bar {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.5rem;
+    width: 0.3rem;
+    height: 2.5rem;
+    border-radius: 1rem;
+    background: var(--brand);
+    transform: translateY(4rem);
+    animation: reader-bar 6s var(--ease-out) infinite;
+  }
+
+  @keyframes reader {
+    0%,
+    15% {
+      transform: none;
+    }
+    45%,
+    95% {
+      transform: translateY(-4.5rem);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes reader-bar {
+    0%,
+    15% {
+      transform: none;
+    }
+    45%,
+    95% {
+      transform: translateY(4rem);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  .more-title {
+    margin: 4rem 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .more li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .more-icon {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--brand);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .more li:hover .more-icon {
+    transform: rotate(-8deg) scale(1.2);
+  }
+
+  .more h4 {
+    margin-bottom: 0.25rem;
+    font-weight: 650;
+  }
+
+  .more p {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 60rem) {
+    .tile,
+    .tile-clock {
+      grid-column: span 3;
+    }
+
+    .tile-clock {
+      grid-column: 1 / -1;
+    }
+
+    .more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .tile {
+      grid-column: 1 / -1;
+    }
+
+    .art {
+      height: 7.5rem;
+    }
+
+    .more {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

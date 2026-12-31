@@ -13,7 +13,7 @@ const otherLocales = getOtherLocales(currentLocale);
 
 <details class="lang-switcher relative">
   <summary
-    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-light dark:border-border-dark hover:bg-card-light dark:hover:bg-card-dark transition-colors text-sm font-medium text-text-muted dark:text-text-muted-dark cursor-pointer list-none select-none"
+    class="flex items-center gap-1.5 px-3 h-11 rounded-lg border border-border-light dark:border-border-dark hover:bg-card-light dark:hover:bg-card-dark transition-colors text-sm font-medium text-text-muted dark:text-text-muted-dark cursor-pointer list-none select-none"
     aria-label="Change language"
   >
     <span class="text-base">{localeFlags[currentLocale]}</span>
@@ -30,7 +30,7 @@ const otherLocales = getOtherLocales(currentLocale);
       <li>
         <a
           href={getLocalizedPath(currentPath, locale)}
-          class="flex items-center gap-2 px-3 py-2 text-sm text-text-muted dark:text-text-muted-dark hover:bg-card-light dark:hover:bg-card-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+          class="flex items-center gap-2 px-3 py-3 text-sm text-text-muted dark:text-text-muted-dark hover:bg-card-light dark:hover:bg-card-dark hover:text-primary dark:hover:text-primary-light transition-colors"
           hreflang={bcp47[locale]}
         >
           <span class="text-base">{localeFlags[locale]}</span>

@@ -49,6 +49,19 @@ export const translations = {
       cta: "Install Free",
       subtext: 'Chrome • Edge • Brave • Opera • Vivaldi',
     },
+    demo: {
+      label: 'Interactive demo: tabs going to sleep',
+      tabs: ['Inbox', 'Quarterly report', 'Music', 'News', 'Video', 'Trip plans'],
+      sleeping: 'Sleeping',
+      memory: 'Memory in use',
+      active: 'active',
+      audio: 'audio',
+      awake: 'awake',
+      asleep: 'asleep',
+      unloadOthers: 'Unload Others',
+      replay: 'Replay',
+      note: 'Try it: click a tab to wake it up. Figures are examples.',
+    },
     problem: {
       title: 'The Tab Problem',
       before: 'Before TabRest',
@@ -70,16 +83,17 @@ export const translations = {
     features: {
       title: 'Powerful Features',
       subtitle: 'Everything you need to manage tabs efficiently',
+      moreTitle: 'And the details that matter',
       items: [
         {
           icon: 'clock',
           title: 'Auto-Unload Timer',
-          description: 'Automatically unload tabs after a customizable period of inactivity (10 min to 4 hours)',
+          description: 'Automatically unload tabs after a period of inactivity you choose, from 5 minutes to 4 hours',
         },
         {
           icon: 'database',
           title: 'Memory Threshold',
-          description: 'Trigger unloading when system memory usage reaches your specified threshold (60-90%)',
+          description: 'Start unloading when system memory usage reaches the threshold you set, from 60% to 95%',
         },
         {
           icon: 'rocket',
@@ -259,6 +273,19 @@ export const translations = {
       cta: 'Cài đặt miễn phí',
       subtext: 'Chrome • Edge • Brave • Opera • Vivaldi',
     },
+    demo: {
+      label: 'Bản mô phỏng: các tab lần lượt đi ngủ',
+      tabs: ['Hộp thư', 'Báo cáo quý', 'Nhạc', 'Tin tức', 'Video', 'Kế hoạch du lịch'],
+      sleeping: 'Đang ngủ',
+      memory: 'Bộ nhớ đang dùng',
+      active: 'đang xem',
+      audio: 'âm thanh',
+      awake: 'đang thức',
+      asleep: 'đang ngủ',
+      unloadOthers: 'Giải phóng các tab khác',
+      replay: 'Chạy lại',
+      note: 'Bấm thử vào một tab để đánh thức. Số liệu chỉ để minh họa.',
+    },
     problem: {
       title: 'Nỗi khổ vì quá nhiều tab',
       before: 'Trước khi dùng TabRest',
@@ -280,16 +307,17 @@ export const translations = {
     features: {
       title: 'Tính năng mạnh mẽ',
       subtitle: 'Mọi thứ bạn cần để quản lý tab hiệu quả',
+      moreTitle: 'Và nhiều tính năng hữu ích khác',
       items: [
         {
           icon: 'clock',
           title: 'Hẹn giờ giải phóng tab',
-          description: 'Tự động giải phóng tab sau khoảng thời gian không hoạt động do bạn chọn (10 phút đến 4 giờ)',
+          description: 'Tự động giải phóng tab khi bạn không dùng đến trong một khoảng thời gian, từ 5 phút đến 4 giờ tùy bạn chọn',
         },
         {
           icon: 'database',
           title: 'Ngưỡng bộ nhớ',
-          description: 'Bắt đầu giải phóng tab khi mức dùng bộ nhớ hệ thống chạm ngưỡng bạn đặt (60-90%)',
+          description: 'Bắt đầu giải phóng tab khi bộ nhớ máy dùng đến ngưỡng bạn đặt, từ 60% đến 95%',
         },
         {
           icon: 'rocket',
@@ -469,6 +497,19 @@ export const translations = {
       cta: '無料でインストール',
       subtext: 'Chrome • Edge • Brave • Opera • Vivaldi',
     },
+    demo: {
+      label: 'インタラクティブデモ：タブがスリープする様子',
+      tabs: ['受信トレイ', '四半期レポート', '音楽', 'ニュース', '動画', '旅行プラン'],
+      sleeping: 'スリープ中',
+      memory: '使用中のメモリ',
+      active: '表示中',
+      audio: '音声',
+      awake: '動作中',
+      asleep: 'スリープ中',
+      unloadOthers: '他のタブをアンロード',
+      replay: 'もう一度見る',
+      note: 'タブをクリックすると目を覚まします。数値は一例です。',
+    },
     problem: {
       title: 'タブの問題',
       before: 'TabRest導入前',
@@ -490,16 +531,17 @@ export const translations = {
     features: {
       title: 'パワフルな機能',
       subtitle: 'タブを効率的に管理するために必要なすべて',
+      moreTitle: 'そのほかの便利な機能',
       items: [
         {
           icon: 'clock',
           title: '自動アンロードタイマー',
-          description: 'カスタマイズ可能な非アクティブ時間（10分から4時間）が経過するとタブを自動的にアンロードします',
+          description: 'しばらく使っていないタブを自動的にアンロードします。時間は5分から4時間の間で選べます',
         },
         {
           icon: 'database',
           title: 'メモリしきい値',
-          description: 'システムのメモリ使用量が指定したしきい値（60〜90%）に達するとアンロードを開始します',
+          description: 'システムのメモリ使用率が、設定したしきい値（60〜95%）に達するとアンロードを始めます',
         },
         {
           icon: 'rocket',
@@ -679,6 +721,19 @@ export const translations = {
       cta: '免费安装',
       subtext: 'Chrome • Edge • Brave • Opera • Vivaldi',
     },
+    demo: {
+      label: '互动演示：标签页逐个休眠',
+      tabs: ['收件箱', '季度报告', '音乐', '新闻', '视频', '旅行计划'],
+      sleeping: '休眠中',
+      memory: '占用内存',
+      active: '当前',
+      audio: '音频',
+      awake: '运行中',
+      asleep: '休眠',
+      unloadOthers: '释放其他标签页',
+      replay: '重新播放',
+      note: '试试看：点击标签页即可唤醒。数值仅为示例。',
+    },
     problem: {
       title: '标签页难题',
       before: '使用 TabRest 之前',
@@ -700,16 +755,17 @@ export const translations = {
     features: {
       title: '强大的功能',
       subtitle: '高效管理标签页所需的一切',
+      moreTitle: '更多实用功能',
       items: [
         {
           icon: 'clock',
           title: '自动卸载定时器',
-          description: '在可自定义的非活动时长（10 分钟到 4 小时）后自动卸载标签页',
+          description: '标签页闲置一段时间后自动卸载，时长可在 5 分钟到 4 小时之间选择',
         },
         {
           icon: 'database',
           title: '内存阈值',
-          description: '当系统内存占用达到你设定的阈值（60-90%）时触发卸载',
+          description: '系统内存占用达到你设定的阈值（60% 到 95%）时，开始卸载标签页',
         },
         {
           icon: 'rocket',
