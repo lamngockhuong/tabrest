@@ -249,6 +249,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Discarded tab title prefix shows configured glyph (default `💤`); custom glyph (max 4 chars) saves and applies after the host permission prompt.
 - [ ] Toggle prefix OFF → titles unchanged on next discard.
 - [ ] Toggle `Mark unloaded tabs with a favicon ring` ON → the favicon of an unloaded tab gets a dashed ring; OFF → no ring on next discard.
+- [ ] Wake a ringed tab of a site with no icon, whose server answers `/favicon.ico` with an HTML page → the ring is gone after about 1 s.
 - [ ] Popup header RAM percentage updates every ~5 s.
 
 ## 26. Memory Estimate Tooltip

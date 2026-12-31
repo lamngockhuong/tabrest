@@ -491,15 +491,22 @@ const FAVICON_RING_COLOR = "#5f6368";
 // the tab keeps its original icon (unlike the title, which propagates at once).
 const FAVICON_SETTLE_MS = 300;
 
+// Ends the ring icon's data URL, to tell it apart from an icon a site made
+// itself. Chrome ignores the fragment when it decodes the image.
+const FAVICON_RING_MARK = "#tabrest-ring";
+
+// How long the empty icon that clears a left-over ring stays in the page
+const FAVICON_CLEAR_MS = 500;
+
 // Draw a dashed ring on the tab's favicon to mark it as discarded. Unlike the
 // title prefix, this stays visible when many open tabs shrink each title away.
 // Chrome keeps the last favicon while the tab sleeps and the real one returns
-// on the reload that wakes it.
+// on the reload that wakes it, or clearLeftoverFaviconRing removes the ring.
 function addFaviconIndicator(tabId, ringColor) {
   return safeExecuteScript(
     tabId,
     /* v8 ignore start -- runs in the page (canvas/Image), verified via browser testing */
-    (color) => {
+    (color, mark) => {
       if (window.__tabrestFaviconApplied) return;
       const SIZE = 32;
 
@@ -538,7 +545,7 @@ function addFaviconIndicator(tabId, ringColor) {
         if (drawImg) drawImg(ctx);
         drawRing(ctx);
         try {
-          apply(c.toDataURL("image/png"));
+          apply(c.toDataURL("image/png") + mark);
           return true;
         } catch {
           return false; // tainted canvas
@@ -569,7 +576,46 @@ function addFaviconIndicator(tabId, ringColor) {
       });
     },
     /* v8 ignore stop */
-    [ringColor],
+    [ringColor, FAVICON_RING_MARK],
+  );
+}
+
+/**
+ * Remove the ring from a tab that is awake again but got no icon of its own.
+ * For a page without an icon link Chrome asks for /favicon.ico, and it drops the
+ * old icon only when the answer is 404. Any other failure (an error status, or a
+ * page sent instead of an image) counts as temporary, so the ring would stay,
+ * also after later reloads. An empty data: icon has no status at all, which
+ * makes Chrome drop the ring too.
+ * @param {chrome.tabs.Tab} tab - a tab that finished loading
+ */
+export async function clearLeftoverFaviconRing(tab) {
+  if (tab.discarded || !tab.favIconUrl?.endsWith(FAVICON_RING_MARK)) return;
+  await safeExecuteScript(
+    tab.id,
+    (clearMs) => {
+      const hasIconLink = () => document.querySelector('link[rel~="icon"]');
+      if (hasIconLink()) return;
+      return new Promise((resolve) => {
+        const siteIcon = new Image();
+        siteIcon.onload = resolve; // only slow: Chrome shows it by itself
+        siteIcon.onerror = () => {
+          const head = document.head || document.documentElement;
+          if (!head || hasIconLink()) return resolve();
+          const link = document.createElement("link");
+          link.rel = "icon";
+          link.href = "data:,";
+          head.appendChild(link);
+          setTimeout(() => {
+            // The site may have reused the link for an icon of its own
+            if (link.getAttribute("href") === "data:,") link.remove();
+            resolve();
+          }, clearMs);
+        };
+        siteIcon.src = `${location.origin}/favicon.ico`;
+      });
+    },
+    [FAVICON_CLEAR_MS],
   );
 }
 
