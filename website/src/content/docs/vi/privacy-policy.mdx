@@ -48,7 +48,7 @@ TabRest chỉ lưu những dữ liệu sau **trên thiết bị của bạn**:
 | Danh sách cho phép | `chrome.storage.sync` | Các tên miền được bảo vệ | Có\* |
 | Hoạt động của tab | `chrome.storage.local` | Thời điểm hoạt động gần nhất của từng tab (dùng cho LRU) | Không |
 | Thống kê | `chrome.storage.local` | Số tab đã giải phóng, lượng bộ nhớ đã tiết kiệm | Không |
-| Thông tin đã đóng | `chrome.storage.local` | Bạn đã trả lời lời mời đánh giá hay đóng thẻ giới thiệu dự án chưa, và khi nào có thể hiện thông tin tiếp theo | Không |
+| Thông tin đã đóng | `chrome.storage.local` | Bạn đã đồng ý đánh giá chưa, số lần bạn đóng hoặc từ chối lời mời đánh giá, bạn đã đóng thẻ giới thiệu dự án chưa, và khi nào có thể hiện thông tin tiếp theo | Không |
 
 \*Được đồng bộ qua Chrome Sync nếu bạn đã bật tính năng này trong cài đặt trình duyệt. Chúng tôi không kiểm soát hay truy cập dữ liệu đồng bộ đó.
 
@@ -169,7 +169,7 @@ TabRest chỉ yêu cầu quyền truy cập máy chủ **tùy chọn** khi bạn
 
 ## Liên kết đến các dự án khác của tác giả
 
-Cửa sổ bật lên và bảng bên có thể hiện một thẻ dẫn đến một dự án khác của tác giả, được chọn ngẫu nhiên. TabRest không thêm gì vào các trang bạn truy cập.
+Cửa sổ bật lên và bảng bên có thể hiện một thẻ dẫn đến một dự án khác của tác giả, được chọn ngẫu nhiên. Thẻ này không bao giờ được chèn vào các trang bạn truy cập.
 
 - Danh sách dự án có sẵn trong tiện ích, nên việc hiện thẻ không tạo yêu cầu mạng nào.
 - Việc chọn dự án không dựa trên các tab hay lịch sử duyệt web của bạn. TabRest không ghi lại lượt xem hay lượt nhấp.

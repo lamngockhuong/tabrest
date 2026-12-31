@@ -48,7 +48,7 @@ TabRest stores the following data **only on your device**:
 | Whitelist    | `chrome.storage.sync`  | Protected domains                         | Yes\*   |
 | Tab activity | `chrome.storage.local` | Last activity time per tab (for LRU)      | No      |
 | Statistics   | `chrome.storage.local` | Tabs unloaded count, memory saved         | No      |
-| Closed messages | `chrome.storage.local` | Whether you answered the review prompt or closed the project card, and when the next message may appear | No |
+| Closed messages | `chrome.storage.local` | Whether you accepted the review prompt, how many times you dismissed it or answered "Not really", whether you closed the project card, and when the next message may appear | No |
 
 \*Synced via Chrome Sync if you've enabled Chrome sync in your browser settings. We do not control or access this sync data.
 
@@ -169,7 +169,7 @@ TabRest requests **optional** host permissions only when you enable certain feat
 
 ## Links to the Author's Other Projects
 
-The popup and side panel may show a card that links to one of the author's other projects, picked at random. Nothing is added to the pages you visit.
+The popup and side panel may show a card that links to one of the author's other projects, picked at random. The card is never added to the pages you visit.
 
 - The list is bundled with the extension, so showing the card makes no network request.
 - The choice is not based on your tabs or browsing, and TabRest does not record views or clicks.

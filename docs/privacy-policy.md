@@ -14,7 +14,7 @@ All data is stored locally on your device using Chrome's storage API:
 - **Tab activity timestamps** (local storage only) - Used to track inactive tabs
 - **Usage statistics** (local storage only) - Tabs unloaded count and estimated memory saved
 - **YouTube timestamps** (local storage only) - Video playback positions, auto-deleted after 7 days
-- **Closed messages** (local storage only) - Whether you answered the review prompt or closed the project card, and when the next message may appear
+- **Closed messages** (local storage only) - Whether you accepted the review prompt, how many times you dismissed it or answered "Not really", whether you closed the project card, and when the next message may appear
 
 ## Error Reporting (v0.1.0+)
 
@@ -86,7 +86,7 @@ This extension sends data to only one third party: Sentry, when you opt in to [e
 
 ## Links to the Author's Other Projects
 
-The popup and side panel may show a card that links to one of the author's other projects, picked at random. Nothing is added to the pages you visit.
+The popup and side panel may show a card that links to one of the author's other projects, picked at random. The card is never added to the pages you visit.
 
 - The list is bundled with the extension, so showing the card makes no network request
 - The choice is not based on your tabs or browsing, and TabRest does not record views or clicks
