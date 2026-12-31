@@ -267,7 +267,11 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] "RAM saved" estimate increases.
 - [ ] "Member since" reflects install date.
 - [ ] "Reset stats" zeroes counters and confirms via toast.
-- [ ] Clear `reviewPromptCompleted` and `reviewPromptDismissCount` from `chrome.storage.local` first. Review prompt appears in the popup after 10 unloaded tabs in total, and stops after two dismissals or after "Leave a review".
+- [ ] Clear `reviewPromptCompleted`, `reviewPromptDismissCount`, `promoDismissed` and `infoSlotRestUntil` from `chrome.storage.local` first. With fewer than 10 unloaded tabs in total, the slot pinned to the bottom of the popup shows only the card for one of the author's projects.
+- [ ] After 10 unloaded tabs in total, reopening the popup shows either the review prompt or the project card, about half of the time each. The Unload buttons stay in the same place.
+- [ ] Closing either one empties the slot for 7 days (`infoSlotRestUntil`). Set that value to 0 to skip the wait.
+- [ ] A closed project card does not come back, also not after "Reset to Defaults". The review prompt stops after two dismissals or after "Leave a review".
+- [ ] While the form permission banner is pending, the slot stays empty.
 
 ## 29. Sessions
 

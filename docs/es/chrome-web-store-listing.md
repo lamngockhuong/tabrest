@@ -100,6 +100,7 @@ TabRest usa la API nativa tabs.discard() de Chrome. Las pestañas suspendidas:
 • Informe de errores anónimo opcional (desactivado de forma predeterminada, totalmente transparente)
 • Cuando está habilitado: errores anonimizados, PII (URLs, emails, IPs) redactado, máximo 100 reportes automáticos/día, deduplicación + muestreo para reducir ruido
 • Toda la configuración almacenada localmente en su dispositivo
+• La ventana emergente puede mostrar un enlace a otro proyecto del autor. Si lo cierra una vez, no vuelve a aparecer
 • Código abierto: https://github.com/lamngockhuong/tabrest
 
 🌐 SITIO WEB: https://tabrest.ohnice.app

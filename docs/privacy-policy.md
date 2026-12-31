@@ -1,6 +1,6 @@
 # Privacy Policy for TabRest
 
-Last updated: 2026-10-08
+Last updated: 2026-12-31
 
 ## Data Collection
 
@@ -14,6 +14,7 @@ All data is stored locally on your device using Chrome's storage API:
 - **Tab activity timestamps** (local storage only) - Used to track inactive tabs
 - **Usage statistics** (local storage only) - Tabs unloaded count and estimated memory saved
 - **YouTube timestamps** (local storage only) - Video playback positions, auto-deleted after 7 days
+- **Closed messages** (local storage only) - Whether you answered the review prompt or closed the project card, and when the next message may appear
 
 ## Error Reporting (v0.1.0+)
 
@@ -82,6 +83,15 @@ Sentry is GDPR-compliant and stores data in the US. For details, visit: <https:/
 ## Third Parties
 
 This extension sends data to only one third party: Sentry, when you opt in to [error reporting](#error-reporting-v010). The popup and side panel show tab and saved-session favicons from Chrome's own favicon cache, not from the sites. All other functionality runs entirely within your browser.
+
+## Links to the Author's Other Projects
+
+The popup and side panel may show a card that links to one of the author's other projects, picked at random. Nothing is added to the pages you visit.
+
+- The list is bundled with the extension, so showing the card makes no network request
+- The choice is not based on your tabs or browsing, and TabRest does not record views or clicks
+- The link carries a fixed `ref=tabrest` tag, the same for every user. If you click it, that project's website opens in a new tab and may use its own analytics
+- Close the card with the × button and it will not be shown again on that device
 
 ## Data Retention
 

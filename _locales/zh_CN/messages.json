@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "作者的其他项目"
+  },
+  "promoDismiss": {
+    "message": "不再显示"
+  },
+  "promoGithubFlexDesc": {
+    "message": "为 GitHub 页面增添实用功能"
+  },
+  "promoTermoteDesc": {
+    "message": "用手机或其他电脑远程操作命令行工具"
+  },
+  "promoSpecpinDesc": {
+    "message": "将业务规格直接钉在运行中的网页界面上"
   }
 }

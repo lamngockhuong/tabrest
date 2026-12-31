@@ -37,22 +37,6 @@
       </div>
     </div>
 
-    <!-- Review Prompt -->
-    <div class="review-prompt" id="review-prompt" style="display: none;">
-      <span class="review-prompt-text" data-i18n="enjoyingTabRest">Enjoying TabRest?</span>
-      <div class="review-prompt-actions">
-        <button class="review-btn review-yes" id="review-yes" data-i18n-title="leaveReview" title="Leave a review">
-          <span data-icon="check"></span> <span data-i18n="yes">Yes!</span>
-        </button>
-        <button class="review-btn review-no" id="review-no" data-i18n-title="reportIssue" title="Report issue">
-          <span data-icon="messageCircle"></span> <span data-i18n="notReally">Not really</span>
-        </button>
-      </div>
-      <button class="icon-btn review-dismiss" id="review-dismiss" data-i18n-title="dismiss" title="Dismiss">
-        <span data-icon="x"></span>
-      </button>
-    </div>
-
     <!-- Stats Strip -->
     <div class="stats-strip">
       <div class="strip-stat">
@@ -317,6 +301,36 @@
         <span data-icon="bug"></span>
       </button>
     </footer>
+
+    <!-- One item per open, chosen by info-slot.js -->
+    <aside class="info-slot" id="info-slot" hidden>
+      <div class="review-prompt" id="review-prompt" hidden>
+        <span class="review-prompt-text" data-i18n="enjoyingTabRest">Enjoying TabRest?</span>
+        <div class="review-prompt-actions">
+          <button class="review-btn review-yes" id="review-yes" data-i18n-title="leaveReview" title="Leave a review">
+            <span data-icon="check"></span> <span data-i18n="yes">Yes!</span>
+          </button>
+          <button class="review-btn review-no" id="review-no" data-i18n-title="reportIssue" title="Report issue">
+            <span data-icon="messageCircle"></span> <span data-i18n="notReally">Not really</span>
+          </button>
+        </div>
+        <button class="icon-btn info-dismiss" id="review-dismiss" data-i18n-title="dismiss" title="Dismiss">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="promo" id="promo" hidden>
+        <div class="promo-body">
+          <span class="promo-label" data-i18n="promoLabel">More from the author</span>
+          <a class="promo-link" id="promo-link" target="_blank" rel="noopener noreferrer">
+            <span class="promo-name" id="promo-name"></span>
+            <span id="promo-desc"></span>
+          </a>
+        </div>
+        <button class="icon-btn info-dismiss" id="promo-dismiss" data-i18n-title="promoDismiss" title="Don't show again">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+    </aside>
   </div>
 
   <!-- Bug Report Modal -->

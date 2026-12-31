@@ -262,7 +262,11 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
-- [ ] Xóa `reviewPromptCompleted` và `reviewPromptDismissCount` khỏi `chrome.storage.local` trước. Lời mời đánh giá hiện trong cửa sổ sau khi đã giải phóng tổng cộng 10 tab, và không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
+- [ ] Xóa `reviewPromptCompleted`, `reviewPromptDismissCount`, `promoDismissed` và `infoSlotRestUntil` khỏi `chrome.storage.local` trước. Khi tổng số tab đã giải phóng chưa đến 10, khu vực ghim ở đáy cửa sổ chỉ hiện thẻ giới thiệu một dự án của tác giả.
+- [ ] Sau khi đã giải phóng tổng cộng 10 tab, mỗi lần mở lại cửa sổ sẽ hiện lời mời đánh giá hoặc thẻ dự án, mỗi loại khoảng một nửa số lần. Các nút giải phóng tab không đổi vị trí.
+- [ ] Đóng một trong hai thì khu vực này để trống 7 ngày (`infoSlotRestUntil`). Đặt giá trị này về 0 để không phải chờ.
+- [ ] Thẻ dự án đã đóng không hiện lại, kể cả sau khi khôi phục cài đặt mặc định. Lời mời đánh giá không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
+- [ ] Khi banner cấp quyền bảo vệ biểu mẫu đang chờ, khu vực này để trống.
 
 ## 29. Sessions
 

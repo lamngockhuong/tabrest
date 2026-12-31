@@ -100,6 +100,7 @@ TabRest 使用 Chrome 原生 `chrome.tabs.discard()` API。已丢弃的标签页
 • 可选匿名错误报告（默认禁用，完全透明）
 • 启用时：错误匿名化处理，PII (URL、邮箱、IP) 已脱敏，自动报告每日最多 100 条，去重 + 采样减少噪音
 • 所有设置均存储在您的设备本地
+• 弹出窗口可能会显示作者其他项目的链接。关闭一次后便不再出现
 • 开源：https://github.com/lamngockhuong/tabrest
 
 🌐 网站：https://tabrest.ohnice.app

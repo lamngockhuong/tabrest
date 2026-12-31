@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "개발자의 다른 프로젝트"
+  },
+  "promoDismiss": {
+    "message": "다시 표시 안 함"
+  },
+  "promoGithubFlexDesc": {
+    "message": "GitHub 페이지에 편리한 기능을 더해 줍니다"
+  },
+  "promoTermoteDesc": {
+    "message": "휴대전화나 다른 컴퓨터에서 명령줄 도구를 원격으로 제어하세요"
+  },
+  "promoSpecpinDesc": {
+    "message": "실행 중인 웹 화면에 업무 명세를 바로 고정하세요"
   }
 }

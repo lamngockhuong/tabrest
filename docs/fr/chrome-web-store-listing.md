@@ -100,6 +100,7 @@ TabRest utilise l'API native Chrome tabs.discard(). Les onglets ignorés :
 • Rapport d'erreur anonyme facultatif (désactivé par défaut, entièrement transparent)
 • Lorsqu'il est activé : erreurs anonymisées, PII (URLs, e-mails, IPs) supprimées, max 100 rapports auto/jour, déduplication + échantillonnage pour réduire le bruit
 • Tous les paramètres stockés localement sur votre appareil
+• La fenêtre de l'extension peut afficher un lien vers un autre projet de l'auteur. Une fois fermé, il ne réapparaît plus
 • Open source : https://github.com/lamngockhuong/tabrest
 
 🌐 SITE WEB : https://tabrest.ohnice.app
