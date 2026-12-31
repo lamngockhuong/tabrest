@@ -271,7 +271,8 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] After 10 unloaded tabs in total, reopening the popup shows either the review prompt or the project card, about half of the time each. The Unload buttons stay in the same place.
 - [ ] Closing either one empties the slot for 7 days (`infoSlotRestUntil`). Set that value to 0 to skip the wait.
 - [ ] Close the project card, use "Reset to Defaults", set `infoSlotRestUntil` to 0, then reopen the popup several times: the project card does not come back.
-- [ ] With `infoSlotRestUntil` set to 0 after each dismissal, the review prompt stops after two dismissals or after "Leave a review".
+- [ ] Clear `reviewPromptDismissCount`, then dismiss the review prompt twice, setting `infoSlotRestUntil` to 0 after each time: the prompt does not come back.
+- [ ] Clear `reviewPromptDismissCount` again, set `infoSlotRestUntil` to 0, then choose "Leave a review": the prompt does not come back.
 - [ ] While the form permission banner is pending, the slot stays empty.
 
 ## 29. Sessions

@@ -266,7 +266,8 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Sau khi đã giải phóng tổng cộng 10 tab, mỗi lần mở lại cửa sổ sẽ thấy lời mời đánh giá hoặc thẻ dự án, tỷ lệ khoảng 50/50. Các nút giải phóng tab không đổi vị trí.
 - [ ] Sau khi đóng lời mời hoặc thẻ, phần này không hiện gì trong 7 ngày (`infoSlotRestUntil`). Đặt giá trị này về 0 để khỏi phải chờ.
 - [ ] Đóng thẻ dự án, khôi phục cài đặt mặc định, đặt `infoSlotRestUntil` về 0 rồi mở lại cửa sổ vài lần: thẻ dự án không hiện lại.
-- [ ] Bỏ qua lời mời đánh giá hai lần, mỗi lần xong lại đặt `infoSlotRestUntil` về 0: lời mời không hiện nữa. Chọn `Leave a review` thì lời mời cũng không hiện lại.
+- [ ] Xóa `reviewPromptDismissCount` rồi bỏ qua lời mời đánh giá hai lần, mỗi lần xong lại đặt `infoSlotRestUntil` về 0: lời mời không hiện nữa.
+- [ ] Xóa `reviewPromptDismissCount` lần nữa, đặt `infoSlotRestUntil` về 0 rồi chọn `Leave a review`: lời mời cũng không hiện lại.
 - [ ] Khi đang có banner xin quyền để bảo vệ biểu mẫu, phần này không hiện gì.
 
 ## 29. Sessions
