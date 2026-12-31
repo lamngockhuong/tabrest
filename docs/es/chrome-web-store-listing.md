@@ -7,7 +7,7 @@ Pegue el contenido a continuación en el campo "Novedades" de Chrome Web Store e
 ```
 SUSPENSIÓN MÁS PRECISA:
 - El tiempo de inactividad de una pestaña ahora se cuenta desde el momento en que sale de ella
-- Si tiene varias ventanas abiertas, TabRest actúa solo en la ventana desde la que lo abrió
+- Si tiene varias ventanas abiertas, los botones de la ventana emergente actúan solo en la ventana donde la abrió
 - «Suspender actual» ya no suspende una pestaña protegida y le explica el motivo
 - Si pospuso la suspensión de una pestaña, el aplazamiento se mantiene aunque la pestaña se suspenda
 

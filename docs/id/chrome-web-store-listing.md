@@ -7,7 +7,7 @@ Tempelkan konten di bawah ini ke kolom "What's new" di Chrome Web Store pada set
 ```
 PEMBONGKARAN LEBIH AKURAT:
 - Waktu tidak aktif sebuah tab kini dihitung sejak Anda meninggalkan tab itu
-- Jika beberapa jendela terbuka, TabRest hanya bekerja di jendela tempat Anda membukanya
+- Jika beberapa jendela terbuka, tombol di popup hanya berlaku untuk jendela tempat Anda membukanya
 - "Bongkar Tab Ini" tidak lagi membongkar tab yang dilindungi dan memberi tahu alasannya
 - Penundaan pembongkaran tetap berlaku setelah tab dibongkar
 

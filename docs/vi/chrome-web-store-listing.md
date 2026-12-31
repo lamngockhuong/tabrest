@@ -32,7 +32,7 @@ Dán nội dung dưới đây vào trường "Có gì mới" của Chrome Web St
 ```
 GIẢI PHÓNG TAB CHÍNH XÁC HƠN:
 - Thời gian không dùng tab giờ được tính từ lúc bạn rời khỏi tab đó
-- Khi mở nhiều cửa sổ, TabRest chỉ xử lý các tab trong cửa sổ bạn đang dùng
+- Khi mở nhiều cửa sổ trình duyệt, các nút trong TabRest chỉ tác động đến cửa sổ mà bạn đang mở TabRest
 - Nếu tab hiện tại đang được bảo vệ, nút "Giải phóng tab hiện tại" sẽ giữ nguyên tab và cho bạn biết lý do
 - Thời gian tạm hoãn của tab vẫn được giữ sau khi tab được giải phóng
 

@@ -7,7 +7,7 @@ Cole o conteúdo abaixo no campo "O que há de novo" do Chrome Web Store a cada 
 ```
 DESCARREGAMENTO MAIS PRECISO:
 - O tempo de inatividade de uma aba agora é contado a partir do momento em que você sai dela
-- Com várias janelas abertas, o TabRest age apenas na janela em que você o abriu
+- Com várias janelas abertas, os botões do popup agem apenas na janela em que você o abriu
 - "Descarregar Atual" não mexe mais em uma aba protegida e explica o motivo
 - Se você adiou o descarregamento de uma aba, o adiamento continua valendo mesmo depois que ela é descarregada
 

@@ -7,7 +7,7 @@ Collez le contenu ci-dessous dans le champ "Nouveautés" du Chrome Web Store à 
 ```
 UN DÉCHARGEMENT PLUS PRÉCIS :
 - L'inactivité d'un onglet est désormais comptée à partir du moment où vous le quittez
-- Si plusieurs fenêtres sont ouvertes, TabRest agit uniquement sur celle où vous l'avez ouvert
+- Si plusieurs fenêtres sont ouvertes, les boutons du popup agissent uniquement sur celle où vous l'avez ouvert
 - « Décharger l'onglet actuel » ne touche plus à un onglet protégé et vous explique pourquoi
 - Si vous avez reporté le déchargement d'un onglet, ce report est conservé même après son déchargement
 
