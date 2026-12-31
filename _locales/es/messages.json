@@ -3,7 +3,7 @@
     "message": "TabRest - Rest your tabs, free your RAM"
   },
   "extDescription": {
-    "message": "Da descanso a tus pestañas, libera tu memoria - descarga automáticamente las pestañas inactivas"
+    "message": "Da descanso a tus pestañas, libera tu memoria - suspende automáticamente las pestañas inactivas"
   },
   "sleeping": {
     "message": "en reposo"
@@ -15,10 +15,10 @@
     "message": "ahorrado"
   },
   "unloadOthers": {
-    "message": "Descargar otras"
+    "message": "Suspender otras"
   },
   "unloadCurrent": {
-    "message": "Descargar actual"
+    "message": "Suspender actual"
   },
   "tabsInWindow": {
     "message": "Pestañas en esta ventana"
@@ -36,7 +36,7 @@
     "message": "Más acciones"
   },
   "autoUnloadAfter": {
-    "message": "Descarga automática tras"
+    "message": "Suspensión automática tras"
   },
   "ramThreshold": {
     "message": "Umbral de RAM"
@@ -60,16 +60,16 @@
     "message": "Total"
   },
   "tabsUnloadedToday": {
-    "message": "Pestañas descargadas hoy"
+    "message": "Pestañas suspendidas hoy"
   },
   "tabsUnloadedTotal": {
-    "message": "Total de pestañas descargadas"
+    "message": "Total de pestañas suspendidas"
   },
   "ramSaved": {
     "message": "RAM ahorrada (est.)"
   },
   "memberSince": {
-    "message": "Miembro desde"
+    "message": "En uso desde"
   },
   "enjoyingTabRest": {
     "message": "¿Te gusta TabRest?"
@@ -87,10 +87,10 @@
     "message": "Sesión eliminada"
   },
   "tabUnloaded": {
-    "message": "Pestaña descargada"
+    "message": "Pestaña suspendida"
   },
   "tabsUnloaded": {
-    "message": "$1 pestañas descargadas",
+    "message": "$1 pestañas suspendidas",
     "placeholders": {
       "1": { "content": "$1" }
     }
@@ -111,7 +111,7 @@
     "message": "Lista de pestañas copiada al portapapeles"
   },
   "timerUpdated": {
-    "message": "Temporizador actualizado"
+    "message": "Tiempo de espera actualizado"
   },
   "thresholdUpdated": {
     "message": "Umbral actualizado"
@@ -120,13 +120,13 @@
     "message": "Restablecer valores predeterminados"
   },
   "confirmResetDefaults": {
-    "message": "Restablecer toda la configuración? Esto no se puede deshacer."
+    "message": "¿Restablecer toda la configuración? Esta acción no se puede deshacer."
   },
   "settingsReset": {
     "message": "Configuración restablecida"
   },
   "confirmResetShort": {
-    "message": "Estás seguro?"
+    "message": "¿Seguro?"
   },
   "cancel": {
     "message": "Cancelar"
@@ -135,19 +135,19 @@
     "message": "Sí"
   },
   "cannotUnloadActive": {
-    "message": "No se puede descargar la pestaña activa"
+    "message": "No se puede suspender la pestaña activa"
   },
   "cannotUnloadPinned": {
-    "message": "No se descargó: la pestaña está fijada"
+    "message": "No se suspendió: la pestaña está fijada"
   },
   "cannotUnloadWhitelist": {
-    "message": "No se descargó: el sitio está en la lista blanca"
+    "message": "No se suspendió: el sitio está en la lista blanca"
   },
   "cannotUnloadAudio": {
-    "message": "No se descargó: la pestaña está reproduciendo audio"
+    "message": "No se suspendió: la pestaña está reproduciendo audio"
   },
   "cannotUnloadForm": {
-    "message": "No se descargó: la pestaña tiene datos de formulario sin guardar"
+    "message": "No se suspendió: la pestaña tiene datos de formulario sin guardar"
   },
   "failedToSave": {
     "message": "Error al guardar"
@@ -162,7 +162,7 @@
     "message": "Gestión tranquila de pestañas"
   },
   "noDomainsYet": {
-    "message": "Sin dominios aún"
+    "message": "Aún no hay dominios"
   },
   "behaviorProtection": {
     "message": "Protección"
@@ -174,34 +174,34 @@
     "message": "Indicadores y visualización"
   },
   "autoUnload": {
-    "message": "Descarga automática"
+    "message": "Suspensión automática"
   },
   "unloadOnStartup": {
-    "message": "Descargar pestañas al iniciar el navegador"
+    "message": "Suspender pestañas al iniciar el navegador"
   },
   "unloadInactiveAfter": {
-    "message": "Descargar pestañas inactivas tras:"
+    "message": "Suspender pestañas inactivas tras:"
   },
   "memoryManagement": {
     "message": "Gestión de memoria"
   },
   "unloadWhenRamExceeds": {
-    "message": "Descargar pestañas cuando la RAM supere:"
+    "message": "Suspender pestañas cuando la RAM supere:"
   },
   "behavior": {
     "message": "Comportamiento"
   },
   "includePinnedTabs": {
-    "message": "Incluir pestañas fijadas"
+    "message": "Suspender también las pestañas fijadas"
   },
   "showUnloadedCount": {
-    "message": "Mostrar recuento de descargadas en el icono"
+    "message": "Mostrar en el icono el número de pestañas suspendidas"
   },
   "trackStatistics": {
     "message": "Registrar estadísticas"
   },
   "protectAudioTabs": {
-    "message": "Proteger pestañas con audio o vídeo activo"
+    "message": "Proteger pestañas que reproducen audio o vídeo"
   },
   "protectFormTabs": {
     "message": "Proteger pestañas con formularios sin guardar"
@@ -210,16 +210,16 @@
     "message": "Lista blanca"
   },
   "whitelistHelp": {
-    "message": "Sitios que nunca se descargarán automáticamente"
+    "message": "Sitios que nunca se suspenderán automáticamente"
   },
   "neverUnloadSite": {
-    "message": "No descargar"
+    "message": "No suspender nunca"
   },
   "whitelistedClickRemove": {
     "message": "Protegido"
   },
   "whitelistedStatus": {
-    "message": "Protegido - no se descargará"
+    "message": "Protegido - no se suspenderá"
   },
   "activeStatus": {
     "message": "Activo"
@@ -231,7 +231,7 @@
     "message": "Sitio eliminado de la lista blanca"
   },
   "memorySaverNoteBody": {
-    "message": "El Ahorro de memoria integrado de Chrome funciona por separado y aún puede descargar estos sitios."
+    "message": "El Ahorro de memoria integrado de Chrome funciona por separado y puede suspender estos sitios igualmente."
   },
   "learnMoreLink": {
     "message": "Más información"
@@ -240,13 +240,13 @@
     "message": "example.com"
   },
   "add": {
-    "message": "Agregar"
+    "message": "Añadir"
   },
   "statistics": {
     "message": "Estadísticas"
   },
   "tabsUnloadedLabel": {
-    "message": "Pestañas descargadas"
+    "message": "Pestañas suspendidas"
   },
   "memorySavedLabel": {
     "message": "Memoria ahorrada"
@@ -270,7 +270,7 @@
     "message": "Dominio eliminado"
   },
   "invalidDomain": {
-    "message": "Ingresa un dominio, dirección IP o 'localhost'"
+    "message": "Introduce un dominio, una dirección IP o 'localhost'"
   },
   "domainExists": {
     "message": "El dominio ya existe"
@@ -283,28 +283,28 @@
     }
   },
   "domainAdded": {
-    "message": "Dominio agregado"
+    "message": "Dominio añadido"
   },
   "statsReset": {
     "message": "Estadísticas restablecidas"
   },
   "unloadRight": {
-    "message": "Descargar pestañas a la derecha"
+    "message": "Suspender pestañas a la derecha"
   },
   "unloadLeft": {
-    "message": "Descargar pestañas a la izquierda"
+    "message": "Suspender pestañas a la izquierda"
   },
   "shortcutUnloadCurrent": {
-    "message": "Descargar pestaña actual"
+    "message": "Suspender pestaña actual"
   },
   "shortcutUnloadOthers": {
-    "message": "Descargar todas las demás pestañas"
+    "message": "Suspender todas las demás pestañas"
   },
   "blacklist": {
     "message": "Lista negra"
   },
   "blacklistHelp": {
-    "message": "Sitios que siempre se descargarán automáticamente (incluso si estuvieron activos recientemente)"
+    "message": "Sitios que siempre se suspenderán automáticamente (incluso si estuvieron activos recientemente)"
   },
   "enableTabGroups": {
     "message": "Mostrar grupos de pestañas en la ventana emergente"
@@ -316,7 +316,7 @@
     "message": "Seleccionar grupo de pestañas..."
   },
   "unloadGroup": {
-    "message": "Descargar grupo"
+    "message": "Suspender grupo"
   },
   "untitledTabGroup": {
     "message": "Grupo $ID$",
@@ -328,7 +328,7 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "Agregar símbolo a las pestañas descartadas"
+    "message": "Añadir un símbolo al título de las pestañas suspendidas"
   },
   "discardedPrefixLabel": {
     "message": "Símbolo:"
@@ -337,10 +337,10 @@
     "message": "Requiere permiso de acceso a sitios web. No funciona en páginas protegidas (Chrome Web Store, cuentas de Google, etc.)"
   },
   "prefixPermDenied": {
-    "message": "El prefijo de pestaña requiere permiso de acceso a sitios web. Cambio omitido."
+    "message": "Para añadir el símbolo a las pestañas se necesita permiso de acceso a sitios web. La opción no se ha activado."
   },
   "minTabsLabel": {
-    "message": "Descargar automáticamente solo cuando las pestañas inactivas superen:"
+    "message": "Suspender automáticamente solo si el número de pestañas inactivas supera:"
   },
   "toolbarAction": {
     "message": "Acción de la barra de herramientas"
@@ -352,16 +352,16 @@
     "message": "Abrir ventana emergente"
   },
   "actionDiscardCurrent": {
-    "message": "Descartar pestaña actual"
+    "message": "Suspender la pestaña actual"
   },
   "actionDiscardOthers": {
-    "message": "Descartar otras pestañas"
+    "message": "Suspender las demás pestañas"
   },
   "useSidePanel": {
-    "message": "Abrir en panel lateral en vez de ventana emergente"
+    "message": "Abrir en el panel lateral en lugar de la ventana emergente"
   },
   "useSidePanelHelp": {
-    "message": "El panel lateral permanece abierto al cambiar de pestaña. Requiere Chrome 114+."
+    "message": "El panel lateral permanece abierto al cambiar de pestaña. Requiere Chrome 114 o posterior."
   },
   "saveYouTubeTimestamp": {
     "message": "Guardar posición de reproducción de YouTube"
@@ -370,13 +370,13 @@
     "message": "Retoma el vídeo desde la posición guardada al recargar la pestaña"
   },
   "onlyDiscardWhenIdle": {
-    "message": "Descargar automáticamente solo cuando el equipo esté inactivo"
+    "message": "Suspender automáticamente solo cuando no uses el equipo"
   },
   "idleThreshold": {
-    "message": "Umbral de inactividad:"
+    "message": "Tiempo sin usar el equipo:"
   },
   "perTabMemoryLabel": {
-    "message": "Descargar pestañas que usen más de (JS heap):"
+    "message": "Suspender pestañas cuya memoria de JavaScript supere:"
   },
   "perTabMemoryHelp": {
     "message": "Mide solo la memoria de JavaScript, no la memoria total de la pestaña"
@@ -385,13 +385,13 @@
     "message": "Modo de energía"
   },
   "powerModeHelp": {
-    "message": "Ajusta la agresividad según tu situación de energía"
+    "message": "Ajusta la frecuencia de suspensión de pestañas según la alimentación del equipo"
   },
   "batterySaver": {
     "message": "Ahorro de batería"
   },
   "batterySaverDesc": {
-    "message": "Más agresivo, ahorra energía"
+    "message": "Suspende las pestañas antes, ahorra energía"
   },
   "normalMode": {
     "message": "Normal"
@@ -403,49 +403,49 @@
     "message": "Rendimiento"
   },
   "performanceModeDesc": {
-    "message": "Menos agresivo, mantiene las pestañas más tiempo"
+    "message": "Suspende menos, mantiene las pestañas más tiempo"
   },
   "skipWhenOffline": {
-    "message": "Omitir descarga automática sin conexión"
+    "message": "No suspender automáticamente sin conexión"
   },
   "skipWhenOfflineHelp": {
-    "message": "Evita descartar pestañas cuando la red no está disponible"
+    "message": "Evita que se suspendan pestañas cuando no hay conexión a la red"
   },
   "restoreScrollPosition": {
     "message": "Restaurar posición de desplazamiento"
   },
   "restoreScrollHelp": {
-    "message": "Guarda y restaura la posición de desplazamiento cuando las pestañas se descartan y recargan"
+    "message": "Guarda la posición de desplazamiento al suspender la pestaña y la restaura al recargarla"
   },
   "tabSnoozed": {
-    "message": "Pestaña pospuesta"
+    "message": "Suspensión de la pestaña pospuesta"
   },
   "domainSnoozed": {
-    "message": "Sitio pospuesto"
+    "message": "Suspensión del sitio pospuesta"
   },
   "snoozeRemoved": {
-    "message": "Posposición eliminada"
+    "message": "Aplazamiento cancelado"
   },
   "snoozeTab30": {
-    "message": "Posponer pestaña (30 min)"
+    "message": "Posponer suspensión de la pestaña (30 min)"
   },
   "snoozeTab60": {
-    "message": "Posponer pestaña (1 hora)"
+    "message": "Posponer suspensión de la pestaña (1 hora)"
   },
   "snoozeDomain60": {
-    "message": "Posponer sitio (1 hora)"
+    "message": "Posponer suspensión del sitio (1 hora)"
   },
   "openLinkSuspended": {
-    "message": "Abrir enlace en pestaña suspendida"
+    "message": "Abrir enlace en una pestaña nueva y suspenderla"
   },
   "notifyOnAutoUnload": {
-    "message": "Notificar cuando las pestañas se descarguen automáticamente"
+    "message": "Avisar cuando se suspendan pestañas automáticamente"
   },
   "notifyOnAutoUnloadHelp": {
-    "message": "Muestra notificación con el motivo (temporizador/RAM)"
+    "message": "Muestra una notificación con el motivo (tiempo de espera/RAM)"
   },
   "reportBug": {
-    "message": "Reportar un error"
+    "message": "Informar de un error"
   },
   "describeIssue": {
     "message": "Describe el problema (opcional):"
@@ -460,7 +460,7 @@
     "message": "Copiar y abrir GitHub"
   },
   "copiedToClipboard": {
-    "message": "¡Copiado! Pegar en el issue de GitHub."
+    "message": "¡Copiado! Pégalo en el issue de GitHub."
   },
   "supportFeedback": {
     "message": "Soporte y comentarios"
@@ -469,10 +469,10 @@
     "message": "Enviar informes de error anónimos"
   },
   "errorReportingHelp": {
-    "message": "Reporta fallos automáticamente para mejorar TabRest. No se recopilan datos personales."
+    "message": "Informa de los fallos automáticamente para ayudar a mejorar TabRest. No se recopilan datos personales."
   },
   "reportIssue": {
-    "message": "Reportar un problema"
+    "message": "Informar de un problema"
   },
   "askQuestion": {
     "message": "Hacer una pregunta"
@@ -496,13 +496,13 @@
     "message": "Buscar pestañas..."
   },
   "ramEstimateTooltip": {
-    "message": "Basado en ~150 MB por pestaña descartada. El ahorro real varía según el contenido de la página."
+    "message": "Basado en unos 150 MB por pestaña suspendida. El ahorro real varía según el contenido de la página."
   },
   "formProtectPermDenied": {
-    "message": "La protección de formularios requiere permiso de acceso a sitios web. Cambio omitido."
+    "message": "Para proteger los formularios se necesita permiso de acceso a sitios web. La opción no se ha activado."
   },
   "formPermBannerText": {
-    "message": "Los permisos del sitio fueron restablecidos. Activar para restaurar las configuraciones afectadas."
+    "message": "Se han restablecido los permisos de sitios web. Actívalos para recuperar los ajustes afectados."
   },
   "enable": {
     "message": "Activar"
@@ -511,16 +511,16 @@
     "message": "Configuración restaurada"
   },
   "showSuspendWarningLabel": {
-    "message": "Mostrar advertencia antes de suspender automáticamente"
+    "message": "Mostrar un aviso antes de la suspensión automática"
   },
   "showSuspendWarningHelp": {
     "message": "Muestra un breve aviso en la página para que puedas interactuar con la pestaña y mantenerla activa"
   },
   "suspendWarningDelayLabel": {
-    "message": "Retardo de advertencia:"
+    "message": "Antelación del aviso:"
   },
   "suspendWarningMessage": {
-    "message": "TabRest suspenderá esta pestaña para liberar memoria..."
+    "message": "TabRest va a suspender esta pestaña para liberar memoria..."
   },
   "exportList": {
     "message": "Exportar"
@@ -541,20 +541,20 @@
     "message": "Error al exportar"
   },
   "pasteImportJson": {
-    "message": "Pegar el JSON exportado a continuación:"
+    "message": "Pega aquí el JSON exportado:"
   },
   "importedNAdded": {
-    "message": "Agregado $1, omitido $2",
+    "message": "Añadidos: $1, omitidos: $2",
     "placeholders": {
       "1": { "content": "$1" },
       "2": { "content": "$2" }
     }
   },
   "importFailed_invalidJson": {
-    "message": "Error al importar: JSON inválido"
+    "message": "Error al importar: JSON no válido"
   },
   "importFailed_invalidShape": {
-    "message": "Error al importar: formato inválido"
+    "message": "Error al importar: formato no válido"
   },
   "importFailed_unsupportedVersion": {
     "message": "Error al importar: versión no compatible"
@@ -563,10 +563,10 @@
     "message": "Error al importar: tipo incorrecto para esta lista"
   },
   "privacyDiagnosticsHeader": {
-    "message": "Privacidad y diagnósticos"
+    "message": "Privacidad y diagnóstico"
   },
   "errorReportingHint": {
-    "message": "Ayuda a mejorar TabRest enviando informes de error anónimos. Desactivado por defecto. No se envían URLs, títulos de página ni datos personales."
+    "message": "Ayuda a mejorar TabRest enviando informes de error anónimos. Desactivado de forma predeterminada. No se envían URL, títulos de página ni datos personales."
   },
   "enableErrorReportingLabel": {
     "message": "Activar informes de error anónimos"
@@ -575,13 +575,13 @@
     "message": "Avanzado: DSN de Sentry personalizado"
   },
   "customDsnHint": {
-    "message": "Dejar vacío para usar el predeterminado. Solo se aceptan DSN HTTPS."
+    "message": "Déjalo vacío para usar el predeterminado. Solo se aceptan DSN HTTPS."
   },
   "viewPrivacyPolicy": {
     "message": "Ver política de privacidad"
   },
   "invalidDsnMessage": {
-    "message": "Formato de DSN inválido. Esperado: https://KEY@HOST/PROJECT_ID"
+    "message": "Formato de DSN no válido. Formato correcto: https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "DSN personalizado guardado"
@@ -599,22 +599,22 @@
     "message": "Activa los informes de error en "
   },
   "optionsLink": {
-    "message": "opciones"
+    "message": "Configuración"
   },
   "reportSentSuccess": {
     "message": "Informe enviado. ¡Gracias!"
   },
   "reportSentFailed": {
-    "message": "Error al enviar. Prueba copiando para GitHub."
+    "message": "No se pudo enviar. Copia el informe y envíalo por GitHub."
   },
   "reportCooldown": {
     "message": "Espera un minuto antes de enviar otro informe."
   },
   "reportDailyCap": {
-    "message": "Límite diario de informes alcanzado. Usa la opción de copia para GitHub."
+    "message": "Has alcanzado el límite diario de informes. Copia el informe y envíalo por GitHub."
   },
   "optionsRerunOnboarding": {
-    "message": "Ejecutar configuración inicial de nuevo"
+    "message": "Repetir la configuración inicial"
   },
   "obWizardTitle": {
     "message": "Configuración de TabRest"
@@ -642,19 +642,19 @@
     }
   },
   "obWelcomeTitle": {
-    "message": "Bienvenido a TabRest"
+    "message": "Te damos la bienvenida a TabRest"
   },
   "obWelcomeBody": {
-    "message": "Una configuración rápida adapta TabRest a tu forma de navegar. Puedes cambiar cualquier opción más adelante en Configuración."
+    "message": "En unos pocos pasos, adapta TabRest a tu forma de navegar. Puedes cambiar cualquier opción más adelante en Configuración."
   },
   "obWelcomeStart": {
-    "message": "Comenzar configuración"
+    "message": "Empezar"
   },
   "obAutoUnloadTitle": {
-    "message": "Descargar automáticamente las pestañas inactivas"
+    "message": "Suspender automáticamente las pestañas inactivas"
   },
   "obAutoUnloadDesc": {
-    "message": "Elige cuánto tiempo espera una pestaña inactiva antes de descargarse."
+    "message": "Elige cuánto tiempo debe estar inactiva una pestaña antes de suspenderse."
   },
   "obAutoUnloadOpt30": {
     "message": "30 minutos"
@@ -669,7 +669,7 @@
     "message": "Mantener siempre activos estos sitios"
   },
   "obWhitelistDesc": {
-    "message": "Los sitios que marques estarán protegidos de la descarga automática."
+    "message": "Los sitios que marques no se suspenderán automáticamente."
   },
   "obWhitelistHint": {
     "message": "Puedes editar esta lista más adelante en Configuración."
@@ -678,28 +678,28 @@
     "message": "Elige un modo de energía"
   },
   "obPowerModeDesc": {
-    "message": "Elige con qué agresividad descarga TabRest."
+    "message": "Elige con qué frecuencia suspende pestañas TabRest."
   },
   "obNotificationsTitle": {
-    "message": "Recibe notificaciones al descargar automáticamente"
+    "message": "Recibe avisos de las suspensiones automáticas"
   },
   "obNotificationsDesc": {
-    "message": "Muestra una notificación del sistema cuando TabRest descarga pestañas en segundo plano."
+    "message": "Muestra una notificación del sistema cuando TabRest suspende pestañas en segundo plano."
   },
   "obNotificationsToggle": {
-    "message": "Notificarme cuando las pestañas se descarguen automáticamente"
+    "message": "Avisarme cuando se suspendan pestañas automáticamente"
   },
   "obDoneTitle": {
     "message": "Todo listo"
   },
   "obDoneSubtitle": {
-    "message": "Tu configuración ha sido guardada."
+    "message": "Se ha guardado tu configuración."
   },
   "obPinTitle": {
     "message": "Fija TabRest en tu barra de herramientas"
   },
   "obPinDesc": {
-    "message": "Haz clic en el icono de puzzle en la esquina superior derecha del navegador y luego fija TabRest para acceder con un clic."
+    "message": "Haz clic en el icono de la pieza de puzle, en la esquina superior derecha del navegador, y fija TabRest para abrirlo con un clic."
   },
   "obPinnedTitle": {
     "message": "¡Fijado!"
@@ -708,7 +708,7 @@
     "message": "Haz clic en el icono de TabRest en cualquier momento para gestionar tus pestañas."
   },
   "obDoneSummaryDelay": {
-    "message": "Descarga automática tras"
+    "message": "Suspensión automática tras"
   },
   "obDoneSummaryWhitelist": {
     "message": "Siempre activos"
@@ -729,7 +729,7 @@
     "message": "Abrir toda la configuración"
   },
   "obDoneShortcutsHint": {
-    "message": "Consejo: $1 descarga la pestaña actual.",
+    "message": "Consejo: $1 suspende la pestaña actual.",
     "placeholders": {
       "1": { "content": "$1" }
     }
@@ -753,13 +753,13 @@
     }
   },
   "showFaviconIndicator": {
-    "message": "Marcar las pestañas descargadas con un anillo en el favicon"
+    "message": "Marcar las pestañas suspendidas con un anillo en el favicon"
   },
   "faviconIndicatorHelp": {
-    "message": "Añade un anillo discontinuo al icono de una pestaña cuando se descarga, para reconocer las pestañas descargadas aunque muchas pestañas oculten el título. Requiere permiso de acceso al sitio web."
+    "message": "Añade un anillo discontinuo al icono de la pestaña cuando se suspende, para que la reconozcas aunque tengas tantas pestañas abiertas que no se vea el título. Requiere permiso de acceso a sitios web."
   },
   "faviconPermDenied": {
-    "message": "El indicador de favicon requiere permiso de acceso al sitio web. Cambio omitido."
+    "message": "Para marcar el icono de las pestañas se necesita permiso de acceso a sitios web. La opción no se ha activado."
   },
   "pause": {
     "message": "Pausar"
@@ -768,16 +768,16 @@
     "message": "Reanudar"
   },
   "pauseActiveTitle": {
-    "message": "Descarga automática activada"
+    "message": "Suspensión automática activada"
   },
   "pauseActiveSubtitle": {
-    "message": "Las pestañas se descargan automáticamente"
+    "message": "Las pestañas se suspenden automáticamente"
   },
   "pausePausedTitle": {
-    "message": "Descarga automática en pausa"
+    "message": "Suspensión automática en pausa"
   },
   "pauseUntilResume": {
-    "message": "Hasta reanudar"
+    "message": "Hasta que la reanude"
   },
   "pauseResumesIn": {
     "message": "Se reanuda en $1",
@@ -786,10 +786,10 @@
     }
   },
   "pausedToast": {
-    "message": "Descarga automática en pausa"
+    "message": "Suspensión automática en pausa"
   },
   "resumedToast": {
-    "message": "Descarga automática reanudada"
+    "message": "Suspensión automática reanudada"
   },
   "localeCode": {
     "message": "es"
@@ -828,22 +828,22 @@
     "message": "Formulario sin guardar"
   },
   "tooltipSnoozed": {
-    "message": "Pospuesta"
+    "message": "Suspensión pospuesta"
   },
   "tooltipTimeLeft": {
-    "message": "Tiempo hasta la descarga automática"
+    "message": "Tiempo hasta la suspensión automática"
   },
   "unloadTab": {
-    "message": "Descargar"
+    "message": "Suspender"
   },
   "forceUnloadTab": {
-    "message": "Forzar descarga"
+    "message": "Forzar suspensión"
   },
   "snooze": {
     "message": "Posponer"
   },
   "cancelSnooze": {
-    "message": "Cancelar posposición"
+    "message": "Cancelar aplazamiento"
   },
   "snoozeSiteFor": {
     "message": "Sitio $1",
@@ -877,7 +877,7 @@
     "message": "Configuración"
   },
   "dismiss": {
-    "message": "Descartar"
+    "message": "Cerrar"
   },
   "leaveReview": {
     "message": "Dejar una reseña"
@@ -886,7 +886,7 @@
     "message": "Uso de RAM del sistema"
   },
   "ramAboveThreshold": {
-    "message": "RAM $1 ≥ umbral $2 - es posible que se descarguen pestañas",
+    "message": "RAM $1 ≥ umbral $2 - es posible que se suspendan pestañas",
     "placeholders": {
       "1": {
         "content": "$1"
@@ -897,10 +897,10 @@
     }
   },
   "pauseAutoSuspend": {
-    "message": "Pausar la descarga automática"
+    "message": "Pausar la suspensión automática"
   },
   "resumeAutoSuspend": {
-    "message": "Reanudar la descarga automática"
+    "message": "Reanudar la suspensión automática"
   },
   "refresh": {
     "message": "Actualizar"
@@ -926,10 +926,10 @@
     }
   },
   "unloadRightShort": {
-    "message": "Descargar a la derecha"
+    "message": "Suspender a la derecha"
   },
   "unloadLeftShort": {
-    "message": "Descargar a la izquierda"
+    "message": "Suspender a la izquierda"
   },
   "noTabsMatchFilter": {
     "message": "Ninguna pestaña coincide con este filtro"
@@ -938,7 +938,7 @@
     "message": "No se pudieron cargar las pestañas"
   },
   "copyFailed": {
-    "message": "Error al copiar. Copia manualmente."
+    "message": "No se pudo copiar. Cópialo manualmente."
   },
   "sessionLimitReached": {
     "message": "Máximo de sesiones alcanzado ($1)",
@@ -961,10 +961,10 @@
     "message": "Nueva pestaña"
   },
   "notifyTimerTitle": {
-    "message": "💤 Pestaña descargada (temporizador)"
+    "message": "💤 Pestaña suspendida (tiempo de espera)"
   },
   "notifyRamTitle": {
-    "message": "💤 Pestaña descargada (RAM)"
+    "message": "💤 Pestaña suspendida (RAM)"
   },
   "notifyTimerDetail": {
     "message": "Inactiva durante $1",

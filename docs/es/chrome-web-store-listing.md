@@ -7,13 +7,13 @@ Pegue el contenido a continuación en el campo "Novedades" de Chrome Web Store e
 ```
 NOVEDAD: Pausa global
 
-¿Necesita detener la descarga automática por un tiempo? La ventana emergente ahora tiene un interruptor de pausa global que congela TabRest durante 30 minutos, 1 hora, 2 horas o hasta que reanude. Ideal para presentaciones, descargas o cualquier momento en que quiera que todas las pestañas permanezcan activas.
+¿Necesita detener la suspensión automática por un tiempo? La ventana emergente ahora tiene un interruptor de pausa global que congela TabRest durante 30 minutos, 1 hora, 2 horas o hasta que reanude. Ideal para presentaciones, descargas o cualquier momento en que quiera que todas las pestañas permanezcan activas.
 
 OTRAS MEJORAS:
 - Abra la interfaz de TabRest en el panel lateral directamente desde el encabezado de la ventana emergente
-- Las pestañas descargadas ahora tienen un anillo en el favicon para que pueda identificar las pestañas en reposo de un vistazo
+- Las pestañas suspendidas ahora tienen un anillo en el favicon para que pueda identificar las pestañas en reposo de un vistazo
 - Menú contextual del clic derecho localizado
-- Descarga al inicio más confiable que también detecta las pestañas restauradas tardíamente
+- Suspensión al inicio más confiable que también detecta las pestañas restauradas tardíamente
 
 PRIVACIDAD:
 Toda la configuración se almacena localmente en su dispositivo. El informe de errores anónimo opcional sigue siendo opt-in (desactivado de forma predeterminada).
@@ -24,7 +24,7 @@ Toda la configuración se almacena localmente en su dispositivo. El informe de e
 Máximo 132 caracteres. Se usa como eslogan del listado en la tienda.
 
 ```text
-Descanse sus pestañas, libere su memoria - descargue automáticamente las pestañas inactivas para mantener Chrome rápido y ágil.
+Descanse sus pestañas, libere su memoria - suspenda automáticamente las pestañas inactivas para mantener Chrome rápido y ágil.
 ```
 
 ## Full Description / Descripción completa
@@ -32,7 +32,7 @@ Descanse sus pestañas, libere su memoria - descargue automáticamente las pesta
 Texto de marketing largo utilizado en el campo de descripción de Chrome Web Store.
 
 ```text
-TabRest descarga automáticamente las pestañas del navegador inactivas para liberar memoria y mantener su computadora funcionando sin problemas.
+TabRest suspende automáticamente las pestañas del navegador inactivas para liberar memoria y mantener su computadora funcionando sin problemas.
 
 🎯 IDEAL PARA:
 • Usuarios con muchas pestañas abiertas
@@ -41,46 +41,46 @@ TabRest descarga automáticamente las pestañas del navegador inactivas para lib
 
 ✨ CARACTERÍSTICAS PRINCIPALES:
 
-📌 Descarga automática inteligente
+📌 Suspensión automática inteligente
 • Temporizador de inactividad configurable (5 minutos a 4 horas)
 • Activación por umbral de memoria (60-95% de uso de RAM)
-• Límite de memoria por pestaña (descarta pestañas que usan >100MB-1GB de JS heap)
-• Opción de descargar al inicio para liberar memoria al abrir el navegador
-• Omitir cuando está sin conexión - no descarga pestañas cuando la red no está disponible
+• Límite de memoria por pestaña (suspende pestañas que usan >100MB-1GB de JS heap)
+• Opción de suspender al inicio para liberar memoria al abrir el navegador
+• Omitir cuando está sin conexión - no suspende pestañas cuando la red no está disponible
 
 ⌨️ Controles manuales y atajos de teclado
-• Descargar pestaña actual: Alt+Shift+U
-• Descargar otras pestañas: Alt+Shift+O
-• Descargar pestañas a la derecha: Alt+Shift+Right
-• Descargar pestañas a la izquierda: Alt+Shift+Left
-• El atajo para «Descargar pestaña actual» ahora es Alt+Shift+U. Puede cambiarlo en chrome://extensions/shortcuts.
+• Suspender pestaña actual: Alt+Shift+U
+• Suspender otras pestañas: Alt+Shift+O
+• Suspender pestañas a la derecha: Alt+Shift+Right
+• Suspender pestañas a la izquierda: Alt+Shift+Left
+• El atajo para «Suspender pestaña actual» ahora es Alt+Shift+U. Puede cambiarlo en chrome://extensions/shortcuts.
 • Menú contextual para acceso rápido
 
 🛡️ Funciones de protección
-• Lista blanca de dominios para nunca descargar
+• Lista blanca de dominios para nunca suspender
 • Posponer pestañas individuales (30 min - 2 horas)
 • Posponer dominios completos temporalmente
-• Pausa global - detiene TODA la descarga automática durante 30 min, 1 h, 2 h o hasta que se reanude
+• Pausa global - detiene TODA la suspensión automática durante 30 min, 1 h, 2 h o hasta que se reanude
 • Omitir pestañas con audio/video en reproducción
 • Omitir pestañas con formularios sin guardar
 • Opción para proteger pestañas fijadas
 
 📊 Estadísticas y monitoreo
 • Visualización en vivo del uso de RAM en la ventana emergente
-• Seguimiento del total de pestañas descargadas
+• Seguimiento del total de pestañas suspendidas
 • Seguimiento del total de memoria ahorrada
-• Indicador visual (💤) en los títulos de pestañas descartadas
-• Anillo en el favicon que marca las pestañas descargadas de un vistazo
+• Indicador visual (💤) en los títulos de pestañas suspendidas
+• Anillo en el favicon que marca las pestañas suspendidas de un vistazo
 
 🔧 Funciones adicionales
-• Soporte para grupos de pestañas - descargar grupos completos
+• Soporte para grupos de pestañas - suspender grupos completos
 • Restauración de posición en YouTube - reanudar donde lo dejó
 • Restauración de posición de desplazamiento al recargar pestañas
-• Notificaciones de descarga automática
+• Notificaciones de suspensión automática
 • Cerrar pestañas duplicadas - deduplicación con un clic en la ventana emergente
 • Búsqueda de pestañas - filtro en vivo por título o URL
 • Información sobre uso de memoria - pase el cursor para ver el desglose de memoria por pestaña
-• Aviso de suspensión - advertencia suave de 3 segundos antes de la descarga automática
+• Aviso de suspensión - advertencia suave de 3 segundos antes de la suspensión automática
 • Modo de panel lateral - abra la interfaz en la barra lateral persistente del navegador en lugar de la ventana emergente (permanece visible al cambiar de pestañas)
 • Importar/exportar configuración - haga copia de seguridad y restaure listas blancas, listas negras y sesiones en JSON al portapapeles
 • Asistente de configuración interactivo - incorporación guiada de 6 pasos al instalar (vuelva a ejecutarlo en cualquier momento desde Opciones)
@@ -89,7 +89,7 @@ TabRest descarga automáticamente las pestañas del navegador inactivas para lib
 • Apertura automática del registro de cambios - vea las novedades en las actualizaciones (solo versiones menores/mayores)
 
 💡 CÓMO FUNCIONA:
-TabRest usa la API nativa tabs.discard() de Chrome. Las pestañas descartadas:
+TabRest usa la API nativa tabs.discard() de Chrome. Las pestañas suspendidas:
 • Permanecen visibles en la barra de pestañas
 • Conservan la posición de desplazamiento y los datos de formulario
 • Se recargan al instante al hacer clic

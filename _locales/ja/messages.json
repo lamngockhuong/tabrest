@@ -12,7 +12,7 @@
     "message": "保護中"
   },
   "saved": {
-    "message": "節約済み"
+    "message": "節約"
   },
   "unloadOthers": {
     "message": "他のタブをアンロード"
@@ -72,13 +72,13 @@
     "message": "利用開始日"
   },
   "enjoyingTabRest": {
-    "message": "TabRest を気に入っていますか？"
+    "message": "TabRest はお役に立っていますか？"
   },
   "yes": {
     "message": "はい！"
   },
   "notReally": {
-    "message": "あまり"
+    "message": "あまり気に入っていない"
   },
   "sessionSaved": {
     "message": "セッションを保存しました"
@@ -156,19 +156,19 @@
     "message": "TabRest 設定"
   },
   "settingsSubtitle": {
-    "message": "TabRest によるタブとメモリの管理を細かく調整できます"
+    "message": "TabRest がタブとメモリを管理する方法を細かく調整できます"
   },
   "footerTagline": {
-    "message": "穏やかなタブ管理"
+    "message": "ゆったりタブ管理"
   },
   "noDomainsYet": {
-    "message": "ドメインがありません"
+    "message": "ドメインはまだありません"
   },
   "behaviorProtection": {
     "message": "保護"
   },
   "behaviorSmart": {
-    "message": "スマート動作"
+    "message": "スマート機能"
   },
   "behaviorIndicators": {
     "message": "インジケーターと表示"
@@ -186,13 +186,13 @@
     "message": "メモリ管理"
   },
   "unloadWhenRamExceeds": {
-    "message": "RAM がしきい値を超えたらタブをアンロード:"
+    "message": "RAM 使用率が次の値を超えたらタブをアンロード:"
   },
   "behavior": {
     "message": "動作"
   },
   "includePinnedTabs": {
-    "message": "ピン留めタブを含める"
+    "message": "固定タブもアンロードする"
   },
   "showUnloadedCount": {
     "message": "アイコンにアンロード数を表示"
@@ -210,16 +210,16 @@
     "message": "ホワイトリスト"
   },
   "whitelistHelp": {
-    "message": "自動アンロードの対象にならないサイト"
+    "message": "自動的にアンロードされないサイト"
   },
   "neverUnloadSite": {
     "message": "アンロードしない"
   },
   "whitelistedClickRemove": {
-    "message": "ホワイトリスト済み"
+    "message": "保護中"
   },
   "whitelistedStatus": {
-    "message": "ホワイトリスト済み - アンロードされません"
+    "message": "保護中 - アンロードされません"
   },
   "activeStatus": {
     "message": "アクティブ"
@@ -231,7 +231,7 @@
     "message": "サイトをホワイトリストから削除しました"
   },
   "memorySaverNoteBody": {
-    "message": "Chrome の組み込みメモリ セーバーは独立して動作し、これらのサイトをアンロードすることがあります。"
+    "message": "Chrome 内蔵のメモリセーバーは独立して動作するため、これらのサイトがアンロードされることがあります。"
   },
   "learnMoreLink": {
     "message": "詳細"
@@ -273,7 +273,7 @@
     "message": "ドメイン、IP アドレス、または「localhost」を入力してください"
   },
   "domainExists": {
-    "message": "このドメインはすでに存在します"
+    "message": "このドメインはすでに登録されています"
   },
   "domainConflict": {
     "message": "$1 はすでに $2 に登録されています。先にそちらから削除してください",
@@ -328,22 +328,22 @@
     }
   },
   "showDiscardedPrefix": {
-    "message": "破棄済みタブにシンボルを追加"
+    "message": "アンロードしたタブのタイトルの先頭に記号を追加"
   },
   "discardedPrefixLabel": {
-    "message": "シンボル:"
+    "message": "記号:"
   },
   "prefixHelp": {
-    "message": "ウェブサイトアクセス権限が必要です。保護されたページ (Chrome Web Store、Google アカウントなど) では機能しません。"
+    "message": "ウェブサイトへのアクセス権限が必要です。保護されたページ (Chrome ウェブストア、Google アカウントなど) では機能しません。"
   },
   "prefixPermDenied": {
-    "message": "タブのプレフィックスにはウェブサイトアクセス権限が必要です。トグルをスキップしました。"
+    "message": "タブに記号を追加するには、ウェブサイトへのアクセス権限が必要です。設定は有効になっていません。"
   },
   "minTabsLabel": {
-    "message": "非アクティブなタブ数がしきい値を超えた場合のみ自動アンロード:"
+    "message": "非アクティブなタブが次の数を超えたときのみ自動アンロード:"
   },
   "toolbarAction": {
-    "message": "ツールバー操作"
+    "message": "ツールバーの操作"
   },
   "toolbarClickLabel": {
     "message": "拡張機能アイコンをクリックしたとき:"
@@ -352,46 +352,46 @@
     "message": "ポップアップを開く"
   },
   "actionDiscardCurrent": {
-    "message": "現在のタブを破棄"
+    "message": "現在のタブをアンロード"
   },
   "actionDiscardOthers": {
-    "message": "他のタブを破棄"
+    "message": "他のタブをアンロード"
   },
   "useSidePanel": {
     "message": "ポップアップの代わりにサイドパネルで開く"
   },
   "useSidePanelHelp": {
-    "message": "サイドパネルはタブを切り替えても表示されたままです。Chrome 114 以降が必要です。"
+    "message": "サイドパネルはタブを切り替えても開いたままです。Chrome 114 以降が必要です。"
   },
   "saveYouTubeTimestamp": {
     "message": "YouTube の再生位置を保存"
   },
   "saveYouTubeHelp": {
-    "message": "タブの再読み込み時に保存した再生位置から動画を再開します"
+    "message": "タブを再読み込みしたとき、保存した位置から動画を再開します"
   },
   "onlyDiscardWhenIdle": {
-    "message": "コンピューターがアイドル状態のときのみ自動アンロード"
+    "message": "パソコンを使っていないときのみ自動アンロード"
   },
   "idleThreshold": {
-    "message": "アイドルしきい値:"
+    "message": "操作がない時間:"
   },
   "perTabMemoryLabel": {
-    "message": "使用メモリがしきい値を超えたタブをアンロード (JS heap):"
+    "message": "JavaScript メモリが次の値を超えたタブをアンロード:"
   },
   "perTabMemoryHelp": {
-    "message": "タブの総メモリではなく、JavaScript のメモリのみを計測します"
+    "message": "タブ全体のメモリではなく、JavaScript のメモリのみを計測します"
   },
   "powerMode": {
     "message": "電源モード"
   },
   "powerModeHelp": {
-    "message": "電源の状況に合わせてアグレッシブさを調整します"
+    "message": "電源の状況に合わせて、アンロードの頻度を調整します"
   },
   "batterySaver": {
-    "message": "バッテリー節約"
+    "message": "バッテリーセーバー"
   },
   "batterySaverDesc": {
-    "message": "より積極的にアンロードして電力を節約"
+    "message": "早めにアンロードして電力を節約"
   },
   "normalMode": {
     "message": "標準"
@@ -403,19 +403,19 @@
     "message": "パフォーマンス"
   },
   "performanceModeDesc": {
-    "message": "控えめにアンロードしてタブを長く保持"
+    "message": "アンロードを控えめにしてタブを長く保持"
   },
   "skipWhenOffline": {
-    "message": "オフライン時は自動アンロードをスキップ"
+    "message": "オフライン時は自動アンロードしない"
   },
   "skipWhenOfflineHelp": {
-    "message": "ネットワークが利用できないときにタブが破棄されるのを防ぎます"
+    "message": "ネットワークに接続できないときに、タブがアンロードされるのを防ぎます"
   },
   "restoreScrollPosition": {
     "message": "スクロール位置を復元"
   },
   "restoreScrollHelp": {
-    "message": "タブが破棄・再読み込みされたとき、スクロール位置を保存して復元します"
+    "message": "タブのアンロード時にスクロール位置を保存し、再読み込み時に復元します"
   },
   "tabSnoozed": {
     "message": "タブをスヌーズしました"
@@ -436,7 +436,7 @@
     "message": "サイトをスヌーズ (1 時間)"
   },
   "openLinkSuspended": {
-    "message": "リンクをサスペンド状態のタブで開く"
+    "message": "リンクを新しいタブで開いてアンロード"
   },
   "notifyOnAutoUnload": {
     "message": "タブが自動アンロードされたときに通知"
@@ -451,7 +451,7 @@
     "message": "問題の説明 (省略可):"
   },
   "bugDescPlaceholder": {
-    "message": "何が起きましたか？"
+    "message": "どのような問題が発生しましたか？"
   },
   "debugInfoAttached": {
     "message": "デバッグ情報が添付されます"
@@ -469,7 +469,7 @@
     "message": "匿名のエラーレポートを送信"
   },
   "errorReportingHelp": {
-    "message": "クラッシュを自動的に報告して TabRest の改善に協力します。個人データは収集しません。"
+    "message": "TabRest の改善のため、クラッシュを自動的に報告します。個人データは収集しません。"
   },
   "reportIssue": {
     "message": "問題を報告"
@@ -496,13 +496,13 @@
     "message": "タブを検索..."
   },
   "ramEstimateTooltip": {
-    "message": "破棄済みタブ 1 つあたり約 150 MB を基準にした推定値です。実際の節約量はページの内容によって異なります。"
+    "message": "アンロードしたタブ 1 つあたり約 150 MB とした推定値です。実際の節約量はページの内容によって異なります。"
   },
   "formProtectPermDenied": {
-    "message": "フォーム保護にはウェブサイトアクセス権限が必要です。トグルをスキップしました。"
+    "message": "フォームを保護するには、ウェブサイトへのアクセス権限が必要です。設定は有効になっていません。"
   },
   "formPermBannerText": {
-    "message": "サイト権限がリセットされました。影響を受けた設定を復元するには有効にしてください。"
+    "message": "サイトへのアクセス権限がリセットされました。影響を受けた設定を復元するには、権限を有効にしてください。"
   },
   "enable": {
     "message": "有効にする"
@@ -511,16 +511,16 @@
     "message": "設定を復元しました"
   },
   "showSuspendWarningLabel": {
-    "message": "自動サスペンドの前に警告を表示"
+    "message": "自動アンロードの前に警告を表示"
   },
   "showSuspendWarningHelp": {
-    "message": "タブを操作して維持できるよう、ページ上に簡単なトーストを表示します"
+    "message": "ページ上に短いメッセージを表示します。タブを操作すると、アンロードされずに維持されます"
   },
   "suspendWarningDelayLabel": {
-    "message": "警告の遅延:"
+    "message": "警告から実行までの時間:"
   },
   "suspendWarningMessage": {
-    "message": "TabRest がメモリを解放するためにこのタブをサスペンドします..."
+    "message": "メモリを解放するため、TabRest がまもなくこのタブをアンロードします..."
   },
   "exportList": {
     "message": "エクスポート"
@@ -554,19 +554,19 @@
     "message": "インポート失敗: JSON が無効です"
   },
   "importFailed_invalidShape": {
-    "message": "インポート失敗: フォーマットが無効です"
+    "message": "インポート失敗: 形式が無効です"
   },
   "importFailed_unsupportedVersion": {
     "message": "インポート失敗: サポートされていないバージョンです"
   },
   "importFailed_wrongType": {
-    "message": "インポート失敗: このリストに対して種類が一致しません"
+    "message": "インポート失敗: このリスト用のデータではありません"
   },
   "privacyDiagnosticsHeader": {
     "message": "プライバシーと診断"
   },
   "errorReportingHint": {
-    "message": "匿名のエラーレポートを送信して TabRest の改善に協力してください。デフォルトでは無効です。URL、ページタイトル、個人データは送信されません。"
+    "message": "匿名のエラーレポートを送信して TabRest の改善にご協力ください。デフォルトでは無効です。URL、ページタイトル、個人データは送信されません。"
   },
   "enableErrorReportingLabel": {
     "message": "匿名のエラーレポートを有効にする"
@@ -581,7 +581,7 @@
     "message": "プライバシーポリシーを表示"
   },
   "invalidDsnMessage": {
-    "message": "DSN フォーマットが無効です。期待される形式: https://KEY@HOST/PROJECT_ID"
+    "message": "DSN の形式が無効です。正しい形式: https://KEY@HOST/PROJECT_ID"
   },
   "dsnSavedMessage": {
     "message": "カスタム DSN を保存しました"
@@ -596,7 +596,7 @@
     "message": "Sentry に送信"
   },
   "sentryDisabledHint": {
-    "message": "エラーレポートを有効にするには "
+    "message": "エラーレポートの有効化: "
   },
   "optionsLink": {
     "message": "設定"
@@ -605,13 +605,13 @@
     "message": "レポートを送信しました。ありがとうございます！"
   },
   "reportSentFailed": {
-    "message": "送信に失敗しました。代わりに GitHub コピーをお試しください。"
+    "message": "送信に失敗しました。コピーして GitHub から報告してください。"
   },
   "reportCooldown": {
-    "message": "次のレポートを送信するまで少し時間をおいてください。"
+    "message": "次のレポートを送信するまで 1 分ほどお待ちください。"
   },
   "reportDailyCap": {
-    "message": "1 日のレポート上限に達しました。代わりに GitHub コピーをご利用ください。"
+    "message": "1 日のレポート上限に達しました。コピーして GitHub から報告してください。"
   },
   "optionsRerunOnboarding": {
     "message": "セットアップを再実行"
@@ -645,7 +645,7 @@
     "message": "TabRest へようこそ"
   },
   "obWelcomeBody": {
-    "message": "簡単なセットアップでブラウジングスタイルに合わせて TabRest を調整できます。設定はいつでも設定ページで変更できます。"
+    "message": "簡単なセットアップで、TabRest を普段の使い方に合わせて調整できます。内容は後から設定ページで変更できます。"
   },
   "obWelcomeStart": {
     "message": "セットアップを始める"
@@ -654,7 +654,7 @@
     "message": "非アクティブなタブを自動アンロード"
   },
   "obAutoUnloadDesc": {
-    "message": "非アクティブなタブをアンロードするまでの待機時間を選択してください。"
+    "message": "非アクティブなタブを、どのくらいの時間が経ったらアンロードするか選択してください。"
   },
   "obAutoUnloadOpt30": {
     "message": "30 分"
@@ -666,19 +666,19 @@
     "message": "2 時間"
   },
   "obWhitelistTitle": {
-    "message": "常に起動しておくサイト"
+    "message": "常にアクティブにしておくサイト"
   },
   "obWhitelistDesc": {
-    "message": "チェックしたサイトは自動アンロードから保護されます。"
+    "message": "チェックしたサイトは自動アンロードされません。"
   },
   "obWhitelistHint": {
-    "message": "このリストは後で設定ページで編集できます。"
+    "message": "このリストは後から設定ページで編集できます。"
   },
   "obPowerModeTitle": {
     "message": "電源モードを選択"
   },
   "obPowerModeDesc": {
-    "message": "TabRest のアンロードの積極度を選択してください。"
+    "message": "TabRest がタブをアンロードする頻度を選択してください。"
   },
   "obNotificationsTitle": {
     "message": "自動アンロード時に通知を受け取る"
@@ -693,25 +693,25 @@
     "message": "準備完了です"
   },
   "obDoneSubtitle": {
-    "message": "設定が保存されました。"
+    "message": "設定を保存しました。"
   },
   "obPinTitle": {
-    "message": "TabRest をツールバーにピン留め"
+    "message": "TabRest をツールバーに固定"
   },
   "obPinDesc": {
-    "message": "ブラウザ右上のパズルアイコンをクリックし、TabRest をピン留めしてワンクリックでアクセスできるようにしてください。"
+    "message": "ブラウザ右上のパズルアイコンをクリックして TabRest を固定すると、ワンクリックで開けます。"
   },
   "obPinnedTitle": {
-    "message": "ピン留め完了！"
+    "message": "固定しました！"
   },
   "obPinnedDesc": {
-    "message": "TabRest アイコンをクリックしていつでもタブを管理できます。"
+    "message": "TabRest のアイコンをクリックすると、いつでもタブを管理できます。"
   },
   "obDoneSummaryDelay": {
     "message": "自動アンロードまでの時間"
   },
   "obDoneSummaryWhitelist": {
-    "message": "常に起動しておくサイト"
+    "message": "常にアクティブにしておくサイト"
   },
   "obDoneSummaryWhitelistN": {
     "message": "$1 サイト",
@@ -756,10 +756,10 @@
     "message": "アンロードしたタブのアイコンにリングを表示"
   },
   "faviconIndicatorHelp": {
-    "message": "タブをアンロードしたときにアイコンへ破線のリングを追加します。タブが多くタイトルが見えないときでもアンロード済みのタブを識別できます。ウェブサイトへのアクセス権限が必要です。"
+    "message": "アンロードしたタブのアイコンに破線のリングを表示します。タブが多くてタイトルが見えないときでも、アンロード済みのタブを見分けられます。ウェブサイトへのアクセス権限が必要です。"
   },
   "faviconPermDenied": {
-    "message": "アイコン表示にはウェブサイトへのアクセス権限が必要です。切り替えをスキップしました。"
+    "message": "タブのアイコンに印を付けるには、ウェブサイトへのアクセス権限が必要です。設定は有効になっていません。"
   },
   "pause": {
     "message": "一時停止"
@@ -819,7 +819,7 @@
     "message": "固定済み"
   },
   "tooltipWhitelisted": {
-    "message": "ホワイトリスト済み"
+    "message": "ホワイトリストに登録済み"
   },
   "tooltipAudio": {
     "message": "音声を再生中"
@@ -941,7 +941,7 @@
     "message": "コピーに失敗しました。手動でコピーしてください。"
   },
   "sessionLimitReached": {
-    "message": "セッション数の上限 ($1) に達しました",
+    "message": "セッション数が上限 ($1) に達しました",
     "placeholders": {
       "1": {
         "content": "$1"
@@ -949,7 +949,7 @@
     }
   },
   "noSaveableTabs": {
-    "message": "保存できるタブがウィンドウにありません"
+    "message": "このウィンドウに保存できるタブがありません"
   },
   "sessionNotFound": {
     "message": "セッションが見つかりません"
