@@ -1,7 +1,13 @@
 ---
-// Landing page content - shared between EN and VI
+// Landing page content - shared by every locale
+import { Image } from 'astro:assets';
+import popup from '../assets/popup.png';
 import { useTranslations, type Locale } from '../i18n';
+import { CHROME_STORE_URL, GITHUB_URL } from '../links';
 import Icon from './Icon.astro';
+import BrowserIcons from './landing/BrowserIcons.astro';
+import FeatureGrid from './landing/FeatureGrid.astro';
+import HeroDemo from './landing/HeroDemo.astro';
 
 interface Props {
   locale: Locale;
@@ -9,257 +15,641 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+// One line per clause, so the headline never breaks inside a phrase
+const headline = t.hero.tagline.split(/(?<=[,、，])\s*/);
+const savings = t.problem.savings.replace('<highlight>', '<mark>').replace('</highlight>', '</mark>');
+// Bar lengths match the 8GB and 2GB quoted in the list items
+const comparison = [
+  { title: t.problem.before, items: t.problem.beforeItems, amount: '8GB', share: 1, icon: 'x' },
+  { title: t.problem.after, items: t.problem.afterItems, amount: '2GB', share: 0.25, icon: 'check' },
+] as const;
 ---
 
-<!-- Hero Section -->
-<section class="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16">
-  <div class="max-w-4xl mx-auto text-center">
-    <img src="/logo.svg" alt="TabRest" class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-6" />
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-primary dark:text-primary-light mb-6">
-      {t.hero.tagline}
-    </h1>
-    <p class="text-lg sm:text-xl text-text-muted dark:text-text-muted-dark mb-8 max-w-2xl mx-auto">
-      {t.hero.description}
-    </p>
-    <a
-      href="https://chromewebstore.google.com/detail/tabrest-rest-your-tabs-fr/agajndkecodedlklmpnjgikglkpeopib"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-block px-8 py-4 bg-primary hover:bg-primary-hover text-white text-lg rounded-lg font-semibold transition-colors shadow-lg"
-    >
-      {t.hero.cta}
-    </a>
-    <!-- Browser Icons - from github.com/alrra/browser-logos -->
-    <div class="mt-6 flex items-center justify-center gap-4 sm:gap-6">
-      <!-- Chrome -->
-      <div class="browser-icon" title="Chrome">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="-10 -10 276 276">
-          <linearGradient id="chrome-a" x1="145" x2="34" y1="253" y2="61" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8e3e"/><stop offset="1" stop-color="#34a853"/></linearGradient>
-          <linearGradient id="chrome-b" x1="111" x2="222" y1="254" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fcc934"/><stop offset="1" stop-color="#fbbc04"/></linearGradient>
-          <linearGradient id="chrome-c" x1="17" x2="239" y1="80" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d93025"/><stop offset="1" stop-color="#ea4335"/></linearGradient>
-          <circle cx="128" cy="128" r="64" fill="#fff"/>
-          <path fill="url(#chrome-a)" d="M96 183.4A63.7 63.7 0 0 1 72.6 160L17.2 64A128 128 0 0 0 128 256l55.4-96A64 64 0 0 1 96 183.4Z"/>
-          <path fill="url(#chrome-b)" d="M192 128a63.7 63.7 0 0 1-8.6 32L128 256A128 128 0 0 0 238.9 64h-111a64 64 0 0 1 64 64Z"/>
-          <circle cx="128" cy="128" r="52" fill="#1a73e8"/>
-          <path fill="url(#chrome-c)" d="M96 72.6a63.7 63.7 0 0 1 32-8.6h110.8a128 128 0 0 0-221.7 0l55.5 96A64 64 0 0 1 96 72.6Z"/>
-        </svg>
+<main>
+  <section class="hero">
+    <div class="sky" aria-hidden="true"><span></span><span></span></div>
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <h1>{headline.map((clause) => <><span>{clause}</span>{' '}</>)}</h1>
+        <p>{t.hero.description}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer">
+            {t.hero.cta}<Icon name="arrowRight" size={18} class="btn-arrow" />
+          </a>
+          <a class="btn btn-quiet" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={18} />{t.header.github}
+          </a>
+        </div>
       </div>
-      <!-- Edge -->
-      <div class="browser-icon" title="Microsoft Edge">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 27600 27600">
-          <linearGradient id="edge-a" gradientUnits="userSpaceOnUse"/>
-          <linearGradient id="edge-b" x1="6870" x2="24704" y1="18705" y2="18705" href="#edge-a"><stop offset="0" stop-color="#0c59a4"/><stop offset="1" stop-color="#114a8b"/></linearGradient>
-          <linearGradient id="edge-c" x1="16272" x2="5133" y1="10968" y2="23102" href="#edge-a"><stop offset="0" stop-color="#1b9de2"/><stop offset=".16" stop-color="#1595df"/><stop offset=".67" stop-color="#0680d7"/><stop offset="1" stop-color="#0078d4"/></linearGradient>
-          <radialGradient id="edge-d" cx="16720" cy="18747" r="9538" href="#edge-a"><stop offset=".72" stop-opacity="0"/><stop offset=".95" stop-opacity=".53"/><stop offset="1"/></radialGradient>
-          <radialGradient id="edge-e" cx="7130" cy="19866" r="14324" gradientTransform="matrix(.14843 -.98892 .79688 .1196 -8759 25542)" href="#edge-a"><stop offset=".76" stop-opacity="0"/><stop offset=".95" stop-opacity=".5"/><stop offset="1"/></radialGradient>
-          <radialGradient id="edge-f" cx="2523" cy="4680" r="20243" gradientTransform="matrix(-.03715 .99931 -2.12836 -.07913 13579 3530)" href="#edge-a"><stop offset="0" stop-color="#35c1f1"/><stop offset=".11" stop-color="#34c1ed"/><stop offset=".23" stop-color="#2fc2df"/><stop offset=".31" stop-color="#2bc3d2"/><stop offset=".67" stop-color="#36c752"/></radialGradient>
-          <radialGradient id="edge-g" cx="24247" cy="7758" r="9734" gradientTransform="matrix(.28109 .95968 -.78353 .22949 24510 -16292)" href="#edge-a"><stop offset="0" stop-color="#66eb6e"/><stop offset="1" stop-color="#66eb6e" stop-opacity="0"/></radialGradient>
-          <path id="edge-h" fill="url(#edge-b)" d="M24105 20053a9345 9345 0 01-1053 472 10202 10202 0 01-3590 646c-4732 0-8855-3255-8855-7432 0-1175 680-2193 1643-2729-4280 180-5380 4640-5380 7253 0 7387 6810 8137 8276 8137 791 0 1984-230 2704-456l130-44a12834 12834 0 006660-5282c220-350-168-757-535-565z"/>
-          <path fill="url(#edge-d)" opacity=".35" d="M24105 20053a9345 9345 0 01-1053 472 10202 10202 0 01-3590 646c-4732 0-8855-3255-8855-7432 0-1175 680-2193 1643-2729-4280 180-5380 4640-5380 7253 0 7387 6810 8137 8276 8137 791 0 1984-230 2704-456l130-44a12834 12834 0 006660-5282c220-350-168-757-535-565z"/>
-          <path fill="url(#edge-c)" d="M11571 25141a7913 7913 0 01-2273-2137 8145 8145 0 01-1514-4740 8093 8093 0 013093-6395 8082 8082 0 011373-859c312-148 846-414 1554-404a3236 3236 0 012569 1297 3184 3184 0 01636 1866c0-21 2446-7960-8005-7960-4390 0-8004 4166-8004 7820 0 2319 538 4170 1212 5604a12833 12833 0 007684 6757 12795 12795 0 003908 610c1414 0 2774-233 4045-656a7575 7575 0 01-6278-803z"/>
-          <path fill="url(#edge-e)" opacity=".4" d="M11571 25141a7913 7913 0 01-2273-2137 8145 8145 0 01-1514-4740 8093 8093 0 013093-6395 8082 8082 0 011373-859c312-148 846-414 1554-404a3236 3236 0 012569 1297 3184 3184 0 01636 1866c0-21 2446-7960-8005-7960-4390 0-8004 4166-8004 7820 0 2319 538 4170 1212 5604a12833 12833 0 007684 6757 12795 12795 0 003908 610c1414 0 2774-233 4045-656a7575 7575 0 01-6278-803z"/>
-          <path fill="url(#edge-f)" d="M16231 15886c-80 105-330 250-330 566 0 260 170 512 472 723 1438 1003 4149 868 4156 868a5954 5954 0 003027-839 6147 6147 0 001133-850 6180 6180 0 001910-4437c26-2242-796-3732-1133-4392-2120-4141-6694-6525-11668-6525-7011 0-12703 5635-12798 12620 47-3654 3679-6605 7996-6605 350 0 2346 34 4200 1007 1634 858 2490 1894 3086 2921 618 1067 728 2415 728 2952s-271 1333-780 1990z"/>
-          <path fill="url(#edge-g)" d="M16231 15886c-80 105-330 250-330 566 0 260 170 512 472 723 1438 1003 4149 868 4156 868a5954 5954 0 003027-839 6147 6147 0 001133-850 6180 6180 0 001910-4437c26-2242-796-3732-1133-4392-2120-4141-6694-6525-11668-6525-7011 0-12703 5635-12798 12620 47-3654 3679-6605 7996-6605 350 0 2346 34 4200 1007 1634 858 2490 1894 3086 2921 618 1067 728 2415 728 2952s-271 1333-780 1990z"/>
-        </svg>
-      </div>
-      <!-- Brave -->
-      <div class="browser-icon" title="Brave">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 2770 2770">
-          <linearGradient id="brave-a" y1="51%" y2="51%"><stop offset=".4" stop-color="#f50"/><stop offset=".6" stop-color="#ff2000"/></linearGradient>
-          <linearGradient id="brave-b" x1="2%" y1="51%" y2="51%"><stop offset="0" stop-color="#ff452a"/><stop offset="1" stop-color="#ff2000"/></linearGradient>
-          <path fill="url(#brave-a)" d="M2395 723l60-147-170-176c-92-92-288-38-288-38l-222-252H992L769 363s-196-53-288 37L311 575l60 147-75 218 250 953c52 204 87 283 234 387l457 310c44 27 98 74 147 74s103-47 147-74l457-310c147-104 182-183 234-387l250-953z"/>
-          <path fill="#fff" d="M1935 524s287 347 287 420c0 75-36 94-72 133l-215 230c-20 20-63 54-38 113 25 60 60 134 20 210-40 77-110 128-155 120a820 820 0 01-190-90c-38-25-160-126-160-165s126-110 150-124c23-16 130-78 132-102s2-30-30-90-88-140-80-192c10-52 100-80 167-105l207-78c16-8 12-15-36-20-48-4-183-22-244-5s-163 43-173 57c-8 14-16 14-7 62l58 315c4 40 12 67-30 77-44 10-117 27-142 27s-99-17-142-27-35-37-30-77c4-40 48-268 57-315 10-48 1-48-7-62-10-14-113-40-174-57-60-17-196 1-244 6-48 4-52 10-36 20l207 77c66 25 158 53 167 105 10 53-47 132-80 192s-32 66-30 90 110 86 132 102c24 15 150 85 150 124s-119 140-159 165a820 820 0 01-190 90c-45 8-115-43-156-120-40-76-4-150 20-210 25-60-17-92-38-113l-215-230c-35-37-71-57-71-131s287-420 287-420l273 44c32 0 103-27 168-50 65-20 110-22 110-22s44 0 110 22 136 50 168 50c33 0 275-47 275-47zm-215 1328c18 10 7 32-10 44l-254 198c-20 20-52 50-73 50s-52-30-73-50a13200 13200 0 00-255-198c-16-12-27-33-10-44l150-80a870 870 0 01188-73c15 0 110 34 187 73l150 80z"/>
-          <path fill="url(#brave-b)" d="M1999 363l-224-253H992L769 363s-196-53-288 37c0 0 260-23 350 123l276 47c32 0 103-27 168-50 65-20 110-22 110-22s44 0 110 22 136 50 168 50c33 0 275-47 275-47 90-146 350-123 350-123-92-92-288-38-288-38"/>
-        </svg>
-      </div>
-      <!-- Opera -->
-      <div class="browser-icon" title="Opera">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 1090 1090">
-          <linearGradient id="opera-a" x1="461" x2="461" y1="59" y2="1033" gradientUnits="userSpaceOnUse"><stop offset=".6" stop-color="#ff1b2d"/><stop offset="1" stop-color="#a70014"/></linearGradient>
-          <linearGradient id="opera-b" x1="714" x2="714" y1="116" y2="978" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9c0000"/><stop offset=".7" stop-color="#ff4b4b"/></linearGradient>
-          <path fill="url(#opera-a)" d="M545 42.5a502.5 502.5 0 10334.9 877.1 362.4 362.4 0 01-201.4 61.5c-119.7 0-226.8-59.4-299-153-55.6-65.6-91.5-162.5-94-271.3V533c2.5-108.8 38.4-205.8 94-271.3 72-93.6 179.3-153 299-153 73.6 0 142.5 22.5 201.4 61.6a500.8 500.8 0 00-333-127.9h-2z"/>
-          <path fill="url(#opera-b)" d="M379.6 261.8c46-54.4 105.7-87.3 170.7-87.3 146.3 0 265 166 265 370.4 0 204.6-118.6 370.4-265 370.4-65 0-124.6-32.8-170.7-87.2 72 93.6 179.2 153 299 153A363 363 0 00880 919.6 501 501 0 001047.5 545a501.1 501.1 0 00-167.6-374.6 362.4 362.4 0 00-201.4-61.5c-119.7 0-226.8 59.4-299 153"/>
-        </svg>
-      </div>
-      <!-- Vivaldi -->
-      <div class="browser-icon" title="Vivaldi">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 1900 1900">
-          <path fill="#ef3939" d="M944 1830c386 0 600 0 740-140s140-354 140-740 0-600-140-740S1330 70 944 70s-600 0-740 140S64 564 64 950s0 600 140 740 354 140 740 140z"/>
-          <path fill="#fff" d="M1407 484a657.9 657.9 0 00-932 0 660.9 660.9 0 000 933 657.9 657.9 0 00932 0 660.9 660.9 0 000-933zm-39 304l-326 567c-20 35-49 56-90 59-45 3-80-16-103-55L519 786c-42-73 5-162 89-166 44-2 78 18 101 57 31 52 61 105 91 158l66 114c33 55 80 85 144 89 90 5 174-60 185-156 1-7 1-14 2-18 0-31-6-57-19-82-34-68 2-143 75-160 60-13 121 31 129 91 4 27-1 52-14 75z"/>
-        </svg>
-      </div>
-      <!-- Arc -->
-      <div class="browser-icon" title="Arc">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 82 68">
-          <path d="m28.8 51.97 6.35-13.36c-4.85-1.03-9.73-4.03-12.49-7.68l-6.64 13.96c3.69 3.13 8.12 5.59 12.78 7.08" fill="#1a007f"/>
-          <path d="M55.3 30.53c-3.19 3.91-7.62 6.81-12.36 7.94l6.33 13.32c4.62-1.56 8.94-4.08 12.67-7.31L55.3 30.53z" fill="#4e000a"/>
-          <path d="m16.02 44.89-3.32 6.98c-1.69 3.55-.42 7.92 3.06 9.77 3.69 1.96 8.23.43 10.01-3.3l3.03-6.37a37.885 37.885 0 0 1-12.78-7.08" fill="#1a007f"/>
-          <path d="M68.48 15.29a7.29 7.29 0 0 0-8.58 5.72c-.7 3.5-2.34 6.76-4.6 9.53l6.63 13.96c6.12-5.31 10.64-12.54 12.26-20.63.79-3.96-1.77-7.8-5.71-8.58" fill="#ff9396"/>
-          <path d="M42.94 38.47c-1.42.34-2.87.52-4.32.52-1.13 0-2.3-.13-3.47-.38-4.85-1.03-9.73-4.03-12.49-7.68-.69-.91-1.25-1.86-1.64-2.83-1.51-3.73-5.76-5.53-9.49-4.03C7.8 25.58 6 29.83 7.5 33.56c1.71 4.24 4.73 8.13 8.52 11.33a37.84 37.84 0 0 0 12.77 7.08c3.21 1.03 6.54 1.6 9.82 1.6 3.64 0 7.23-.63 10.65-1.78l-6.32-13.32z" fill="#002dc8"/>
-          <path d="m65.43 51.84-3.5-7.36-6.63-13.95-.01.01s0-.01.01-.01l-9.64-20.28a7.292 7.292 0 0 0-6.58-4.16c-2.81 0-5.37 1.62-6.58 4.16l-9.83 20.68c2.76 3.65 7.64 6.65 12.49 7.68l3.18-6.68c.3-.63 1.2-.63 1.5 0l3.11 6.54h.02-.02l6.33 13.32 3.11 6.54a7.28 7.28 0 0 0 6.59 4.16c.65 0 1.3-.09 1.94-.27 4.39-1.21 6.47-6.26 4.51-10.38" fill="#ff536a"/>
-        </svg>
+      <div class="hero-demo"><HeroDemo locale={locale} /></div>
+    </div>
+
+    <div class="shell support">
+      <BrowserIcons />
+      <div class="launches">
+        <a href="https://unikorn.vn/p/tabrest?ref=embed-tabrest" target="_blank" rel="noopener noreferrer">
+          <img src="https://unikorn.vn/api/widgets/badge/tabrest?theme=light" alt="TabRest on Unikorn.vn" width="176" height="44" loading="lazy" />
+        </a>
+        <a href="https://launch.j2team.dev/products/tabrest?utm_source=badge-launched&utm_medium=badge&utm_campaign=badge-tabrest" target="_blank" rel="noopener noreferrer">
+          <img src="https://launch.j2team.dev/badge/tabrest/neutral" alt="TabRest - Launched on J2TEAM Launch" width="205" height="44" loading="lazy" />
+        </a>
       </div>
     </div>
-    <p class="mt-3 text-xs text-text-muted dark:text-text-muted-dark opacity-75">
-      {t.hero.subtext}
-    </p>
-    <div class="mt-6 flex items-center justify-center gap-4 flex-wrap">
-      <a href="https://unikorn.vn/p/tabrest?ref=embed-tabrest" target="_blank">
-        <img src="https://unikorn.vn/api/widgets/badge/tabrest?theme=light" alt="TabRest on Unikorn.vn" class="h-10 sm:h-12 w-auto" loading="lazy" />
-      </a>
-      <a href="https://launch.j2team.dev/products/tabrest?utm_source=badge-launched&utm_medium=badge&utm_campaign=badge-tabrest" target="_blank" rel="noopener noreferrer">
-        <img src="https://launch.j2team.dev/badge/tabrest/neutral" alt="TabRest - Launched on J2TEAM Launch" class="h-9 sm:h-11 w-auto" loading="lazy" />
-      </a>
+  </section>
+
+  <section id="problem" class="section band">
+    <div class="shell">
+      <h2>{t.problem.title}</h2>
+      <div class="compare">
+        {comparison.map((side) => (
+          <div class:list={['side', `side-${side.icon}`]}>
+            <h3>{side.title}</h3>
+            <div class="ram" data-reveal="bar" style={`--share:${side.share}`}>
+              <span class="ram-fill"></span>
+              <span class="ram-amount">{side.amount}</span>
+            </div>
+            <ul>
+              {side.items.map((item) => (
+                <li><Icon name={side.icon} size={20} strokeWidth={2.5} /><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="savings" data-reveal="mark" set:html={savings} />
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Problem Section -->
-<section id="problem" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-card-light dark:bg-card-dark">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary dark:text-primary-light mb-12">
-      {t.problem.title}
-    </h2>
+  <section id="features" class="section">
+    <div class="shell">
+      <h2>{t.features.title}</h2>
+      <p class="lead">{t.features.subtitle}</p>
+      <FeatureGrid locale={locale} />
+    </div>
+  </section>
 
-    <div class="grid md:grid-cols-2 gap-8 items-center">
-      <!-- Before -->
-      <div class="p-8 rounded-xl border-2 border-danger bg-background-light dark:bg-background-dark">
-        <div class="text-4xl mb-4">😰</div>
-        <h3 class="text-2xl font-bold text-danger mb-4">{t.problem.before}</h3>
-        <ul class="space-y-3 text-text-muted dark:text-text-muted-dark">
-          {t.problem.beforeItems.map(item => (
-            <li class="flex items-start gap-2">
-              <span class="text-danger flex-shrink-0 mt-0.5"><Icon name="x" size={20} strokeWidth={2.5} /></span>
-              <span>{item}</span>
+  <section id="how-it-works" class="section band">
+    <div class="shell how">
+      <div>
+        <h2>{t.howItWorks.title}</h2>
+        <p class="lead">{t.howItWorks.subtitle}</p>
+        <ol class="steps" data-reveal="steps">
+          {t.howItWorks.steps.map((step, index) => (
+            <li>
+              <span class="step-number">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
+        <a class="btn btn-primary" href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer">
+          {t.howItWorks.cta}<Icon name="arrowRight" size={18} class="btn-arrow" />
+        </a>
       </div>
-
-      <!-- After -->
-      <div class="p-8 rounded-xl border-2 border-success bg-background-light dark:bg-background-dark">
-        <div class="text-4xl mb-4">😌</div>
-        <h3 class="text-2xl font-bold text-success mb-4">{t.problem.after}</h3>
-        <ul class="space-y-3 text-text-muted dark:text-text-muted-dark">
-          {t.problem.afterItems.map(item => (
-            <li class="flex items-start gap-2">
-              <span class="text-success flex-shrink-0 mt-0.5"><Icon name="check" size={20} strokeWidth={2.5} /></span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+      <div class="shot" data-reveal="tilt">
+        <Image src={popup} alt="TabRest popup" widths={[349, 698]} sizes="22rem" loading="lazy" />
       </div>
     </div>
+  </section>
 
-    <div class="mt-12 text-center">
-      <p class="text-2xl sm:text-3xl font-bold text-primary dark:text-primary-light" set:html={t.problem.savings.replace('<highlight>', '<span class="text-success">').replace('</highlight>', '</span>')} />
+  <section id="faq" class="section">
+    <div class="shell faq">
+      <div class="faq-head">
+        <h2>{t.faq.title}</h2>
+        <p class="lead">{t.faq.subtitle}</p>
+      </div>
+      <div data-reveal="stagger">
+        {t.faq.items.map((item) => (
+          <details name="faq">
+            <summary><span>{item.question}</span><Icon name="chevronDown" size={20} /></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- Features Section -->
-<section id="features" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-7xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary dark:text-primary-light mb-4">
-      {t.features.title}
-    </h2>
-    <p class="text-center text-text-muted dark:text-text-muted-dark mb-12 max-w-2xl mx-auto">
-      {t.features.subtitle}
-    </p>
+<script>
+  // Entrance effects. Content is visible in the markup and only animated once it scrolls into
+  // view, so nothing stays hidden when scripts or animations are unavailable.
+  const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {t.features.items.map(feature => (
-        <div class="p-6 rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark hover:shadow-lg transition-shadow">
-          <div class="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 dark:bg-primary-light/10 text-primary dark:text-primary-light">
-            <Icon name={feature.icon} size={28} />
-          </div>
-          <h3 class="text-xl font-bold text-primary dark:text-primary-light mb-2">
-            {feature.title}
-          </h3>
-          <p class="text-text-muted dark:text-text-muted-dark">
-            {feature.description}
-          </p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+  const rise = (el: Element, delay = 0) =>
+    el.animate(
+      [
+        { opacity: 0, transform: 'translateY(24px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 650, delay, easing: EASE, fill: 'backwards' },
+    );
 
-<!-- How It Works Section -->
-<section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-card-light dark:bg-card-dark">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary dark:text-primary-light mb-4">
-      {t.howItWorks.title}
-    </h2>
-    <p class="text-center text-text-muted dark:text-text-muted-dark mb-12 max-w-2xl mx-auto">
-      {t.howItWorks.subtitle}
-    </p>
+  function reveal(el: HTMLElement) {
+    el.classList.add('is-seen');
+    if (el.dataset.reveal === 'stagger') {
+      [...el.children].forEach((child, i) => rise(child, Math.min(i * 50, 400)));
+    } else if (el.dataset.reveal === 'steps') {
+      [...el.children].forEach((child, i) => rise(child, i * 160));
+    }
+  }
 
-    <div class="space-y-8">
-      {t.howItWorks.steps.map((step, index) => (
-        <div class="flex gap-6 items-start">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center text-xl font-bold">
-            {index + 1}
-          </div>
-          <div>
-            <h3 class="text-xl font-bold text-primary dark:text-primary-light mb-2">
-              {step.title}
-            </h3>
-            <p class="text-text-muted dark:text-text-muted-dark">
-              {step.description}
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          reveal(entry.target as HTMLElement);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+      // Skip what is already on screen (reload or jump link), so it does not blink.
+      if (el.getBoundingClientRect().top > window.innerHeight) observer.observe(el);
+    });
+  }
 
-    <div class="mt-12 text-center">
-      <a
-        href="https://chromewebstore.google.com/detail/tabrest-rest-your-tabs-fr/agajndkecodedlklmpnjgikglkpeopib"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-block px-8 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg font-semibold transition-colors"
-      >
-        {t.howItWorks.cta}
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ Section -->
-<section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary dark:text-primary-light mb-4">
-      {t.faq.title}
-    </h2>
-    <p class="text-center text-text-muted dark:text-text-muted-dark mb-12">
-      {t.faq.subtitle}
-    </p>
-
-    <div class="space-y-4">
-      {t.faq.items.map(item => (
-        <details class="group p-6 rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark">
-          <summary class="cursor-pointer font-semibold text-lg text-primary dark:text-primary-light list-none flex items-center justify-between">
-            <span>{item.question}</span>
-            <span class="transition-transform group-open:rotate-180">▼</span>
-          </summary>
-          <p class="mt-4 text-text-muted dark:text-text-muted-dark">
-            {item.answer}
-          </p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
+  document.querySelectorAll<HTMLElement>('[data-glow]').forEach((tile) => {
+    tile.addEventListener('pointermove', (event) => {
+      const box = tile.getBoundingClientRect();
+      tile.style.setProperty('--x', `${event.clientX - box.left}px`);
+      tile.style.setProperty('--y', `${event.clientY - box.top}px`);
+    });
+  });
+</script>
 
 <style>
-  .browser-icon {
-    opacity: 0.7;
-    transition: all 0.2s ease;
-    cursor: default;
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
   }
-  .browser-icon:hover {
+
+  .band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0.75rem 0 3rem;
+    font-size: 1.125rem;
+    color: var(--ink-2);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(8rem, 15vh, 11rem);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(50rem 34rem at 78% 30%, var(--glow), transparent 70%);
+  }
+
+  .hero > .shell {
+    position: relative;
+  }
+
+  /* Two layers of stars, visible in the dark theme only, twinkling out of step */
+  .sky span {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 31% 11%, var(--star), transparent),
+      radial-gradient(2.5px 2.5px at 47% 26%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 63% 9%, var(--star), transparent),
+      radial-gradient(2px 2px at 88% 14%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 6% 61%, var(--star), transparent),
+      radial-gradient(2px 2px at 41% 78%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 95% 57%, var(--star), transparent);
+    animation: twinkle 5s ease-in-out infinite;
+  }
+
+  .sky span:last-child {
+    transform: scaleX(-1);
+    animation-delay: -2.5s;
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .hero h1 span {
+    display: inline-block;
+  }
+
+  .hero-copy > p {
+    text-wrap: pretty;
+    word-break: auto-phrase;
+    max-width: 38ch;
+    margin-block: 1.5rem 2rem;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-copy > *,
+  .hero-demo {
+    animation: enter 750ms var(--ease-out) backwards;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  /* Leaves room above the window for the pillow and its z's */
+  .hero-demo {
+    margin-top: 2.5rem;
+    animation-delay: 240ms;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  .support {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(3rem, 6vw, 5rem) 3rem;
+  }
+
+  .launches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .launches img {
+    width: auto;
+    height: 2.75rem;
+  }
+
+  /* Before and after */
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 5rem);
+    margin-top: 3rem;
+  }
+
+  .side h3 {
+    margin-bottom: 1rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .ram {
+    position: relative;
+    height: 5.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  .ram-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+    transform: scaleX(var(--share));
+    transform-origin: 0 50%;
+  }
+
+  .is-seen .ram-fill {
+    animation: fill 1.4s var(--ease-out) backwards 150ms;
+  }
+
+  /* The label sits on the fill, so it waits for the fill to arrive */
+  .is-seen .ram-amount {
+    animation: appear 500ms var(--ease-out) backwards 450ms;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  .ram-amount {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-inline: 1.25rem;
+    font: 800 2.5rem / 1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--on-brand);
+  }
+
+  .side-check .ram-amount {
+    padding-left: calc(25% + 1.25rem);
+    color: var(--ink);
+  }
+
+  .side ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    color: var(--ink-2);
+  }
+
+  .side li {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .side li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .side-check li :global(svg) {
+    color: var(--brand);
+  }
+
+  .savings {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    font: 700 clamp(1.625rem, 3.6vw, 2.75rem) / 1.25 var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .savings :global(mark) {
+    padding-inline: 0.15em;
+    border-radius: 0.2em;
+    color: inherit;
+    --tint: color-mix(in srgb, var(--brand) 24%, transparent);
+    background: linear-gradient(var(--tint), var(--tint)) 0 0 / 100% 100% no-repeat;
+  }
+
+  .savings.is-seen :global(mark) {
+    animation: highlight 1s var(--ease-out) backwards 250ms;
+  }
+
+  @keyframes highlight {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+
+  /* How it works */
+  .how {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+    align-items: center;
+  }
+
+  .steps li {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 3.25rem;
+    bottom: 0.5rem;
+    left: 1.375rem;
+    width: 2px;
+    background: var(--line);
+    transform-origin: 50% 0;
+  }
+
+  .steps.is-seen li::before {
+    animation: draw 700ms var(--ease-out) backwards 500ms;
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  .step-number {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--brand);
+    font: 750 1.125rem var(--font-display);
+  }
+
+  .steps h3 {
+    margin-bottom: 0.375rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .steps p {
+    max-width: 56ch;
+    color: var(--ink-2);
+  }
+
+  .shot {
+    justify-self: center;
+    width: 100%;
+    max-width: 21rem;
+    perspective: 70rem;
+  }
+
+  .shot :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    outline: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transform: rotateY(-8deg) rotateX(3deg);
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .shot:hover :global(img) {
+    transform: none;
+  }
+
+  .shot.is-seen :global(img) {
+    animation: settle 1.1s var(--ease-out) backwards;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: rotateY(-32deg) rotateX(8deg) scale(0.92);
+    }
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .faq-head {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .faq details {
+    interpolate-size: allow-keywords;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq details:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq details::details-content {
+    overflow: hidden;
+    block-size: 0;
+    opacity: 0;
+    transition:
+      block-size 350ms var(--ease-out),
+      opacity 350ms var(--ease-out),
+      content-visibility 350ms allow-discrete;
+  }
+
+  .faq details[open]::details-content {
+    block-size: auto;
     opacity: 1;
-    transform: scale(1.15);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.375rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+    transition: color 200ms var(--ease-out);
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary:hover {
+    color: var(--brand);
+  }
+
+  .faq summary :global(svg) {
+    flex-shrink: 0;
+    transition: transform 350ms var(--ease-out);
+  }
+
+  .faq details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .faq details p {
+    max-width: 65ch;
+    padding-bottom: 1.5rem;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .compare,
+    .how,
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faq-head {
+      position: static;
+    }
+
+    .faq .lead {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Japanese and Chinese glyphs need looser setting than Latin ones */
+  :global(:lang(ja)) h1,
+  :global(:lang(zh)) h1,
+  :global(:lang(ja)) h2,
+  :global(:lang(zh)) h2 {
+    letter-spacing: 0;
+    line-height: 1.25;
+    word-break: auto-phrase;
+  }
+
+  :global(:lang(ja)) .hero h1 {
+    font-size: clamp(2.125rem, 3.8vw, 3.25rem);
+  }
+
+  /* Stacked Vietnamese diacritics collide at Latin display leading */
+  :global(:lang(vi)) .hero h1 {
+    line-height: 1.16;
   }
 </style>

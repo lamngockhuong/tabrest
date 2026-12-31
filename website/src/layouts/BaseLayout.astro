@@ -63,13 +63,8 @@ const locales = getLocales();
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Theme -->
-    <meta name="theme-color" content="#4338CA" />
-  </head>
-  <body
-    class="bg-background-light dark:bg-background-dark text-text dark:text-text-dark min-h-screen font-sans"
-  >
-    <slot />
-    <BackToTop />
+    <meta name="theme-color" content="#4F3CC9" />
+    <!-- Runs before first paint, so the page never flashes the wrong theme -->
     <script is:inline>
       const theme =
         localStorage.getItem('theme') ||
@@ -78,5 +73,11 @@ const locales = getLocales();
           : 'light');
       document.documentElement.classList.toggle('dark', theme === 'dark');
     </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-text dark:text-text-dark min-h-screen font-sans"
+  >
+    <slot />
+    <BackToTop />
   </body>
 </html>

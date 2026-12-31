@@ -1,41 +1,182 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/hanken-grotesk";
 @plugin "@tailwindcss/typography";
 
 /* Enable class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* Light theme colors */
-  --color-primary: #4338CA;
-  --color-primary-hover: #3730A3;
-  --color-primary-light: #818CF8;
-  --color-secondary: #6366F1;
-  --color-accent: #7C3AED;
-  --color-background-light: #F5F3FF;
-  --color-background-dark: #0F0B1A;
-  --color-card-light: #FFFFFF;
-  --color-card-dark: #1A1528;
-  --color-text: #312E81;
-  --color-text-muted: #64748B;
-  --color-text-dark: #E8E2F4;
-  --color-text-muted-dark: #9B8FAD;
-  --color-border-light: #E0E7FF;
-  --color-border-dark: rgba(255, 255, 255, 0.1);
-  --color-success: #059669;
-  --color-warning: #D97706;
-  --color-danger: #DC2626;
+/* Tokens that flip with the theme. Violet is the brand; lamp yellow only ever means "awake". */
+:root {
+  color-scheme: light;
+  --bg: #f6f4fd;
+  --surface: #ffffff;
+  --surface-2: #ece8fa;
+  --ink: #211a3d;
+  --ink-2: #5a5275;
+  --line: #ddd6f1;
+  --brand: #4f3cc9;
+  --brand-hover: #3f2fab;
+  --on-brand: #ffffff;
+  --lamp: #f2b63c;
+  --lamp-ink: #8a5600;
+  --lamp-soft: #fdf0d2;
+  --glow: rgb(122 98 235 / 0.16);
+  --shadow: 0 2px 4px rgb(49 30 120 / 0.05), 0 12px 28px rgb(49 30 120 / 0.08), 0 32px 64px rgb(49 30 120 / 0.1);
+  --star: transparent;
+}
 
-  /* Font family */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.dark {
+  color-scheme: dark;
+  --bg: #0e0a1b;
+  --surface: #171227;
+  --surface-2: #231c3a;
+  --ink: #ede8fa;
+  --ink-2: #aba1c6;
+  --line: #2d2547;
+  --brand: #a99bff;
+  --brand-hover: #c0b6ff;
+  --on-brand: #160f2e;
+  --lamp: #f6c667;
+  --lamp-ink: #f6c667;
+  --lamp-soft: #352a1c;
+  --glow: rgb(139 118 255 / 0.2);
+  --shadow: 0 2px 4px rgb(3 1 10 / 0.3), 0 12px 28px rgb(3 1 10 / 0.35), 0 32px 64px rgb(3 1 10 / 0.4);
+  --star: #d9d0ff;
+}
+
+@theme {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+
+  /* Light and dark pairs used by the docs, header and footer */
+  --color-primary: #4f3cc9;
+  --color-primary-hover: #3f2fab;
+  --color-primary-light: #a99bff;
+  --color-background-light: #f6f4fd;
+  --color-background-dark: #0e0a1b;
+  --color-card-light: #ffffff;
+  --color-card-dark: #171227;
+  --color-text: #211a3d;
+  --color-text-muted: #5a5275;
+  --color-text-dark: #ede8fa;
+  --color-text-muted-dark: #aba1c6;
+  --color-border-light: #ddd6f1;
+  --color-border-dark: #2d2547;
+  --color-danger: #dc2626;
+
+  --font-sans: "Hanken Grotesk Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Hiragino Sans", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade between pages where the browser supports it */
+@view-transition {
+  navigation: auto;
+}
+
+/* The theme switch grows out of the toggle button (see ThemeToggle.astro) */
+html.theme-switching::view-transition-old(root) {
+  animation: none;
+}
+
+html.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 550ms var(--ease-out);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Shared building blocks */
+.shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 650;
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+.btn-quiet {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-quiet:hover {
+  border-color: var(--brand);
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -43,10 +184,24 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border-light);
+  background: var(--line);
   border-radius: 4px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: var(--color-border-dark);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

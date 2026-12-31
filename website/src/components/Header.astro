@@ -3,6 +3,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { useTranslations, getLocalizedPath, type Locale } from '../i18n';
+import { CHROME_STORE_URL, GITHUB_URL } from '../links';
 
 interface Props {
   locale?: Locale;
@@ -18,42 +19,47 @@ const navLinks = [
   { href: `${homeLink}#how-it-works`, label: t.header.howItWorks },
   { href: `${homeLink}#faq`, label: t.header.faq },
   { href: getLocalizedPath('/docs/getting-started', locale), label: t.header.docs },
-  { href: 'https://github.com/lamngockhuong/tabrest', label: t.header.github, external: true },
+  { href: GITHUB_URL, label: t.header.github, external: true },
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-border-light dark:border-border-dark">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<header class="site-header fixed top-0 left-0 right-0 z-50">
+  <nav class="shell h-16 flex items-center justify-between">
     <!-- Logo -->
-    <a href={homeLink} class="flex items-center gap-2 font-bold text-xl text-primary dark:text-primary-light hover:opacity-80 transition-opacity">
-      <img src="/logo.svg" alt="TabRest" class="w-8 h-8" />
+    <a href={homeLink} class="flex items-center gap-2 logo font-display font-bold text-xl">
+      <img src="/logo.svg" alt="" class="w-9 h-9" />
       <span>TabRest</span>
     </a>
 
     <!-- Desktop Navigation -->
-    <div class="hidden md:flex items-center gap-6">
+    <div class="hidden lg:flex items-center gap-7">
       {navLinks.map(link => (
         <a
           href={link.href}
           target={link.external ? '_blank' : undefined}
           rel={link.external ? 'noopener noreferrer' : undefined}
-          class="text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+          class="nav-link"
         >
           {link.label}
         </a>
       ))}
-      <LanguageSwitcher currentLocale={locale} currentPath={currentPath} />
-      <ThemeToggle />
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher currentLocale={locale} currentPath={currentPath} />
+        <ThemeToggle />
+        <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" class="btn btn-primary header-cta">{t.hero.cta}</a>
+      </div>
     </div>
 
     <!-- Mobile Menu Button & Controls -->
-    <div class="md:hidden flex items-center gap-2">
+    <div class="lg:hidden flex items-center gap-2">
       <LanguageSwitcher currentLocale={locale} currentPath={currentPath} />
       <ThemeToggle />
       <button
         id="mobile-menu-toggle"
-        class="p-2 rounded-lg border border-border-light dark:border-border-dark hover:bg-card-light dark:hover:bg-card-dark transition-colors"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-border-light dark:border-border-dark hover:bg-card-light dark:hover:bg-card-dark transition-colors"
         aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
       >
         <svg class="w-6 h-6 text-text-muted dark:text-text-muted-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -63,14 +69,14 @@ const navLinks = [
   </nav>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
-    <div class="px-4 py-4 space-y-3">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
+    <div class="shell py-2">
       {navLinks.map(link => (
         <a
           href={link.href}
           target={link.external ? '_blank' : undefined}
           rel={link.external ? 'noopener noreferrer' : undefined}
-          class="block text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
+          class="block py-3 text-text-muted dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-light transition-colors"
         >
           {link.label}
         </a>
@@ -88,7 +94,61 @@ const navLinks = [
         menu?.classList.toggle('hidden');
       } else if (e.target.closest('#mobile-menu a')) {
         menu?.classList.add('hidden');
+      } else {
+        return;
       }
+      document
+        .getElementById('mobile-menu-toggle')
+        ?.setAttribute('aria-expanded', String(!menu?.classList.contains('hidden')));
     });
   }
 </script>
+
+<style>
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo img {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .logo:hover img {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.5rem;
+    color: var(--ink-2);
+    transition: color 200ms var(--ease-out);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-cta {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    white-space: nowrap;
+  }
+</style>
