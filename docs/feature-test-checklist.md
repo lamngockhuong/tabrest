@@ -222,6 +222,8 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Save YouTube timestamp` ON.
 - [ ] Play a YouTube video to 1:00 then unload the tab.
 - [ ] Reload the discarded tab → playback resumes ≥ 0:55.
+- [ ] Same on a slow network (DevTools throttling, video loads after more than 5 s) → still resumes; closing the tab before the video loads keeps its entry in `youtube_timestamps`.
+- [ ] Click the progress bar while the video still loads → it starts where you clicked, not at the saved position.
 - [ ] Visit > 7 days later → cache expired (manual: unload the tab again, then, before reopening it, set `savedAt` back in `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Scroll Position Restore

@@ -453,7 +453,8 @@ service-worker.js
 
 // Saved state for the sender's own tab, removed once handed back
 { action: "takeScrollPosition" }    // -> { position: {x, y} | null }, matched on sender.url
-{ action: "takeYouTubeTimestamp" }  // -> { playback: {timestamp, duration} | null }, video ID from sender.url
+{ action: "takeYouTubeTimestamp" }  // -> { playback: {timestamp, duration} | null }, video ID from sender.url;
+                                    // sent once the video can seek, so an unused position stays stored
 
 // Form-modified flag for the sender's own tab and document
 { action: "markFormModified" }

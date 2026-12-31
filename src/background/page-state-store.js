@@ -126,6 +126,18 @@ export async function takeScrollPosition(tabId, url) {
 // Also false for an entry without a usable save time
 const isRecentPlayback = (saved, now) => now - saved?.savedAt <= YOUTUBE_TIMESTAMP_MAX_AGE_MS;
 
+const youTubeWrites = createWriteQueue();
+
+// Change the stored playback times; nothing is written when mutate returns false
+function updateYouTubeTimestamps(mutate) {
+  return youTubeWrites.run(async () => {
+    const data = await chrome.storage.local.get(YOUTUBE_TIMESTAMPS_KEY);
+    const timestamps = data[YOUTUBE_TIMESTAMPS_KEY] || {};
+    if (mutate(timestamps))
+      await chrome.storage.local.set({ [YOUTUBE_TIMESTAMPS_KEY]: timestamps });
+  });
+}
+
 /**
  * Save the playback time a YouTube tab reported before it is discarded.
  * @param {string} url - the tab URL as the browser reports it
@@ -136,14 +148,14 @@ export async function saveYouTubeTimestamp(url, playback) {
   const { timestamp, duration } = playback || {};
   if (!videoId || !isNonNegative(timestamp) || !isNonNegative(duration)) return;
 
-  const data = await chrome.storage.local.get(YOUTUBE_TIMESTAMPS_KEY);
-  const timestamps = data[YOUTUBE_TIMESTAMPS_KEY] || {};
-  const now = Date.now();
-  for (const [key, val] of Object.entries(timestamps)) {
-    if (!isRecentPlayback(val, now)) delete timestamps[key];
-  }
-  timestamps[videoId] = { timestamp, duration, savedAt: now };
-  await chrome.storage.local.set({ [YOUTUBE_TIMESTAMPS_KEY]: timestamps });
+  await updateYouTubeTimestamps((timestamps) => {
+    const now = Date.now();
+    for (const [key, val] of Object.entries(timestamps)) {
+      if (!isRecentPlayback(val, now)) delete timestamps[key];
+    }
+    timestamps[videoId] = { timestamp, duration, savedAt: now };
+    return true;
+  });
 }
 
 /**
@@ -155,12 +167,15 @@ export async function saveYouTubeTimestamp(url, playback) {
 export async function takeYouTubeTimestamp(url) {
   const videoId = youTubeVideoId(url);
   if (!videoId) return null;
-  const data = await chrome.storage.local.get(YOUTUBE_TIMESTAMPS_KEY);
-  const timestamps = data[YOUTUBE_TIMESTAMPS_KEY] || {};
-  const saved = timestamps[videoId];
-  if (!saved) return null;
-  delete timestamps[videoId];
-  await chrome.storage.local.set({ [YOUTUBE_TIMESTAMPS_KEY]: timestamps });
-  if (!isRecentPlayback(saved, Date.now())) return null;
-  return { timestamp: saved.timestamp, duration: saved.duration };
+  let taken = null;
+  await updateYouTubeTimestamps((timestamps) => {
+    const saved = timestamps[videoId];
+    if (!saved) return false;
+    delete timestamps[videoId];
+    if (isRecentPlayback(saved, Date.now())) {
+      taken = { timestamp: saved.timestamp, duration: saved.duration };
+    }
+    return true;
+  });
+  return taken;
 }

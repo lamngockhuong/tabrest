@@ -12,69 +12,72 @@ function getCurrentPlayback() {
   return { timestamp, duration: Math.floor(video.duration) };
 }
 
-// Wait for video to have metadata loaded
-function waitForVideoReady(video, timeout = 5000) {
-  return new Promise((resolve) => {
-    if (video.readyState >= 1) return resolve(true); // HAVE_METADATA or higher
+const watchedVideoId = () => new URLSearchParams(window.location.search).get("v");
 
-    const onReady = () => {
-      video.removeEventListener("loadedmetadata", onReady);
-      resolve(true);
-    };
-    video.addEventListener("loadedmetadata", onReady);
-    setTimeout(() => {
-      video.removeEventListener("loadedmetadata", onReady);
-      resolve(false);
-    }, timeout);
-  });
+const SEEK_KEY_RE = /^(Arrow(Left|Right)|Home|End|[0-9jl])$/i;
+const TEXT_FIELDS = "input, textarea, [contenteditable]";
+
+// A link to another time of the video being watched, such as a chapter
+function isTimeLink(link) {
+  if (!link) return false;
+  const params = new URL(link.href, window.location.href).searchParams;
+  return params.has("t") && params.get("v") === watchedVideoId();
 }
 
-// Restore timestamp on page load
-async function restoreTimestamp() {
-  if (!new URLSearchParams(window.location.search).get("v")) return;
-
-  try {
-    const response = await chrome.runtime.sendMessage({ action: "takeYouTubeTimestamp" });
-    const saved = response?.playback;
-    if (!saved) return;
-
-    // Wait for video element
-    const video = await waitForVideo();
-    if (!video) return;
-
-    // Wait for video metadata to be loaded before seeking
-    const ready = await waitForVideoReady(video);
-    if (!ready) return;
-
-    // Only restore if not near end (last 30s)
-    if (saved.timestamp < saved.duration - 30) {
-      video.currentTime = saved.timestamp;
-    }
-  } catch {
-    // Ignore errors during restore
+// True for a click or key press the user makes to choose a place in the video
+function isUserSeek(event) {
+  if (!event.isTrusted) return false;
+  if (event.altKey || event.ctrlKey || event.metaKey) return false;
+  if (event.type === "pointerdown") {
+    // Other buttons and Shift open a menu, a tab or a window
+    if (event.button !== 0 || event.shiftKey) return false;
+    const { target } = event;
+    return !!target?.closest?.(".ytp-progress-bar") || isTimeLink(target?.closest?.("a[href]"));
   }
+  return SEEK_KEY_RE.test(event.key) && !event.target?.closest?.(TEXT_FIELDS);
 }
 
-// Wait for video element to appear
-function waitForVideo(timeout = 5000) {
-  return new Promise((resolve) => {
+// Seek to the saved position once the video can seek, however long that takes.
+// The service worker forgets a position when it hands it over, so ask only then:
+// a tab closed or unloaded while its video still loads keeps the position.
+function restoreTimestamp() {
+  const videoId = watchedVideoId();
+  if (!videoId) return;
+
+  let userSeeked = false;
+  const onInput = (event) => {
+    userSeeked ||= isUserSeek(event);
+  };
+
+  // Media events do not bubble, but they can be captured on the document. That
+  // also covers a video element added later.
+  const onMetadata = async () => {
     const video = document.querySelector("video");
-    if (video) return resolve(video);
+    if (!(video?.readyState >= 1)) return; // HAVE_METADATA or higher
+    document.removeEventListener("loadedmetadata", onMetadata, true);
 
-    const observer = new MutationObserver(() => {
-      const video = document.querySelector("video");
-      if (video) {
-        observer.disconnect();
-        resolve(video);
+    try {
+      if (watchedVideoId() !== videoId) return;
+      const response = await chrome.runtime.sendMessage({ action: "takeYouTubeTimestamp" });
+      const saved = response?.playback;
+      if (!saved || userSeeked || watchedVideoId() !== videoId) return;
+
+      // Only restore if not near end (last 30s)
+      if (saved.timestamp < saved.duration - 30) {
+        video.currentTime = saved.timestamp;
       }
-    });
+    } catch {
+      // Ignore errors during restore
+    } finally {
+      document.removeEventListener("pointerdown", onInput, true);
+      document.removeEventListener("keydown", onInput, true);
+    }
+  };
 
-    observer.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => {
-      observer.disconnect();
-      resolve(null);
-    }, timeout);
-  });
+  document.addEventListener("pointerdown", onInput, true);
+  document.addEventListener("keydown", onInput, true);
+  document.addEventListener("loadedmetadata", onMetadata, true);
+  onMetadata();
 }
 
 // Listen for messages from background
