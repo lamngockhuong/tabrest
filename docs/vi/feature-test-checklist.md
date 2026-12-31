@@ -262,12 +262,12 @@ Cấu hình tại `chrome://extensions/shortcuts`.
 - [ ] Ước lượng `RAM saved` tăng.
 - [ ] `Member since` phản ánh ngày cài đặt.
 - [ ] "Reset stats" về 0 và xác nhận qua toast.
-- [ ] Xóa `reviewPromptCompleted`, `reviewPromptDismissCount`, `promoDismissed` và `infoSlotRestUntil` khỏi `chrome.storage.local` trước. Khi tổng số tab đã giải phóng chưa đến 10, khu vực ghim ở đáy cửa sổ chỉ hiện thẻ giới thiệu một dự án của tác giả.
-- [ ] Sau khi đã giải phóng tổng cộng 10 tab, mỗi lần mở lại cửa sổ sẽ hiện lời mời đánh giá hoặc thẻ dự án, mỗi loại khoảng một nửa số lần. Các nút giải phóng tab không đổi vị trí.
-- [ ] Đóng một trong hai thì khu vực này để trống 7 ngày (`infoSlotRestUntil`). Đặt giá trị này về 0 để không phải chờ.
+- [ ] Xóa `reviewPromptCompleted`, `reviewPromptDismissCount`, `promoDismissed` và `infoSlotRestUntil` khỏi `chrome.storage.local` trước. Khi chưa giải phóng đủ 10 tab, phần ghim ở cuối cửa sổ chỉ hiện thẻ giới thiệu một dự án của tác giả.
+- [ ] Sau khi đã giải phóng tổng cộng 10 tab, mỗi lần mở lại cửa sổ sẽ thấy lời mời đánh giá hoặc thẻ dự án, tỷ lệ khoảng 50/50. Các nút giải phóng tab không đổi vị trí.
+- [ ] Sau khi đóng lời mời hoặc thẻ, phần này không hiện gì trong 7 ngày (`infoSlotRestUntil`). Đặt giá trị này về 0 để khỏi phải chờ.
 - [ ] Đóng thẻ dự án, khôi phục cài đặt mặc định, đặt `infoSlotRestUntil` về 0 rồi mở lại cửa sổ vài lần: thẻ dự án không hiện lại.
-- [ ] Khi đặt `infoSlotRestUntil` về 0 sau mỗi lần bỏ qua, lời mời đánh giá không hiện nữa sau hai lần bỏ qua hoặc sau khi chọn `Leave a review`.
-- [ ] Khi banner cấp quyền bảo vệ biểu mẫu đang chờ, khu vực này để trống.
+- [ ] Bỏ qua lời mời đánh giá hai lần, mỗi lần xong lại đặt `infoSlotRestUntil` về 0: lời mời không hiện nữa. Chọn `Leave a review` thì lời mời cũng không hiện lại.
+- [ ] Khi đang có banner xin quyền để bảo vệ biểu mẫu, phần này không hiện gì.
 
 ## 29. Sessions
 
