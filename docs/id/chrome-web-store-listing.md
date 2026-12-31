@@ -5,18 +5,22 @@
 Tempelkan konten di bawah ini ke kolom "What's new" di Chrome Web Store pada setiap rilis.
 
 ```
-BARU: Jeda Global
+PEMBONGKARAN LEBIH AKURAT:
+- Waktu tidak aktif sebuah tab kini dihitung sejak Anda meninggalkannya
+- Saat beberapa jendela terbuka, popup bekerja pada jendela tempat Anda membukanya
+- "Bongkar Tab Ini" membiarkan tab yang terlindungi tetap terbuka dan menjelaskan alasannya
+- Tab yang ditunda tetap ditunda setelah dibongkar
 
-Perlu menghentikan pembongkaran otomatis untuk sementara? Popup kini memiliki tombol jeda global yang membekukan TabRest selama 30 menit, 1 jam, 2 jam, atau hingga Anda melanjutkannya kembali. Cocok untuk presentasi, unduhan, atau kapan pun Anda ingin setiap tab tetap aktif.
+PERUBAHAN DI POPUP:
+- Ajakan memberi ulasan kini ada di bagian bawah, sehingga tombol bongkar tidak lagi bergeser
+- Di tempat yang sama dapat muncul tautan ke proyek lain dari pembuat. Setelah ditutup sekali, tautan itu tidak muncul lagi
 
-PENINGKATAN LAINNYA:
-- Buka UI TabRest di panel samping langsung dari header popup
-- Tab yang dibongkar kini mendapat cincin favicon sehingga Anda dapat mengenali tab yang tertidur secara sekilas
-- Menu konteks klik kanan yang dilokalkan
-- Pembongkaran saat startup yang lebih andal dan juga menangkap tab yang dipulihkan terlambat
+SELAIN ITU:
+- Pintasan "Bongkar tab saat ini" sekarang adalah Alt+Shift+U. Anda dapat mengubahnya di chrome://extensions/shortcuts
+- Kalimat yang lebih alami di semua 10 terjemahan
 
 PRIVASI:
-Semua pengaturan disimpan secara lokal di perangkat Anda. Laporan kesalahan anonim opsional tetap bersifat opt-in (dinonaktifkan secara default).
+Pengaturan disimpan di browser Anda dan hanya disinkronkan antarperangkat jika Anda menggunakan Chrome Sync. Laporan kesalahan anonim bersifat opsional dan nonaktif secara default.
 ```
 
 ## Short Description / Deskripsi Singkat
@@ -99,7 +103,7 @@ TabRest menggunakan API chrome.tabs.discard() bawaan Chrome. Tab yang dibuang:
 • Tidak ada pengumpulan data secara default
 • Laporan kesalahan anonim opsional (dinonaktifkan secara default, sepenuhnya transparan)
 • Saat diaktifkan: kesalahan dianonimkan, PII (URL, email, IP) dihapus, maksimal 100 laporan otomatis/hari, deduplikasi + sampling untuk mengurangi noise
-• Semua pengaturan disimpan secara lokal di perangkat Anda
+• Pengaturan disimpan di browser Anda dan hanya disinkronkan antarperangkat jika Anda menggunakan Chrome Sync
 • Popup dapat menampilkan tautan ke proyek lain dari pembuat. Setelah ditutup sekali, tautan itu tidak muncul lagi
 • Sumber terbuka: https://github.com/lamngockhuong/tabrest
 

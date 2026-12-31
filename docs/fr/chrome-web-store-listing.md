@@ -5,18 +5,22 @@
 Collez le contenu ci-dessous dans le champ "Nouveautés" du Chrome Web Store à chaque version.
 
 ```
-NOUVEAU : Pause globale
+UN DÉCHARGEMENT PLUS PRÉCIS :
+- Le temps d'inactivité d'un onglet est désormais compté à partir du moment où vous le quittez
+- Avec plusieurs fenêtres ouvertes, le popup agit sur la fenêtre dans laquelle vous l'avez ouvert
+- « Décharger l'onglet actuel » laisse ouvert un onglet protégé et vous explique pourquoi
+- Les onglets reportés le restent après leur déchargement
 
-Besoin d'arrêter le déchargement automatique un moment ? Le popup dispose désormais d'un bouton de pause globale qui gèle TabRest pendant 30 minutes, 1 heure, 2 heures, ou jusqu'à ce que vous repreniez. Idéal pour les présentations, les téléchargements, ou chaque fois que vous voulez que tous vos onglets restent actifs.
+CHANGEMENTS DANS LE POPUP :
+- L'invitation à laisser un avis se trouve maintenant tout en bas, les boutons de déchargement ne bougent donc plus
+- Au même endroit, un lien vers un autre projet de l'auteur peut s'afficher. Une fois fermé, il ne réapparaît plus
 
-AUTRES AMÉLIORATIONS :
-- Ouvrez l'interface de TabRest dans le panneau latéral directement depuis l'en-tête du popup
-- Les onglets déchargés reçoivent désormais un anneau de favicon pour repérer les onglets en veille d'un coup d'œil
-- Menu contextuel du clic droit localisé
-- Déchargement au démarrage plus fiable qui prend aussi en charge les onglets restaurés tardivement
+ET AUSSI :
+- Le raccourci « Décharger l'onglet actuel » est désormais Alt+Shift+U. Vous pouvez le modifier sur chrome://extensions/shortcuts
+- Des textes plus naturels dans les 10 traductions
 
 CONFIDENTIALITÉ :
-Tous les paramètres sont stockés localement sur votre appareil. Le rapport d'erreur anonyme facultatif reste en option d'adhésion (désactivé par défaut).
+Vos paramètres restent dans votre navigateur et ne sont synchronisés entre vos appareils que si vous utilisez Chrome Sync. Le rapport d'erreur anonyme est facultatif et désactivé par défaut.
 ```
 
 ## Short Description / Description courte
@@ -99,7 +103,7 @@ TabRest utilise l'API native Chrome tabs.discard(). Les onglets ignorés :
 • Aucune collecte de données par défaut
 • Rapport d'erreur anonyme facultatif (désactivé par défaut, entièrement transparent)
 • Lorsqu'il est activé : erreurs anonymisées, PII (URLs, e-mails, IPs) supprimées, max 100 rapports auto/jour, déduplication + échantillonnage pour réduire le bruit
-• Tous les paramètres stockés localement sur votre appareil
+• Vos paramètres restent dans votre navigateur et ne sont synchronisés entre vos appareils que si vous utilisez Chrome Sync
 • La fenêtre de l'extension peut afficher un lien vers un autre projet de l'auteur. Une fois fermé, il ne réapparaît plus
 • Open source : https://github.com/lamngockhuong/tabrest
 

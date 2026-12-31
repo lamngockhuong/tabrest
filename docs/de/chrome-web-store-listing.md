@@ -5,18 +5,22 @@
 Den folgenden Inhalt in das Feld "Was ist neu" des Chrome Web Store bei jeder Veröffentlichung einfügen.
 
 ```
-NEU: Globale Pause
+GENAUERES ENTLADEN:
+- Die inaktive Zeit eines Tabs zählt jetzt ab dem Moment, in dem Sie ihn verlassen
+- Bei mehreren offenen Fenstern wirkt das Popup auf das Fenster, in dem Sie es geöffnet haben
+- „Diesen entladen“ lässt einen geschützten Tab geöffnet und nennt Ihnen den Grund
+- Tabs im Snooze bleiben auch nach dem Entladen im Snooze
 
-Möchten Sie das automatische Entladen eine Weile stoppen? Das Popup hat jetzt einen globalen Pause-Schalter, der TabRest für 30 Minuten, 1 Stunde, 2 Stunden oder bis zur Fortsetzung einfriert. Ideal für Präsentationen, Downloads oder jederzeit, wenn alle Tabs aktiv bleiben sollen.
+ÄNDERUNGEN IM POPUP:
+- Die Bitte um eine Bewertung steht jetzt ganz unten, sodass die Schaltflächen zum Entladen nicht mehr verrutschen
+- An derselben Stelle kann ein Link zu einem anderen Projekt des Entwicklers erscheinen. Einmal geschlossen, erscheint er nicht wieder
 
-WEITERE VERBESSERUNGEN:
-- Die TabRest-Benutzeroberfläche direkt über die Popup-Kopfzeile in der Seitenleiste öffnen
-- Entladene Tabs erhalten jetzt einen Favicon-Ring, damit Sie schlafende Tabs auf einen Blick erkennen
-- Lokalisiertes Kontextmenü per Rechtsklick
-- Zuverlässigeres Entladen beim Start, das auch spät wiederhergestellte Tabs erfasst
+AUSSERDEM:
+- Das Tastenkürzel für „Aktuellen Tab entladen“ ist jetzt Alt+Shift+U. Sie können es unter chrome://extensions/shortcuts ändern
+- Natürlichere Formulierungen in allen 10 Übersetzungen
 
 DATENSCHUTZ:
-Alle Einstellungen werden lokal auf Ihrem Gerät gespeichert. Optionale anonyme Fehlerberichte bleiben opt-in (standardmäßig deaktiviert).
+Ihre Einstellungen bleiben in Ihrem Browser und werden nur dann zwischen Ihren Geräten synchronisiert, wenn Sie Chrome Sync verwenden. Anonyme Fehlerberichte sind optional und standardmäßig deaktiviert.
 ```
 
 ## Short Description / Kurzbeschreibung
@@ -99,7 +103,7 @@ TabRest verwendet die native tabs.discard()-API von Chrome. Verworfene Tabs:
 • Standardmäßig keine Datenerfassung
 • Optionale anonyme Fehlerberichte (standardmäßig deaktiviert, vollständig transparent)
 • Wenn aktiviert: Fehler anonymisiert, PII (URLs, E-Mails, IPs) entfernt, max. 100 automatische Berichte/Tag, Deduplizierung + Sampling zur Rauschreduzierung
-• Alle Einstellungen lokal auf Ihrem Gerät gespeichert
+• Ihre Einstellungen bleiben in Ihrem Browser und werden nur dann zwischen Ihren Geräten synchronisiert, wenn Sie Chrome Sync verwenden
 • Das Popup kann einen Link zu einem anderen Projekt des Entwicklers zeigen. Einmal geschlossen, erscheint er nicht wieder
 • Open Source: https://github.com/lamngockhuong/tabrest
 

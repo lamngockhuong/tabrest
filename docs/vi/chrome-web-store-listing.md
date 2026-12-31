@@ -30,18 +30,22 @@ Nhập các trường sau trong bảng điều khiển dành cho nhà phát tri�
 Dán nội dung dưới đây vào trường "Có gì mới" của Chrome Web Store ở mỗi lần phát hành.
 
 ```
-MỚI: Tạm dừng toàn cục
+GIẢI PHÓNG TAB CHÍNH XÁC HƠN:
+- Thời gian không hoạt động của tab giờ được tính từ lúc bạn rời khỏi tab
+- Khi mở nhiều cửa sổ, TabRest chỉ xử lý các tab trong cửa sổ bạn đang dùng
+- Nút "Giải phóng tab hiện tại" không đụng đến tab được bảo vệ và cho bạn biết lý do
+- Tab đang tạm hoãn vẫn được tạm hoãn sau khi giải phóng
 
-Cần tạm ngừng tự động giải phóng một lúc? Cửa sổ TabRest giờ có nút tạm dừng toàn cục trong 30 phút, 1 giờ, 2 giờ hoặc cho đến khi bạn chủ động tiếp tục. Rất tiện khi thuyết trình, tải tệp hay cần giữ mọi tab luôn hoạt động.
+THAY ĐỔI TRONG CỬA SỔ TIỆN ÍCH:
+- Lời mời đánh giá được chuyển xuống cuối, nên các nút giải phóng tab không còn bị xê dịch
+- Đôi khi chỗ này giới thiệu một dự án khác của tác giả. Bạn chỉ cần đóng một lần là phần giới thiệu không hiện lại nữa
 
-CÁC CẢI TIẾN KHÁC:
-- Mở giao diện TabRest trong bảng bên ngay từ phần đầu cửa sổ
-- Vòng bao quanh biểu tượng trang giúp nhận ra tab đã giải phóng chỉ trong nháy mắt
-- Menu chuột phải đã được bản địa hóa
-- Tính năng giải phóng khi khởi động ổn định hơn, xử lý được cả tab khôi phục muộn
+NGOÀI RA:
+- Phím tắt "Giải phóng tab hiện tại" giờ là Alt+Shift+U. Bạn có thể đổi phím tại chrome://extensions/shortcuts
+- Câu chữ tự nhiên hơn trong cả 10 bản dịch
 
 QUYỀN RIÊNG TƯ:
-Mọi cài đặt đều lưu cục bộ trên thiết bị. Báo cáo lỗi ẩn danh là tính năng tùy chọn và mặc định tắt.
+Cài đặt được lưu trong trình duyệt của bạn và chỉ đồng bộ giữa các thiết bị nếu bạn dùng Chrome Sync. Báo cáo lỗi ẩn danh là tùy chọn và mặc định tắt.
 ```
 
 ## Mô tả ngắn
@@ -57,7 +61,7 @@ Cho tab nghỉ, giải phóng bộ nhớ - tự động giải phóng tab không
 Nội dung giới thiệu dài dùng trong trường mô tả của Chrome Web Store.
 
 ```text
-TabRest tự động giải phóng tab trình duyệt không hoạt động để thu hồi bộ nhớ và giúp máy tính vận hành mượt mà.
+TabRest tự động giải phóng các tab bạn không dùng đến để trả lại bộ nhớ, giúp máy tính chạy mượt hơn.
 
 🎯 PHÙ HỢP VỚI:
 • Người thường mở nhiều tab
@@ -67,11 +71,11 @@ TabRest tự động giải phóng tab trình duyệt không hoạt động đ�
 ✨ TÍNH NĂNG CHÍNH:
 
 📌 Tự động giải phóng thông minh
-• Hẹn giờ theo thời gian không hoạt động (5 phút đến 4 giờ)
-• Kích hoạt theo ngưỡng bộ nhớ (mức sử dụng RAM từ 60-95%)
+• Tự giải phóng tab sau một thời gian không dùng (chọn từ 5 phút đến 4 giờ)
+• Tự giải phóng khi RAM đầy đến mức bạn đặt (60-95%)
 • Giới hạn bộ nhớ cho từng tab (giải phóng tab dùng trên 100 MB-1 GB vùng nhớ JavaScript)
-• Tùy chọn giải phóng khi khởi động để thu hồi bộ nhớ lúc mở trình duyệt
-• Bỏ qua khi ngoại tuyến - không giải phóng tab lúc mất mạng
+• Có thể giải phóng tab ngay khi mở trình duyệt
+• Không giải phóng tab khi mất mạng
 
 ⌨️ Điều khiển thủ công và phím tắt
 • Giải phóng tab hiện tại: Alt+Shift+U
@@ -82,49 +86,49 @@ TabRest tự động giải phóng tab trình duyệt không hoạt động đ�
 • Menu chuột phải giúp thao tác nhanh
 
 🛡️ Tính năng bảo vệ
-• Danh sách trắng cho các miền không bao giờ bị giải phóng
-• Tạm hoãn từng tab (30 phút - 2 giờ)
-• Tạm hoãn tạm thời toàn bộ miền
-• Tạm dừng toàn cục - ngừng MỌI hoạt động tự động giải phóng trong 30 phút, 1 giờ, 2 giờ hoặc đến khi tiếp tục
+• Danh sách trắng - các trang web trong danh sách không bao giờ bị giải phóng
+• Tạm hoãn giải phóng từng tab (30 phút - 2 giờ)
+• Tạm hoãn giải phóng cả một trang web
+• Tạm dừng toàn cục - ngừng tự động giải phóng MỌI tab trong 30 phút, 1 giờ, 2 giờ hoặc đến khi bạn bật lại
 • Bỏ qua tab đang phát âm thanh hoặc video
 • Bỏ qua tab có biểu mẫu chưa lưu
 • Tùy chọn bảo vệ tab đã ghim
 
 📊 Thống kê và theo dõi
-• Hiển thị mức sử dụng RAM trực tiếp trong cửa sổ TabRest
-• Theo dõi tổng số tab đã giải phóng
-• Theo dõi tổng dung lượng bộ nhớ đã tiết kiệm
-• Dấu hiệu trực quan (💤) trên tiêu đề tab đã giải phóng
-• Vòng quanh biểu tượng trang đánh dấu tab đã giải phóng
+• Xem mức sử dụng RAM hiện tại ngay trong cửa sổ TabRest
+• Xem tổng số tab đã giải phóng
+• Xem tổng dung lượng bộ nhớ đã tiết kiệm
+• Biểu tượng 💤 trên tiêu đề tab đã giải phóng
+• Vòng tròn quanh biểu tượng trang giúp nhận ra ngay tab đã giải phóng
 
 🔧 Tính năng bổ sung
 • Hỗ trợ nhóm tab - giải phóng cả nhóm
 • Khôi phục vị trí video YouTube - xem tiếp từ chỗ dừng
 • Khôi phục vị trí cuộn khi tab tải lại
-• Thông báo tự động giải phóng
-• Đóng tab trùng - loại bỏ bản trùng chỉ bằng một lần nhấp
-• Tìm kiếm tab - lọc tức thời theo tiêu đề hoặc URL
-• Chú giải ước tính bộ nhớ - di chuột để xem bộ nhớ của từng tab
-• Cảnh báo giải phóng - báo trước nhẹ nhàng 3 giây
-• Chế độ bảng bên - giữ giao diện trong thanh bên của trình duyệt khi chuyển tab
+• Thông báo khi có tab được tự động giải phóng
+• Đóng các tab trùng nhau chỉ bằng một lần nhấp
+• Tìm tab theo tiêu đề hoặc URL, kết quả hiện ngay khi gõ
+• Di chuột vào tab để xem ước tính bộ nhớ tab đó đang dùng
+• Báo trước 3 giây khi sắp tự động giải phóng tab
+• Chế độ bảng bên - mở TabRest ở cạnh trình duyệt, chuyển tab vẫn không bị đóng
 • Xuất/nhập cài đặt - sao lưu và khôi phục danh sách trắng, danh sách đen và phiên bằng JSON trong bảng nhớ tạm
 • Trình hướng dẫn thiết lập tương tác gồm 6 bước khi cài đặt, có thể chạy lại từ trang Tùy chọn
 • Báo cáo lỗi ẩn danh tùy chọn - giúp sửa lỗi mà vẫn bảo vệ quyền riêng tư
 • Hỗ trợ nhiều ngôn ngữ
-• Tự mở nhật ký thay đổi sau các bản cập nhật lớn hoặc nhỏ
+• Tự mở trang giới thiệu điểm mới sau những bản cập nhật có tính năng mới
 
 💡 CÁCH HOẠT ĐỘNG:
 TabRest dùng API chrome.tabs.discard() có sẵn của Chrome. Tab đã giải phóng:
 • Vẫn xuất hiện trên thanh tab
 • Giữ lại vị trí cuộn và dữ liệu biểu mẫu
 • Tải lại ngay khi bạn nhấp vào
-• Thu hồi bộ nhớ trong lúc không hoạt động
+• Không còn chiếm bộ nhớ khi bạn chưa dùng đến
 
 🔒 QUYỀN RIÊNG TƯ:
 • Mặc định không thu thập dữ liệu
 • Báo cáo lỗi ẩn danh là tùy chọn, mặc định tắt và hoàn toàn minh bạch
-• Khi bật: lỗi được ẩn danh; thông tin nhận dạng cá nhân như URL, email và IP bị loại bỏ; tối đa 100 báo cáo tự động mỗi ngày; báo cáo trùng được loại và lấy mẫu để giảm nhiễu
-• Mọi cài đặt đều lưu cục bộ trên thiết bị
+• Nếu bạn bật: báo cáo không chứa danh tính, URL, email và địa chỉ IP đều bị xóa trước khi gửi; tối đa 100 báo cáo tự động mỗi ngày; báo cáo trùng bị lược bớt
+• Cài đặt được lưu trong trình duyệt của bạn và chỉ đồng bộ giữa các thiết bị nếu bạn dùng Chrome Sync
 • Đôi khi tiện ích giới thiệu một dự án khác của tác giả. Bạn chỉ cần đóng một lần là phần này không hiện lại nữa
 • Mã nguồn mở: https://github.com/lamngockhuong/tabrest
 

@@ -5,18 +5,22 @@
 Pegue el contenido a continuación en el campo "Novedades" de Chrome Web Store en cada lanzamiento.
 
 ```
-NOVEDAD: Pausa global
+SUSPENSIÓN MÁS PRECISA:
+- El tiempo de inactividad de una pestaña ahora se cuenta desde que usted la deja
+- Con varias ventanas abiertas, la ventana emergente actúa sobre la ventana en la que la abrió
+- «Suspender actual» mantiene abierta una pestaña protegida y le explica el motivo
+- Las pestañas pospuestas siguen pospuestas después de suspenderse
 
-¿Necesita detener la suspensión automática por un tiempo? La ventana emergente ahora tiene un interruptor de pausa global que congela TabRest durante 30 minutos, 1 hora, 2 horas o hasta que reanude. Ideal para presentaciones, descargas o cualquier momento en que quiera que todas las pestañas permanezcan activas.
+CAMBIOS EN LA VENTANA EMERGENTE:
+- La invitación a dejar una reseña está ahora en la parte inferior, así que los botones de suspender ya no se mueven
+- En ese mismo lugar puede aparecer un enlace a otro proyecto del autor. Si lo cierra una vez, no vuelve a aparecer
 
-OTRAS MEJORAS:
-- Abra la interfaz de TabRest en el panel lateral directamente desde el encabezado de la ventana emergente
-- Las pestañas suspendidas ahora tienen un anillo en el favicon para que pueda identificar las pestañas en reposo de un vistazo
-- Menú contextual del clic derecho localizado
-- Suspensión al inicio más confiable que también detecta las pestañas restauradas tardíamente
+ADEMÁS:
+- El atajo para «Suspender pestaña actual» ahora es Alt+Shift+U. Puede cambiarlo en chrome://extensions/shortcuts
+- Textos más naturales en las 10 traducciones
 
 PRIVACIDAD:
-Toda la configuración se almacena localmente en su dispositivo. El informe de errores anónimo opcional sigue siendo opt-in (desactivado de forma predeterminada).
+La configuración se guarda en su navegador y solo se sincroniza entre sus dispositivos si usa Chrome Sync. El informe de errores anónimo es opcional y está desactivado de forma predeterminada.
 ```
 
 ## Short Description / Descripción breve
@@ -99,7 +103,7 @@ TabRest usa la API nativa tabs.discard() de Chrome. Las pestañas suspendidas:
 • Sin recopilación de datos de forma predeterminada
 • Informe de errores anónimo opcional (desactivado de forma predeterminada, totalmente transparente)
 • Cuando está habilitado: errores anonimizados, PII (URLs, emails, IPs) redactado, máximo 100 reportes automáticos/día, deduplicación + muestreo para reducir ruido
-• Toda la configuración almacenada localmente en su dispositivo
+• La configuración se guarda en su navegador y solo se sincroniza entre sus dispositivos si usa Chrome Sync
 • La ventana emergente puede mostrar un enlace a otro proyecto del autor. Si lo cierra una vez, no vuelve a aparecer
 • Código abierto: https://github.com/lamngockhuong/tabrest
 

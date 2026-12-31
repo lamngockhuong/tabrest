@@ -30,18 +30,22 @@ Listing fields entered into the Chrome Web Store developer dashboard.
 Paste the content below into the Chrome Web Store "What's new" field on each release.
 
 ```
-NEW: Global Pause
+MORE ACCURATE UNLOADING:
+- A tab's inactive time now counts from the moment you leave it
+- With several windows open, the popup acts on the window you opened it in
+- "Unload Current" keeps a protected tab open and tells you why
+- Snoozed tabs stay snoozed after they are unloaded
 
-Need to stop auto-unloading for a while? The popup now has a global pause toggle that freezes TabRest for 30 minutes, 1 hour, 2 hours, or until you resume. Great for presentations, downloads, or any time you want every tab to stay live.
+CHANGES IN THE POPUP:
+- The review request moved to the bottom, so the Unload buttons stay in place
+- The same spot may show a link to one of the author's other projects. Close it once and it never comes back
 
-OTHER IMPROVEMENTS:
-- Open the TabRest UI in the side panel straight from the popup header
-- Unloaded tabs now get a favicon ring so you can spot sleeping tabs at a glance
-- Localized right-click context menu
-- More reliable startup unload that also catches late-restored tabs
+ALSO:
+- The "Unload current tab" shortcut is now Alt+Shift+U. You can change it at chrome://extensions/shortcuts
+- More natural wording in all 10 translations
 
 PRIVACY:
-All settings stored locally on your device. Optional anonymous error reporting remains opt-in (disabled by default).
+Your settings stay in your browser. They sync between your devices only if you use Chrome Sync. Anonymous error reporting is optional and off by default.
 ```
 
 ## Short Description
@@ -124,7 +128,7 @@ TabRest uses Chrome's native tabs.discard() API. Discarded tabs:
 • No data collection by default
 • Optional anonymous error reporting (disabled by default, fully transparent)
 • When enabled: errors anonymized, PII (URLs, emails, IPs) redacted, max 100 auto-reports/day, dedup + sampling to reduce noise
-• All settings stored locally on your device
+• Settings stay in your browser, and sync between your devices only if you use Chrome Sync
 • The popup may show a link to one of the author's other projects. Close it once and it never comes back
 • Open source: https://github.com/lamngockhuong/tabrest
 

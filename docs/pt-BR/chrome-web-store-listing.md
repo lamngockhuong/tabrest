@@ -5,18 +5,22 @@
 Cole o conteúdo abaixo no campo "O que há de novo" do Chrome Web Store a cada lançamento.
 
 ```
-NOVO: Pausa Global
+DESCARREGAMENTO MAIS PRECISO:
+- O tempo de inatividade de uma aba agora conta a partir do momento em que você sai dela
+- Com várias janelas abertas, o popup age na janela em que você o abriu
+- "Descarregar Atual" mantém aberta uma aba protegida e explica o motivo
+- As abas adiadas continuam adiadas depois de descarregadas
 
-Precisa interromper o descarregamento automático por um tempo? O popup agora tem um botão de pausa global que congela o TabRest por 30 minutos, 1 hora, 2 horas ou até você retomar. Ótimo para apresentações, downloads ou sempre que você quiser que todas as abas permaneçam ativas.
+MUDANÇAS NO POPUP:
+- O convite para avaliar foi para a parte de baixo, então os botões de descarregar não mudam mais de lugar
+- No mesmo espaço pode aparecer um link para outro projeto do autor. Depois de fechado, ele não volta a aparecer
 
-OUTRAS MELHORIAS:
-- Abra a interface do TabRest no painel lateral direto pelo cabeçalho do popup
-- As abas descarregadas agora ganham um anel no favicon para você identificar abas adormecidas rapidamente
-- Menu de contexto (clique com o botão direito) localizado
-- Descarregamento na inicialização mais confiável, que também captura abas restauradas tardiamente
+E MAIS:
+- O atalho "Descarregar aba atual" agora é Alt+Shift+U. Você pode alterá-lo em chrome://extensions/shortcuts
+- Textos mais naturais nas 10 traduções
 
 PRIVACIDADE:
-Todas as configurações são armazenadas localmente no seu dispositivo. O relatório de erros anônimo opcional continua sendo opt-in (desativado por padrão).
+As configurações ficam no seu navegador e só são sincronizadas entre seus dispositivos se você usar o Chrome Sync. O relatório de erros anônimo é opcional e vem desativado por padrão.
 ```
 
 ## Short Description / Descrição curta
@@ -99,7 +103,7 @@ TabRest usa a API nativa tabs.discard() do Chrome. Abas descartadas:
 • Nenhuma coleta de dados por padrão
 • Relatório de erros anônimo opcional (desativado por padrão, totalmente transparente)
 • Quando ativado: erros anonimizados, PII (URLs, e-mails, IPs) removido, máximo de 100 relatórios automáticos/dia, deduplicação + amostragem para reduzir ruído
-• Todas as configurações armazenadas localmente no seu dispositivo
+• As configurações ficam no seu navegador e só são sincronizadas entre seus dispositivos se você usar o Chrome Sync
 • O popup pode mostrar um link para outro projeto do autor. Depois de fechado, ele não volta a aparecer
 • Código aberto: https://github.com/lamngockhuong/tabrest
 
