@@ -1,4 +1,4 @@
-import { POWER_MODE_NAME_KEY, WHITELIST_SUGGESTIONS } from "../../shared/constants.js";
+import { POWER_MODE_NAME_KEY } from "../../shared/constants.js";
 import { t } from "../../shared/i18n.js";
 import { icon } from "../../shared/icons.js";
 import { fireConfetti } from "./confetti.js";
@@ -58,12 +58,12 @@ export function renderDone(bodyEl, settings) {
   }
 
   const minutes = Number(settings.unloadDelayMinutes ?? 30);
-  const knownPicks = (settings.whitelist || []).filter((d) => WHITELIST_SUGGESTIONS.includes(d));
+  const whitelistCount = (settings.whitelist || []).length;
   const pmKey = POWER_MODE_NAME_KEY[settings.powerMode] ?? POWER_MODE_NAME_KEY.normal;
 
   const values = {
     obDoneSummaryDelay: delayText(minutes),
-    obDoneSummaryWhitelist: t("obDoneSummaryWhitelistN", [String(knownPicks.length)]),
+    obDoneSummaryWhitelist: t("obDoneSummaryWhitelistN", [String(whitelistCount)]),
     obDoneSummaryPowerMode: t(pmKey),
     obDoneSummaryNotifs: t(settings.notifyOnAutoUnload ? "obOnState" : "obOffState"),
   };
