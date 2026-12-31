@@ -7,7 +7,7 @@ section: reference
 
 # Privacy Policy
 
-**Last updated**: October 8, 2026
+**Last updated**: December 31, 2026
 
 TabRest is committed to protecting your privacy. This policy explains what data we collect (or don't collect) and how it's used.
 
@@ -48,6 +48,7 @@ TabRest stores the following data **only on your device**:
 | Whitelist    | `chrome.storage.sync`  | Protected domains                         | Yes\*   |
 | Tab activity | `chrome.storage.local` | Last activity time per tab (for LRU)      | No      |
 | Statistics   | `chrome.storage.local` | Tabs unloaded count, memory saved         | No      |
+| Closed messages | `chrome.storage.local` | Whether you accepted the review prompt, how many times you dismissed it or answered "Not really", whether you closed the project card, and when the next message may appear | No |
 
 \*Synced via Chrome Sync if you've enabled Chrome sync in your browser settings. We do not control or access this sync data.
 
@@ -165,6 +166,15 @@ TabRest requests **optional** host permissions only when you enable certain feat
 | Error tracking (Sentry SaaS, US region) | ❌ Disabled - no requests sent | ✅ Enabled only after you tick the opt-in toggle. See [Error Reporting](#error-reporting) for the exact payload. |
 
 **All other code runs locally in your browser.** The Sentry endpoint (`*.ingest.us.sentry.io`) is the only service TabRest ever sends data to, and only if you enable error reporting. The popup and side panel show tab and saved-session favicons from Chrome's own favicon cache, not from the sites.
+
+## Links to the Author's Other Projects
+
+The popup and side panel may show a card that links to one of the author's other projects, picked at random. The card is never added to the pages you visit.
+
+- The list is bundled with the extension, so showing the card makes no network request.
+- The choice is not based on your tabs or browsing, and TabRest does not record views or clicks.
+- The link carries a fixed `ref=tabrest` tag, the same for every user. If you click it, that project's website opens in a new tab and may use its own analytics.
+- Close the card with the × button and it will not be shown again on that device.
 
 ## Data Sharing
 

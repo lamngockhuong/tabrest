@@ -125,6 +125,7 @@ TabRest uses Chrome's native tabs.discard() API. Discarded tabs:
 • Optional anonymous error reporting (disabled by default, fully transparent)
 • When enabled: errors anonymized, PII (URLs, emails, IPs) redacted, max 100 auto-reports/day, dedup + sampling to reduce noise
 • All settings stored locally on your device
+• The popup may show a link to one of the author's other projects. Close it once and it never comes back
 • Open source: https://github.com/lamngockhuong/tabrest
 
 🌐 WEBSITE: https://tabrest.ohnice.app

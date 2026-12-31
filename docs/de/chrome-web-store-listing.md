@@ -100,6 +100,7 @@ TabRest verwendet die native tabs.discard()-API von Chrome. Verworfene Tabs:
 • Optionale anonyme Fehlerberichte (standardmäßig deaktiviert, vollständig transparent)
 • Wenn aktiviert: Fehler anonymisiert, PII (URLs, E-Mails, IPs) entfernt, max. 100 automatische Berichte/Tag, Deduplizierung + Sampling zur Rauschreduzierung
 • Alle Einstellungen lokal auf Ihrem Gerät gespeichert
+• Das Popup kann einen Link zu einem anderen Projekt des Entwicklers zeigen. Einmal geschlossen, erscheint er nicht wieder
 • Open Source: https://github.com/lamngockhuong/tabrest
 
 🌐 WEBSITE: https://tabrest.ohnice.app

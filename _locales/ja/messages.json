@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "作者の他のプロダクト"
+  },
+  "promoDismiss": {
+    "message": "今後表示しない"
+  },
+  "promoGithubFlexDesc": {
+    "message": "GitHub のページに便利な機能を追加"
+  },
+  "promoTermoteDesc": {
+    "message": "スマホや別の PC からコマンドラインツールをリモート操作"
+  },
+  "promoSpecpinDesc": {
+    "message": "稼働中の Web 画面に最新の業務仕様をピン留め"
   }
 }

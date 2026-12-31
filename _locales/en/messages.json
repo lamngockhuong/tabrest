@@ -1282,5 +1282,25 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "More from the author",
+    "description": "Label above a link to another project by the author, in the popup"
+  },
+  "promoDismiss": {
+    "message": "Don't show again",
+    "description": "Tooltip of the button that closes the project card for good"
+  },
+  "promoGithubFlexDesc": {
+    "message": "Handy extra features for GitHub pages",
+    "description": "Description of GitHub Flex, shown after its name"
+  },
+  "promoTermoteDesc": {
+    "message": "Control your computer's command line tools from your phone or another computer",
+    "description": "Description of Termote, shown after its name"
+  },
+  "promoSpecpinDesc": {
+    "message": "Pin living business specs onto your running web UI",
+    "description": "Description of Specpin, shown after its name"
   }
 }

@@ -61,6 +61,7 @@ tabrest/
 | File                   | LOC  | Purpose                                                                               |
 | ---------------------- | ---- | ------------------------------------------------------------------------------------- |
 | `popup/popup.js`       | 1191 | Main popup logic, tab list, actions, site whitelist toggle, reset settings, bug report modal |
+| `popup/info-slot.js`   | 105  | Picks the review prompt or a project card for the slot at the bottom of the popup           |
 | `popup/popup.html`     | 322  | Popup markup (reused for side panel)                                                        |
 | `popup/popup.css`      | 1463 | Popup styles                                                                                |
 | `options/options.js`   | 485  | Settings management, reset to defaults, Privacy & Diagnostics section                       |

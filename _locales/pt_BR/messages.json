@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "Mais projetos do autor"
+  },
+  "promoDismiss": {
+    "message": "Não mostrar novamente"
+  },
+  "promoGithubFlexDesc": {
+    "message": "Recursos práticos para as páginas do GitHub"
+  },
+  "promoTermoteDesc": {
+    "message": "Controle suas ferramentas de linha de comando pelo celular ou por outro computador"
+  },
+  "promoSpecpinDesc": {
+    "message": "Fixe especificações de negócio na sua interface web em execução"
   }
 }

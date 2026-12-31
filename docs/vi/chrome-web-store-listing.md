@@ -125,6 +125,7 @@ TabRest dùng API chrome.tabs.discard() có sẵn của Chrome. Tab đã giải 
 • Báo cáo lỗi ẩn danh là tùy chọn, mặc định tắt và hoàn toàn minh bạch
 • Khi bật: lỗi được ẩn danh; thông tin nhận dạng cá nhân như URL, email và IP bị loại bỏ; tối đa 100 báo cáo tự động mỗi ngày; báo cáo trùng được loại và lấy mẫu để giảm nhiễu
 • Mọi cài đặt đều lưu cục bộ trên thiết bị
+• Đôi khi tiện ích giới thiệu một dự án khác của tác giả. Bạn chỉ cần đóng một lần là phần này không hiện lại nữa
 • Mã nguồn mở: https://github.com/lamngockhuong/tabrest
 
 🌐 TRANG WEB: https://tabrest.ohnice.app

@@ -100,6 +100,7 @@ TabRest는 Chrome의 기본 tabs.discard() API를 사용합니다. 삭제된 탭
 • 선택적 익명 오류 보고 (기본 비활성화, 완전 투명)
 • 활성화 시: 오류 익명 처리, PII (URL, 이메일, IP) 제거, 자동 보고 하루 최대 100건, 중복 제거 + 샘플링으로 노이즈 감소
 • 모든 설정은 기기에 로컬로 저장됩니다
+• 팝업에 개발자의 다른 프로젝트 링크가 표시될 수 있습니다. 한 번 닫으면 다시 나타나지 않습니다
 • 오픈 소스: https://github.com/lamngockhuong/tabrest
 
 🌐 웹사이트: https://tabrest.ohnice.app

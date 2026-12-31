@@ -31,6 +31,14 @@ import {
   getHostname,
   isSafeHttpUrl,
 } from "../shared/utils.js";
+import {
+  dismissChanges,
+  INFO_SLOT_KEYS,
+  INFO_SLOT_REST_KEY,
+  pickInfoItem,
+  pickPromo,
+  promoUrl,
+} from "./info-slot.js";
 
 // DOM Elements
 const elements = {
@@ -96,11 +104,17 @@ const elements = {
   statAllTime: document.getElementById("stat-all-time"),
   statRam: document.getElementById("stat-ram"),
   statMemberSince: document.getElementById("stat-member-since"),
-  // Review prompt
+  // Info slot
+  infoSlot: document.getElementById("info-slot"),
   reviewPrompt: document.getElementById("review-prompt"),
   reviewYes: document.getElementById("review-yes"),
   reviewNo: document.getElementById("review-no"),
   reviewDismiss: document.getElementById("review-dismiss"),
+  promo: document.getElementById("promo"),
+  promoLink: document.getElementById("promo-link"),
+  promoName: document.getElementById("promo-name"),
+  promoDesc: document.getElementById("promo-desc"),
+  promoDismiss: document.getElementById("promo-dismiss"),
   // Site whitelist bar
   siteWhitelistBar: document.getElementById("site-whitelist-bar"),
   siteWhitelistFavicon: document.getElementById("site-whitelist-favicon"),
@@ -814,26 +828,41 @@ const ISSUES_URL = "https://github.com/lamngockhuong/tabrest/issues";
 const NEW_BUG_ISSUE_URL =
   "https://github.com/lamngockhuong/tabrest/issues/new?template=bug_report.md";
 
-// Check and show review prompt
-async function checkReviewPrompt() {
-  const data = await chrome.storage.local.get([
-    "stats",
-    "reviewPromptCompleted",
-    "reviewPromptDismissCount",
-  ]);
+// The item in the slot at the bottom, chosen once per open
+let infoItem = null;
 
-  const stats = data.stats;
-  if (!stats || stats.totalTabsSuspended < 10) return;
-  if (data.reviewPromptCompleted) return;
-  if ((data.reviewPromptDismissCount || 0) >= 2) return;
+const INFO_ELEMENTS = {
+  review: () => elements.reviewPrompt,
+  promo: () => {
+    const product = pickPromo();
+    elements.promoLink.href = promoUrl(product);
+    elements.promoName.textContent = product.name;
+    elements.promoDesc.textContent = t(product.descKey);
+    return elements.promo;
+  },
+};
 
-  // Show prompt
-  elements.reviewPrompt.style.display = "";
-  injectIcons();
+async function showInfoSlot() {
+  infoItem = pickInfoItem(await chrome.storage.local.get(INFO_SLOT_KEYS));
+  if (!infoItem) return;
+  INFO_ELEMENTS[infoItem.id]().hidden = false;
+  elements.infoSlot.hidden = false;
 }
 
-function hideReviewPrompt() {
-  elements.reviewPrompt.style.display = "none";
+function hideInfoSlot() {
+  elements.infoSlot.hidden = true;
+}
+
+// Hides the slot only once saved: after a failed save the item would come back on
+// the next open, so it stays for the user to try again
+async function closeInfoItem() {
+  try {
+    const state = await chrome.storage.local.get(INFO_SLOT_KEYS);
+    await chrome.storage.local.set(dismissChanges(infoItem, state));
+    hideInfoSlot();
+  } catch (error) {
+    console.warn("[Popup] Failed to save the closed item:", error);
+  }
 }
 
 async function readPendingHostPermFlags() {
@@ -864,14 +893,6 @@ async function handleFormPermGrant() {
     showToast(t("formPermGranted"));
   }
   await dismissFormPermBanner();
-}
-
-function incrementDismiss() {
-  chrome.storage.local.get("reviewPromptDismissCount", (data) => {
-    chrome.storage.local.set({
-      reviewPromptDismissCount: (data.reviewPromptDismissCount || 0) + 1,
-    });
-  });
 }
 
 // Setup event listeners
@@ -1197,23 +1218,24 @@ function setupEventListeners() {
     }
   });
 
-  // Review prompt handlers
-  elements.reviewYes?.addEventListener("click", () => {
-    chrome.storage.local.set({ reviewPromptCompleted: true });
+  // Info slot handlers. Opening a tab closes the popup, so save first.
+  elements.reviewYes.addEventListener("click", async () => {
+    try {
+      await chrome.storage.local.set({ reviewPromptCompleted: true });
+      hideInfoSlot();
+    } catch (error) {
+      console.warn("[Popup] Failed to save the review state:", error);
+    }
     chrome.tabs.create({ url: REVIEW_URL });
-    hideReviewPrompt();
   });
 
-  elements.reviewNo?.addEventListener("click", () => {
-    incrementDismiss();
+  elements.reviewNo.addEventListener("click", async () => {
+    await closeInfoItem();
     chrome.tabs.create({ url: ISSUES_URL });
-    hideReviewPrompt();
   });
 
-  elements.reviewDismiss?.addEventListener("click", () => {
-    incrementDismiss();
-    hideReviewPrompt();
-  });
+  elements.reviewDismiss.addEventListener("click", closeInfoItem);
+  elements.promoDismiss.addEventListener("click", closeInfoItem);
 
   // Site whitelist toggle
   elements.siteWhitelistBtn?.addEventListener("click", async () => {
@@ -1372,6 +1394,8 @@ async function init() {
   // Unloads also happen in the background, and one click can record many of them
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes[STORAGE_KEYS.STATS]) scheduleStatsRefresh();
+    // Closed in another open popup or side panel
+    if (area === "local" && changes[INFO_SLOT_REST_KEY]?.newValue) hideInfoSlot();
   });
   // Before the first load, so a change made during it is not missed
   setupTabEventSync();
@@ -1387,7 +1411,7 @@ async function init() {
     renderSessions(),
     renderDetailedStats(),
     renderSiteWhitelistBar(),
-    checkReviewPrompt(),
+    showInfoSlot(),
     checkFormPermBanner(),
   ]);
   setupEventListeners();

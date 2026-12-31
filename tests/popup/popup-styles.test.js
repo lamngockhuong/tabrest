@@ -38,3 +38,11 @@ it("the side panel body follows the panel width whatever its height", () => {
   expect(computed("width", ["body"])).toBe("350px");
   expect(computed("width", ["body", ".side-panel body"])).toBe("auto");
 });
+
+it("the info slot stays pinned below the dialog, the pause menu and the toast", () => {
+  expect(computed("position", [".info-slot"])).toBe("sticky");
+  const level = (selector) => Number(computed("z-index", [selector]));
+  for (const above of [".modal", ".pause-menu", ".toast"]) {
+    expect(level(above), above).toBeGreaterThan(level(".info-slot"));
+  }
+});

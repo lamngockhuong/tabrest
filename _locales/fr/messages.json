@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "Du même auteur"
+  },
+  "promoDismiss": {
+    "message": "Ne plus afficher"
+  },
+  "promoGithubFlexDesc": {
+    "message": "Des fonctions pratiques en plus pour les pages GitHub"
+  },
+  "promoTermoteDesc": {
+    "message": "Pilotez vos outils en ligne de commande depuis votre téléphone ou un autre ordinateur"
+  },
+  "promoSpecpinDesc": {
+    "message": "Épinglez les spécifications métier sur votre interface web en fonctionnement"
   }
 }

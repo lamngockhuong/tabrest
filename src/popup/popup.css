@@ -1438,26 +1438,48 @@ footer {
   background: rgba(255, 255, 255, 0.15);
 }
 
-.review-prompt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 8px 8px 12px;
-  background: var(--primary);
-  color: #fff;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  animation: slideDown 0.3s ease-out;
-}
-
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Info slot: pinned, so it is visible in a scrolling popup and never moves the
+ * buttons above it. Stays below the dialog, the menus and the toast. */
+.info-slot {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin: 6px -10px -10px;
+  padding: 6px 10px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.info-slot[hidden],
+.info-slot > [hidden] {
+  display: none;
+}
+
+/* Keeps a focused control from scrolling to a place behind the slot */
+html:has(.info-slot:not([hidden])) {
+  scroll-padding-bottom: 72px;
+}
+
+/* The slot itself is always in view, so focusing it must not scroll the page */
+.info-slot :is(a, button) {
+  scroll-margin-bottom: -72px;
+}
+
+.review-prompt,
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
 .review-prompt-text {
   flex: 1;
-  font-size: 12px;
   font-weight: 500;
 }
 
@@ -1470,41 +1492,69 @@ footer {
   display: flex;
   align-items: center;
   gap: 4px;
+  min-height: 24px;
   padding: 4px 8px;
-  border: none;
+  border: 1px solid var(--border);
   border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s;
 }
 
+.review-btn:hover {
+  background: var(--border);
+}
+
 .review-yes {
-  background: rgba(255,255,255,0.2);
-  color: #fff;
+  color: var(--primary);
 }
 
-.review-yes:hover {
-  background: rgba(255,255,255,0.3);
+.promo-body {
+  flex: 1;
+  min-width: 0;
 }
 
-.review-no {
-  background: transparent;
-  color: rgba(255,255,255,0.8);
+.promo-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
-.review-no:hover {
-  background: rgba(255,255,255,0.1);
+.promo-link {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.35;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.review-dismiss {
-  color: rgba(255,255,255,0.7);
+.promo-name {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.promo-link:hover .promo-name {
+  text-decoration: underline;
+}
+
+.review-btn:focus-visible,
+.promo-link:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 1px;
+}
+
+.info-dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-}
-
-.review-dismiss:hover {
-  color: #fff;
-  background: rgba(255,255,255,0.15);
+  min-width: 24px;
+  min-height: 24px;
 }
 
 /* Modern Slim Scrollbar (WebKit) */

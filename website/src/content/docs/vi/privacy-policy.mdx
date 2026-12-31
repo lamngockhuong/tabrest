@@ -7,7 +7,7 @@ section: reference
 
 # Chính sách quyền riêng tư
 
-**Cập nhật lần cuối**: Ngày 8 tháng 10 năm 2026
+**Cập nhật lần cuối**: Ngày 31 tháng 12 năm 2026
 
 TabRest cam kết bảo vệ quyền riêng tư của bạn. Chính sách này giải thích những dữ liệu chúng tôi có (hoặc không) thu thập và cách chúng được sử dụng.
 
@@ -48,6 +48,7 @@ TabRest chỉ lưu những dữ liệu sau **trên thiết bị của bạn**:
 | Danh sách cho phép | `chrome.storage.sync` | Các tên miền được bảo vệ | Có\* |
 | Hoạt động của tab | `chrome.storage.local` | Thời điểm hoạt động gần nhất của từng tab (dùng cho LRU) | Không |
 | Thống kê | `chrome.storage.local` | Số tab đã giải phóng, lượng bộ nhớ đã tiết kiệm | Không |
+| Lời mời và thẻ đã đóng | `chrome.storage.local` | Bạn đã nhận lời đánh giá hay chưa, đã đóng hoặc từ chối lời mời mấy lần, đã đóng thẻ giới thiệu dự án hay chưa, và từ lúc nào TabRest được hiện lời mời hoặc thẻ tiếp theo | Không |
 
 \*Được đồng bộ qua Chrome Sync nếu bạn đã bật tính năng này trong cài đặt trình duyệt. Chúng tôi không kiểm soát hay truy cập dữ liệu đồng bộ đó.
 
@@ -165,6 +166,15 @@ TabRest chỉ yêu cầu quyền truy cập máy chủ **tùy chọn** khi bạn
 | Theo dõi lỗi (Sentry SaaS, khu vực Mỹ) | ❌ Tắt - không gửi yêu cầu nào | ✅ Chỉ bật sau khi bạn chọn công tắc đồng ý. Xem [Báo cáo lỗi](#error-reporting) để biết chính xác dữ liệu được gửi. |
 
 **Toàn bộ phần mã còn lại đều chạy trong trình duyệt của bạn.** Điểm tiếp nhận Sentry (`*.ingest.us.sentry.io`) là dịch vụ duy nhất TabRest gửi dữ liệu đến, và chỉ khi bạn bật báo cáo lỗi. Popup và bảng điều khiển bên hiển thị favicon của các tab và phiên đã lưu từ bộ nhớ đệm favicon của chính Chrome, không tải từ các trang.
+
+## Giới thiệu các dự án khác của tác giả
+
+Đôi khi, cửa sổ bật lên và bảng bên hiện một thẻ giới thiệu ngẫu nhiên một dự án khác của tác giả. TabRest không bao giờ chèn thẻ này vào các trang web bạn xem.
+
+- Danh sách dự án nằm sẵn trong tiện ích, nên TabRest không cần kết nối mạng để hiện thẻ.
+- TabRest không dựa vào các tab hay lịch sử duyệt web của bạn để chọn dự án, cũng không ghi lại việc bạn xem hay nhấp vào thẻ.
+- Cuối liên kết luôn có `ref=tabrest`, ai dùng cũng như nhau. Khi bạn nhấp vào, trang web của dự án sẽ mở trong tab mới và có thể dùng công cụ thống kê truy cập riêng.
+- Nếu bạn bấm nút × để đóng, thẻ sẽ không hiện lại trên thiết bị đó nữa.
 
 ## Chia sẻ dữ liệu
 

@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "Karya lain dari pembuat"
+  },
+  "promoDismiss": {
+    "message": "Jangan tampilkan lagi"
+  },
+  "promoGithubFlexDesc": {
+    "message": "Fitur tambahan yang praktis untuk halaman GitHub"
+  },
+  "promoTermoteDesc": {
+    "message": "Kendalikan alat baris perintah dari ponsel atau komputer lain"
+  },
+  "promoSpecpinDesc": {
+    "message": "Sematkan spesifikasi bisnis langsung di antarmuka web yang sedang berjalan"
   }
 }

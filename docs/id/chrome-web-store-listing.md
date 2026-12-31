@@ -100,6 +100,7 @@ TabRest menggunakan API chrome.tabs.discard() bawaan Chrome. Tab yang dibuang:
 • Laporan kesalahan anonim opsional (dinonaktifkan secara default, sepenuhnya transparan)
 • Saat diaktifkan: kesalahan dianonimkan, PII (URL, email, IP) dihapus, maksimal 100 laporan otomatis/hari, deduplikasi + sampling untuk mengurangi noise
 • Semua pengaturan disimpan secara lokal di perangkat Anda
+• Popup dapat menampilkan tautan ke proyek lain dari pembuat. Setelah ditutup sekali, tautan itu tidak muncul lagi
 • Sumber terbuka: https://github.com/lamngockhuong/tabrest
 
 🌐 SITUS WEB: https://tabrest.ohnice.app

@@ -981,5 +981,20 @@
         "content": "$1"
       }
     }
+  },
+  "promoLabel": {
+    "message": "Mehr vom Entwickler"
+  },
+  "promoDismiss": {
+    "message": "Nicht mehr anzeigen"
+  },
+  "promoGithubFlexDesc": {
+    "message": "Praktische Zusatzfunktionen für GitHub-Seiten"
+  },
+  "promoTermoteDesc": {
+    "message": "Befehlszeilentools per Smartphone oder von einem anderen Computer aus steuern"
+  },
+  "promoSpecpinDesc": {
+    "message": "Fachliche Anforderungen direkt an die laufende Weboberfläche heften"
   }
 }
