@@ -5,18 +5,22 @@
 Collez le contenu ci-dessous dans le champ "Nouveautés" du Chrome Web Store à chaque version.
 
 ```
-NOUVEAU : Pause globale
+UN DÉCHARGEMENT PLUS PRÉCIS :
+- L'inactivité d'un onglet est désormais comptée à partir du moment où vous le quittez
+- Si plusieurs fenêtres sont ouvertes, les boutons du popup agissent uniquement sur celle où vous l'avez ouvert
+- « Décharger l'onglet actuel » ne touche plus à un onglet protégé et vous explique pourquoi
+- Si vous avez reporté le déchargement d'un onglet, ce report est conservé même après son déchargement
 
-Besoin d'arrêter le déchargement automatique un moment ? Le popup dispose désormais d'un bouton de pause globale qui gèle TabRest pendant 30 minutes, 1 heure, 2 heures, ou jusqu'à ce que vous repreniez. Idéal pour les présentations, les téléchargements, ou chaque fois que vous voulez que tous vos onglets restent actifs.
+CHANGEMENTS DANS LE POPUP :
+- L'invitation à laisser un avis se trouve maintenant tout en bas, les boutons de déchargement ne bougent donc plus
+- Au même endroit, un lien vers un autre projet de l'auteur peut s'afficher. Une fois fermé, il ne réapparaît plus
 
-AUTRES AMÉLIORATIONS :
-- Ouvrez l'interface de TabRest dans le panneau latéral directement depuis l'en-tête du popup
-- Les onglets déchargés reçoivent désormais un anneau de favicon pour repérer les onglets en veille d'un coup d'œil
-- Menu contextuel du clic droit localisé
-- Déchargement au démarrage plus fiable qui prend aussi en charge les onglets restaurés tardivement
+ET AUSSI :
+- Le raccourci « Décharger l'onglet actuel » est désormais Alt+Shift+U. Vous pouvez le modifier sur chrome://extensions/shortcuts
+- Des textes plus naturels dans les 10 traductions
 
 CONFIDENTIALITÉ :
-Tous les paramètres sont stockés localement sur votre appareil. Le rapport d'erreur anonyme facultatif reste en option d'adhésion (désactivé par défaut).
+Vos paramètres restent dans votre navigateur et ne sont synchronisés entre vos appareils que si vous utilisez Chrome Sync. Le rapport d'erreur anonyme est facultatif et désactivé par défaut.
 ```
 
 ## Short Description / Description courte
@@ -24,7 +28,7 @@ Tous les paramètres sont stockés localement sur votre appareil. Le rapport d'e
 132 caractères maximum. Utilisée comme accroche de la fiche sur le store.
 
 ```text
-Reposez vos onglets, libérez votre mémoire - déchargez automatiquement les onglets inactifs pour garder Chrome rapide et réactif.
+Mettez vos onglets au repos : TabRest décharge automatiquement les onglets inactifs pour que Chrome reste rapide et fluide.
 ```
 
 ## Full Description / Description complète
@@ -32,80 +36,80 @@ Reposez vos onglets, libérez votre mémoire - déchargez automatiquement les on
 Texte marketing long utilisé dans le champ de description du Chrome Web Store.
 
 ```text
-TabRest décharge automatiquement les onglets de navigateur inactifs pour libérer de la mémoire et maintenir votre ordinateur en pleine forme.
+TabRest décharge automatiquement les onglets inactifs pour libérer de la mémoire et garder un ordinateur fluide.
 
 🎯 IDÉAL POUR :
-• Les utilisateurs ayant de nombreux onglets ouverts
-• Les ordinateurs avec peu de RAM
-• Tous ceux qui souhaitent une navigation plus rapide
+• Ceux qui gardent beaucoup d'onglets ouverts
+• Les ordinateurs avec peu de mémoire vive
+• Tous ceux qui veulent naviguer plus vite
 
-✨ FONCTIONNALITÉS CLÉS :
+✨ FONCTIONNALITÉS PRINCIPALES :
 
 📌 Déchargement automatique intelligent
-• Minuteur d'inactivité configurable (5 minutes à 4 heures)
-• Déclenchement par seuil de mémoire (60-95% d'utilisation RAM)
-• Limite de mémoire par onglet (décharger les onglets utilisant >100 Mo-1 Go de JS heap)
-• Option de déchargement au démarrage pour libérer la mémoire à l'ouverture du navigateur
-• Ignorer hors connexion - ne pas décharger les onglets en l'absence de réseau
+• Décharge les onglets après un temps d'inactivité de votre choix (de 5 minutes à 4 heures)
+• Décharge des onglets dès que l'utilisation de la RAM atteint le seuil choisi (60-95 %)
+• Limite de mémoire par onglet (de 100 Mo à 1 Go de mémoire JavaScript)
+• Possibilité de décharger les onglets dès l'ouverture du navigateur
+• Aucun onglet n'est déchargé lorsque vous êtes hors connexion
 
-⌨️ Contrôles manuels et raccourcis clavier
+⌨️ Commandes manuelles et raccourcis clavier
 • Décharger l'onglet actuel : Alt+Shift+U
 • Décharger les autres onglets : Alt+Shift+O
 • Décharger les onglets à droite : Alt+Shift+Right
 • Décharger les onglets à gauche : Alt+Shift+Left
 • Le raccourci « Décharger l'onglet actuel » est désormais Alt+Shift+U. Vous pouvez le modifier sur chrome://extensions/shortcuts.
-• Menu contextuel au clic droit pour un accès rapide
+• Accès rapide par le menu du clic droit
 
-🛡️ Fonctionnalités de protection
-• Liste blanche de domaines à ne jamais décharger
-• Reporter un onglet individuellement (30 min - 2 heures)
-• Reporter l'ensemble d'un domaine temporairement
-• Pause globale - arrêter TOUT déchargement automatique pendant 30 min, 1 h, 2 h, ou jusqu'à reprise
-• Ignorer les onglets avec de l'audio/vidéo en lecture
-• Ignorer les onglets avec des formulaires non enregistrés
-• Option de protection des onglets épinglés
+🛡️ Protection
+• Liste blanche des sites à ne jamais décharger
+• Reportez le déchargement d'un onglet (de 30 minutes à 2 heures)
+• Reportez temporairement le déchargement de tout un site
+• Pause globale - suspend le déchargement automatique de TOUS les onglets pendant 30 minutes, 1 heure, 2 heures ou jusqu'à ce que vous le relanciez
+• Les onglets qui diffusent du son ou une vidéo ne sont pas déchargés
+• Les onglets contenant un formulaire non enregistré ne sont pas déchargés
+• Possibilité de protéger les onglets épinglés
 
-📊 Statistiques et surveillance
-• Affichage en direct de l'utilisation RAM dans le popup
-• Suivi du nombre total d'onglets déchargés
-• Suivi de la mémoire totale économisée
-• Indicateur visuel (💤) dans les titres des onglets ignorés
-• Anneau de favicon signalant les onglets déchargés d'un coup d'œil
+📊 Statistiques
+• Utilisation de la RAM en temps réel dans le popup
+• Nombre total d'onglets déchargés
+• Mémoire totale économisée
+• Symbole 💤 dans le titre des onglets déchargés
+• Un anneau autour de l'icône du site permet de repérer d'un coup d'œil les onglets déchargés
 
-🔧 Fonctionnalités supplémentaires
-• Prise en charge des groupes d'onglets - décharger des groupes entiers
-• Restauration de la position YouTube - reprenez là où vous vous étiez arrêté
-• Restauration de la position de défilement au rechargement des onglets
-• Notifications de déchargement automatique
-• Fermeture des onglets en double - déduplication en un clic dans le popup
-• Recherche d'onglets - filtre en direct par titre ou URL
-• Info-bulle d'estimation de la mémoire - survolez pour voir la répartition de la mémoire par onglet
-• Toast d'avertissement de suspension - avertissement discret de 3 secondes avant le déchargement automatique
-• Mode panneau latéral - ouvrez l'interface dans la barre latérale persistante du navigateur plutôt qu'en popup (reste visible lorsque vous changez d'onglets)
-• Import/export des paramètres - sauvegardez et restaurez les listes blanches, listes noires et sessions en JSON dans le presse-papier
-• Assistant de configuration interactif - intégration guidée en 6 étapes à l'installation (relancez à tout moment depuis les Options)
-• Rapport d'erreur anonyme facultatif (opt-in) - nous aide à corriger les bugs tout en protégeant votre vie privée
-• Prise en charge multilingue
-• Ouverture automatique du journal des modifications - consultez les nouveautés lors des mises à jour (versions mineures/majeures uniquement)
+🔧 Et aussi
+• Groupes d'onglets - déchargez un groupe entier
+• Reprise des vidéos YouTube là où vous vous étiez arrêté
+• Un onglet rechargé revient à l'endroit de la page où vous étiez
+• Notification lorsque des onglets sont déchargés automatiquement
+• Fermeture des onglets en double en un clic
+• Recherche d'onglets par titre ou par URL, avec des résultats au fil de la saisie
+• Survolez un onglet pour voir une estimation de la mémoire qu'il utilise
+• Avertissement discret 3 secondes avant le déchargement automatique
+• Panneau latéral - ouvrez TabRest à côté de la page, il reste visible quand vous changez d'onglet
+• Import et export des paramètres - sauvegardez et restaurez liste blanche, liste noire et sessions au format JSON via le presse-papiers
+• Assistant de configuration en 6 étapes à l'installation (à relancer quand vous voulez depuis les options)
+• Rapports d'erreur anonymes et facultatifs - ils nous aident à corriger les bugs tout en respectant votre vie privée
+• Disponible en plusieurs langues
+• Présentation automatique des nouveautés après les mises à jour importantes
 
-💡 COMMENT CA FONCTIONNE :
-TabRest utilise l'API native Chrome tabs.discard(). Les onglets ignorés :
-• Restent visibles dans votre barre d'onglets
+💡 COMMENT ÇA MARCHE :
+TabRest utilise la fonction tabs.discard() intégrée à Chrome. Les onglets déchargés :
+• Restent visibles dans la barre d'onglets
 • Conservent la position de défilement et les données de formulaire
-• Se rechargent instantanément au clic
-• Libèrent de la mémoire lorsqu'ils sont inactifs
+• Se rechargent immédiatement quand vous cliquez dessus
+• N'occupent plus de mémoire tant que vous ne les utilisez pas
 
 🔒 CONFIDENTIALITÉ :
-• Aucune collecte de données par défaut
-• Rapport d'erreur anonyme facultatif (désactivé par défaut, entièrement transparent)
-• Lorsqu'il est activé : erreurs anonymisées, PII (URLs, e-mails, IPs) supprimées, max 100 rapports auto/jour, déduplication + échantillonnage pour réduire le bruit
-• Tous les paramètres stockés localement sur votre appareil
-• La fenêtre de l'extension peut afficher un lien vers un autre projet de l'auteur. Une fois fermé, il ne réapparaît plus
+• Aucune donnée n'est collectée par défaut
+• Les rapports d'erreur anonymes sont facultatifs, désactivés par défaut et entièrement transparents
+• Si vous les activez, les URL, adresses e-mail et adresses IP sont supprimées avant l'envoi. Au maximum, 100 rapports automatiques sont envoyés par jour, et une partie des erreurs répétées est ignorée
+• Vos paramètres restent dans votre navigateur et ne sont synchronisés entre vos appareils que si vous utilisez Chrome Sync
+• Le popup peut afficher un lien vers un autre projet de l'auteur. Une fois fermé, il ne réapparaît plus
 • Open source : https://github.com/lamngockhuong/tabrest
 
 🌐 SITE WEB : https://tabrest.ohnice.app
 
-Fait avec ❤️ pour les collectionneurs d'onglets du monde entier.
+Fait avec ❤️ pour tous ceux qui ont toujours trop d'onglets ouverts.
 ```
 
 ## Data Usage / Utilisation des données

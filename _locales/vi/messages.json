@@ -3,7 +3,7 @@
     "message": "TabRest - Cho tab nghỉ ngơi, giải phóng RAM"
   },
   "extDescription": {
-    "message": "Cho tab nghỉ ngơi, giải phóng bộ nhớ - tự động giải phóng tab không hoạt động"
+    "message": "Cho tab nghỉ, giải phóng bộ nhớ - tự động giải phóng những tab bạn không dùng"
   },
   "sleeping": {
     "message": "đang ngủ"

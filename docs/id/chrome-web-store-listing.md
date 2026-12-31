@@ -5,18 +5,22 @@
 Tempelkan konten di bawah ini ke kolom "What's new" di Chrome Web Store pada setiap rilis.
 
 ```
-BARU: Jeda Global
+PEMBONGKARAN LEBIH AKURAT:
+- Waktu tidak aktif sebuah tab kini dihitung sejak Anda meninggalkan tab itu
+- Jika beberapa jendela terbuka, tombol di popup hanya berlaku untuk jendela tempat Anda membukanya
+- "Bongkar Tab Ini" tidak lagi membongkar tab yang dilindungi dan memberi tahu alasannya
+- Penundaan pembongkaran tetap berlaku setelah tab dibongkar
 
-Perlu menghentikan pembongkaran otomatis untuk sementara? Popup kini memiliki tombol jeda global yang membekukan TabRest selama 30 menit, 1 jam, 2 jam, atau hingga Anda melanjutkannya kembali. Cocok untuk presentasi, unduhan, atau kapan pun Anda ingin setiap tab tetap aktif.
+PERUBAHAN DI POPUP:
+- Ajakan memberi ulasan kini ada di bagian bawah, sehingga tombol bongkar tidak lagi bergeser
+- Di tempat yang sama dapat muncul tautan ke proyek lain dari pembuat. Setelah ditutup sekali, tautan itu tidak muncul lagi
 
-PENINGKATAN LAINNYA:
-- Buka UI TabRest di panel samping langsung dari header popup
-- Tab yang dibongkar kini mendapat cincin favicon sehingga Anda dapat mengenali tab yang tertidur secara sekilas
-- Menu konteks klik kanan yang dilokalkan
-- Pembongkaran saat startup yang lebih andal dan juga menangkap tab yang dipulihkan terlambat
+SELAIN ITU:
+- Pintasan "Bongkar tab saat ini" sekarang adalah Alt+Shift+U. Anda dapat mengubahnya di chrome://extensions/shortcuts
+- Terjemahan dalam 10 bahasa kini lebih alami
 
 PRIVASI:
-Semua pengaturan disimpan secara lokal di perangkat Anda. Laporan kesalahan anonim opsional tetap bersifat opt-in (dinonaktifkan secara default).
+Pengaturan disimpan di browser Anda dan hanya disinkronkan antarperangkat jika Anda menggunakan Chrome Sync. Laporan kesalahan anonim bersifat opsional dan nonaktif secara default.
 ```
 
 ## Short Description / Deskripsi Singkat
@@ -24,7 +28,7 @@ Semua pengaturan disimpan secara lokal di perangkat Anda. Laporan kesalahan anon
 Maksimal 132 karakter. Digunakan sebagai tagline listing toko.
 
 ```text
-Istirahatkan tab Anda, bebaskan memori - membongkar tab tidak aktif secara otomatis agar Chrome tetap cepat dan responsif.
+Istirahatkan tab Anda dan bebaskan memori - tab yang tidak aktif dibongkar otomatis agar Chrome tetap cepat dan lancar.
 ```
 
 ## Full Description / Deskripsi Lengkap
@@ -32,80 +36,80 @@ Istirahatkan tab Anda, bebaskan memori - membongkar tab tidak aktif secara otoma
 Teks pemasaran panjang yang digunakan di kolom deskripsi Chrome Web Store.
 
 ```text
-TabRest secara otomatis membongkar tab browser yang tidak aktif untuk membebaskan memori dan menjaga komputer Anda tetap berjalan dengan lancar.
+TabRest otomatis membongkar tab yang tidak aktif agar memori lebih lega dan komputer Anda tetap lancar.
 
-🎯 SEMPURNA UNTUK:
-• Pengguna dengan banyak tab terbuka
+🎯 COCOK UNTUK:
+• Anda yang sering membuka banyak tab
 • Komputer dengan RAM terbatas
-• Siapa saja yang menginginkan pengalaman browsing lebih cepat
+• Siapa pun yang ingin menjelajah web lebih cepat
 
 ✨ FITUR UTAMA:
 
-📌 Pembongkaran Otomatis Cerdas
-• Timer tidak aktif yang dapat dikonfigurasi (5 menit hingga 4 jam)
-• Pemicu ambang memori (penggunaan RAM 60-95%)
-• Batas memori per tab (membongkar tab yang menggunakan JS heap >100MB-1GB)
-• Opsi bongkar saat startup untuk membebaskan memori saat browser dibuka
-• Lewati saat offline - tidak membongkar tab saat jaringan tidak tersedia
+📌 Pembongkaran otomatis yang cerdas
+• Membongkar tab yang sudah lama tidak dipakai (5 menit hingga 4 jam, sesuai pilihan Anda)
+• Membongkar tab saat pemakaian RAM mencapai batas yang Anda tentukan (60-95%)
+• Batas memori per tab (100 MB hingga 1 GB memori JavaScript)
+• Bisa langsung membongkar tab saat browser dibuka
+• Tab tidak dibongkar saat Anda sedang offline
 
-⌨️ Kontrol Manual & Pintasan Keyboard
+⌨️ Kontrol manual dan pintasan keyboard
 • Bongkar tab saat ini: Alt+Shift+U
 • Bongkar tab lain: Alt+Shift+O
 • Bongkar tab di sebelah kanan: Alt+Shift+Right
 • Bongkar tab di sebelah kiri: Alt+Shift+Left
 • Pintasan "Bongkar tab saat ini" sekarang adalah Alt+Shift+U. Anda dapat mengubahnya di chrome://extensions/shortcuts.
-• Menu konteks klik kanan untuk akses cepat
+• Akses cepat lewat menu klik kanan
 
-🛡️ Fitur Perlindungan
-• Daftar putih domain agar tidak pernah dibongkar
-• Tunda tab individual (30 menit - 2 jam)
-• Tunda seluruh domain untuk sementara
-• Jeda global - hentikan SEMUA pembongkaran otomatis selama 30 menit, 1 jam, 2 jam, atau hingga dilanjutkan
-• Lewati tab dengan audio/video yang sedang diputar
-• Lewati tab dengan formulir yang belum disimpan
-• Opsi proteksi tab tersemat
+🛡️ Perlindungan
+• Daftar putih untuk situs yang tidak boleh dibongkar
+• Tunda pembongkaran satu tab (30 menit - 2 jam)
+• Tunda pembongkaran satu situs untuk sementara
+• Jeda global - hentikan pembongkaran otomatis SEMUA tab selama 30 menit, 1 jam, 2 jam, atau sampai Anda melanjutkannya
+• Tab yang sedang memutar audio atau video tidak dibongkar
+• Tab dengan formulir yang belum disimpan tidak dibongkar
+• Tab yang disematkan juga bisa dilindungi
 
-📊 Statistik & Pemantauan
-• Tampilan penggunaan RAM langsung di popup
-• Lacak total tab yang dibongkar
-• Lacak total memori yang dihemat
-• Indikator visual (💤) pada judul tab yang dibuang
-• Cincin favicon menandai tab yang dibongkar secara sekilas
+📊 Statistik
+• Pemakaian RAM saat ini langsung terlihat di popup
+• Jumlah total tab yang sudah dibongkar
+• Jumlah total memori yang dihemat
+• Tanda 💤 pada judul tab yang sudah dibongkar
+• Lingkaran di sekeliling ikon situs memudahkan Anda mengenali tab yang sudah dibongkar
 
-🔧 Fitur Tambahan
-• Dukungan grup tab - bongkar seluruh grup
-• Pemulihan posisi YouTube - lanjutkan dari tempat Anda berhenti
-• Pemulihan posisi gulir saat tab dimuat ulang
-• Notifikasi bongkar otomatis
-• Tutup tab duplikat - deduplikasi satu klik di popup
-• Pencarian tab - filter langsung berdasarkan judul atau URL
-• Tooltip estimasi memori - arahkan kursor untuk melihat rincian memori per tab
-• Toast peringatan penangguhan - peringatan lembut 3 detik sebelum bongkar otomatis
-• Mode panel samping - buka UI di bilah samping browser yang persisten, bukan popup (tetap terlihat saat Anda berpindah tab)
-• Impor/ekspor pengaturan - cadangkan dan pulihkan daftar putih, daftar hitam, dan sesi ke JSON clipboard
-• Wizard penyiapan interaktif - orientasi 6 langkah terpandu saat instalasi (jalankan kembali kapan saja dari Opsi)
-• Laporan kesalahan anonim opsional (opt-in) - membantu kami memperbaiki bug sambil melindungi privasi Anda
-• Dukungan multibahasa
-• Buka log perubahan otomatis - lihat hal baru pada pembaruan (khusus rilis minor/mayor)
+🔧 Fitur lainnya
+• Grup tab - bongkar satu grup sekaligus
+• Lanjutkan video YouTube dari posisi terakhir
+• Saat dimuat ulang, tab kembali ke posisi terakhir Anda di halaman
+• Notifikasi saat tab dibongkar otomatis
+• Tutup tab duplikat dengan sekali klik
+• Cari tab berdasarkan judul atau URL, hasilnya langsung muncul saat Anda mengetik
+• Arahkan kursor ke tab untuk melihat perkiraan memori yang dipakainya
+• Peringatan singkat 3 detik sebelum tab dibongkar otomatis
+• Mode panel samping - buka TabRest di samping halaman, tetap terlihat saat Anda berpindah tab
+• Impor/ekspor pengaturan - cadangkan dan pulihkan daftar putih, daftar hitam, dan sesi lewat papan klip dalam format JSON
+• Panduan penyiapan 6 langkah saat pertama kali dipasang (bisa diulang kapan saja dari Opsi)
+• Laporan kesalahan anonim (opsional) - membantu kami memperbaiki bug tanpa mengorbankan privasi Anda
+• Tersedia dalam banyak bahasa
+• Otomatis menampilkan hal baru setelah pembaruan yang membawa fitur baru
 
 💡 CARA KERJANYA:
-TabRest menggunakan API chrome.tabs.discard() bawaan Chrome. Tab yang dibuang:
-• Tetap terlihat di bilah tab Anda
-• Mempertahankan posisi gulir dan data formulir
-• Dimuat ulang seketika saat diklik
-• Membebaskan memori saat tidak aktif
+TabRest menggunakan API tabs.discard() bawaan Chrome. Tab yang dibongkar:
+• Tetap terlihat di bilah tab
+• Tetap menyimpan posisi gulir dan isi formulir
+• Langsung dimuat ulang saat Anda klik
+• Tidak memakai memori selama tidak Anda gunakan
 
 🔒 PRIVASI:
-• Tidak ada pengumpulan data secara default
-• Laporan kesalahan anonim opsional (dinonaktifkan secara default, sepenuhnya transparan)
-• Saat diaktifkan: kesalahan dianonimkan, PII (URL, email, IP) dihapus, maksimal 100 laporan otomatis/hari, deduplikasi + sampling untuk mengurangi noise
-• Semua pengaturan disimpan secara lokal di perangkat Anda
+• Secara default tidak ada data yang dikumpulkan
+• Laporan kesalahan anonim bersifat opsional, nonaktif secara default, dan sepenuhnya transparan
+• Jika Anda mengaktifkannya, URL, email, dan alamat IP dihapus sebelum laporan dikirim. Maksimal 100 laporan otomatis per hari, dan sebagian kesalahan yang berulang diabaikan
+• Pengaturan disimpan di browser Anda dan hanya disinkronkan antarperangkat jika Anda menggunakan Chrome Sync
 • Popup dapat menampilkan tautan ke proyek lain dari pembuat. Setelah ditutup sekali, tautan itu tidak muncul lagi
 • Sumber terbuka: https://github.com/lamngockhuong/tabrest
 
 🌐 SITUS WEB: https://tabrest.ohnice.app
 
-Dibuat dengan ❤️ untuk para penimbun tab di mana saja.
+Dibuat dengan ❤️ untuk Anda yang tabnya selalu kebanyakan.
 ```
 
 ## Data Usage / Penggunaan Data

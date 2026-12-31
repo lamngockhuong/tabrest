@@ -5,18 +5,22 @@
 Den folgenden Inhalt in das Feld "Was ist neu" des Chrome Web Store bei jeder Veröffentlichung einfügen.
 
 ```
-NEU: Globale Pause
+GENAUERES ENTLADEN:
+- Die Inaktivität eines Tabs zählt jetzt ab dem Moment, in dem Sie ihn verlassen
+- Bei mehreren offenen Fenstern wirkt das Popup auf das Fenster, in dem Sie es geöffnet haben
+- „Diesen entladen“ lässt einen geschützten Tab geöffnet und nennt Ihnen den Grund
+- Ein aufgeschobenes Entladen bleibt aufgeschoben, auch wenn der Tab zwischendurch entladen wurde
 
-Möchten Sie das automatische Entladen eine Weile stoppen? Das Popup hat jetzt einen globalen Pause-Schalter, der TabRest für 30 Minuten, 1 Stunde, 2 Stunden oder bis zur Fortsetzung einfriert. Ideal für Präsentationen, Downloads oder jederzeit, wenn alle Tabs aktiv bleiben sollen.
+ÄNDERUNGEN IM POPUP:
+- Die Bitte um eine Bewertung steht jetzt ganz unten, sodass die Schaltflächen zum Entladen nicht mehr verrutschen
+- An derselben Stelle kann ein Link zu einem anderen Projekt des Entwicklers erscheinen. Einmal geschlossen, erscheint er nicht wieder
 
-WEITERE VERBESSERUNGEN:
-- Die TabRest-Benutzeroberfläche direkt über die Popup-Kopfzeile in der Seitenleiste öffnen
-- Entladene Tabs erhalten jetzt einen Favicon-Ring, damit Sie schlafende Tabs auf einen Blick erkennen
-- Lokalisiertes Kontextmenü per Rechtsklick
-- Zuverlässigeres Entladen beim Start, das auch spät wiederhergestellte Tabs erfasst
+AUSSERDEM:
+- Das Tastenkürzel für „Aktuellen Tab entladen“ ist jetzt Alt+Shift+U. Sie können es unter chrome://extensions/shortcuts ändern
+- Natürlichere Formulierungen in allen 10 Übersetzungen
 
 DATENSCHUTZ:
-Alle Einstellungen werden lokal auf Ihrem Gerät gespeichert. Optionale anonyme Fehlerberichte bleiben opt-in (standardmäßig deaktiviert).
+Ihre Einstellungen bleiben in Ihrem Browser und werden nur dann zwischen Ihren Geräten synchronisiert, wenn Sie Chrome Sync verwenden. Anonyme Fehlerberichte sind optional und standardmäßig deaktiviert.
 ```
 
 ## Short Description / Kurzbeschreibung
@@ -24,7 +28,7 @@ Alle Einstellungen werden lokal auf Ihrem Gerät gespeichert. Optionale anonyme 
 Maximal 132 Zeichen. Wird als Slogan des Store-Eintrags verwendet.
 
 ```text
-Tabs erholen, Speicher befreien - entladen Sie inaktive Tabs automatisch, damit Chrome schnell und reaktionsfähig bleibt.
+Gönnen Sie Ihren Tabs eine Pause: Inaktive Tabs werden automatisch entladen, damit Chrome schnell und flüssig bleibt.
 ```
 
 ## Full Description / Vollständige Beschreibung
@@ -32,80 +36,80 @@ Tabs erholen, Speicher befreien - entladen Sie inaktive Tabs automatisch, damit 
 Ausführlicher Marketingtext für das Beschreibungsfeld im Chrome Web Store.
 
 ```text
-TabRest entlädt inaktive Browser-Tabs automatisch, um Arbeitsspeicher freizugeben und Ihren Computer flüssig laufen zu lassen.
+TabRest entlädt inaktive Browser-Tabs automatisch. Das gibt Arbeitsspeicher frei, und Ihr Computer läuft flüssiger.
 
 🎯 IDEAL FÜR:
-• Nutzer mit vielen geöffneten Tabs
-• Computer mit begrenztem RAM
-• Alle, die ein schnelleres Surferlebnis wünschen
+• Alle, die viele Tabs geöffnet haben
+• Computer mit wenig Arbeitsspeicher
+• Alle, die schneller surfen möchten
 
 ✨ HAUPTFUNKTIONEN:
 
 📌 Intelligentes automatisches Entladen
-• Konfigurierbarer Inaktivitäts-Timer (5 Minuten bis 4 Stunden)
-• Speicherschwelle als Auslöser (60-95 % RAM-Auslastung)
-• Tab-spezifisches Speicherlimit (Tabs entladen, die mehr als 100 MB-1 GB JS-Heap verbrauchen)
-• Option zum Entladen beim Start, um beim Öffnen des Browsers Speicher freizugeben
-• Überspringen bei fehlender Verbindung - Tabs nicht entladen, wenn kein Netzwerk verfügbar
+• Tabs nach einer einstellbaren Zeit ohne Nutzung entladen (5 Minuten bis 4 Stunden)
+• Tabs entladen, sobald die RAM-Auslastung einen Grenzwert erreicht (60-95 %)
+• Speicherlimit pro Tab (100 MB bis 1 GB JavaScript-Speicher)
+• Auf Wunsch Tabs gleich beim Start des Browsers entladen
+• Ohne Internetverbindung werden keine Tabs entladen
 
 ⌨️ Manuelle Steuerung und Tastenkürzel
 • Aktuellen Tab entladen: Alt+Shift+U
 • Andere Tabs entladen: Alt+Shift+O
-• Tabs rechts davon entladen: Alt+Shift+Right
-• Tabs links davon entladen: Alt+Shift+Left
+• Tabs rechts entladen: Alt+Shift+Right
+• Tabs links entladen: Alt+Shift+Left
 • Das Tastenkürzel für „Aktuellen Tab entladen“ ist jetzt Alt+Shift+U. Sie können es unter chrome://extensions/shortcuts ändern.
-• Kontextmenü per Rechtsklick für schnellen Zugriff
+• Schneller Zugriff über das Kontextmenü (Rechtsklick)
 
 🛡️ Schutzfunktionen
-• Whitelist für Domains, die niemals entladen werden sollen
-• Einzelne Tabs snoozen (30 Min. bis 2 Stunden)
-• Ganze Domains vorübergehend snoozen
-• Globale Pause - ALLES automatische Entladen für 30 Min., 1 Std., 2 Std. oder bis zur Fortsetzung stoppen
-• Tabs mit laufender Audio-/Videowiedergabe überspringen
-• Tabs mit nicht gespeicherten Formulardaten überspringen
-• Option zum Schutz angehefteter Tabs
+• Whitelist für Websites, die nie entladen werden sollen
+• Entladen einzelner Tabs aufschieben (30 Minuten bis 2 Stunden)
+• Entladen einer ganzen Website vorübergehend aufschieben
+• Globale Pause - das automatische Entladen ALLER Tabs für 30 Minuten, 1 Stunde, 2 Stunden oder bis auf Weiteres anhalten
+• Tabs, in denen Audio oder Video läuft, bleiben geladen
+• Tabs mit nicht gespeicherten Formularen bleiben geladen
+• Angeheftete Tabs lassen sich schützen
 
-📊 Statistiken und Überwachung
-• Live-RAM-Anzeige im Popup
-• Gesamtzahl der entladenen Tabs verfolgen
-• Gesamten eingesparten Speicher verfolgen
-• Visueller Indikator (💤) in Titeln verworfener Tabs
-• Favicon-Ring kennzeichnet entladene Tabs auf einen Blick
+📊 Statistik und Überblick
+• Aktuelle RAM-Auslastung direkt im Popup
+• Gesamtzahl der entladenen Tabs
+• Insgesamt eingesparter Speicher
+• 💤 im Titel entladener Tabs
+• Ein Ring um das Website-Symbol zeigt entladene Tabs auf einen Blick
 
 🔧 Weitere Funktionen
-• Tab-Gruppen-Unterstützung - ganze Gruppen entladen
-• YouTube-Positionswiederherstellung - weiterschauen, wo Sie aufgehört haben
-• Scroll-Position beim Neuladen von Tabs wiederherstellen
-• Benachrichtigungen beim automatischen Entladen
-• Doppelte Tabs schließen - Ein-Klick-Deduplizierung im Popup
-• Tab-Suche - Echtzeit-Filter nach Titel oder URL
-• Speicherschätzungs-Tooltip - mit der Maus über einen Tab fahren, um die Speicheraufschlüsselung je Tab anzuzeigen
-• Warnhinweis vor dem Entladen - sanfte 3-Sekunden-Warnung vor dem automatischen Entladen
-• Seitenleistenmodus - Benutzeroberfläche in einer dauerhaften Browser-Seitenleiste öffnen statt als Popup (bleibt beim Tab-Wechsel sichtbar)
-• Einstellungen importieren/exportieren - Whitelists, Blacklists und Sitzungen als JSON in die Zwischenablage sichern und wiederherstellen
-• Interaktiver Einrichtungsassistent - geführtes 6-Schritte-Onboarding bei der Installation (jederzeit über die Optionsseite erneut starten)
-• Optionale anonyme Fehlerberichte (opt-in) - hilft uns, Fehler zu beheben, ohne Ihre Privatsphäre zu gefährden
-• Mehrsprachige Unterstützung
-• Automatisches Öffnen des Änderungsprotokolls - Neuigkeiten bei Updates anzeigen (nur bei Minor- und Major-Releases)
+• Tab-Gruppen - ganze Gruppen auf einmal entladen
+• YouTube-Videos dort weiterschauen, wo Sie aufgehört haben
+• Scrollposition bleibt beim Neuladen eines Tabs erhalten
+• Benachrichtigung, wenn Tabs automatisch entladen wurden
+• Doppelte Tabs im Popup mit einem Klick schließen
+• Tabs nach Titel oder URL durchsuchen, mit Ergebnissen schon beim Tippen
+• Geschätzter Speicherverbrauch pro Tab - einfach mit der Maus darauf zeigen
+• Dezenter Hinweis 3 Sekunden vor dem automatischen Entladen
+• Seitenleiste statt Popup - TabRest bleibt sichtbar, während Sie zwischen Tabs wechseln
+• Einstellungen importieren und exportieren - Whitelist, Blacklist und Sitzungen als JSON über die Zwischenablage sichern und wiederherstellen
+• Einrichtungsassistent mit 6 Schritten nach der Installation (jederzeit über die Optionen erneut aufrufbar)
+• Anonyme Fehlerberichte (freiwillig) - so können wir Fehler beheben, und Ihre Privatsphäre bleibt geschützt
+• In vielen Sprachen verfügbar
+• Nach größeren Updates öffnet sich automatisch eine Übersicht der Neuerungen
 
 💡 SO FUNKTIONIERT ES:
-TabRest verwendet die native tabs.discard()-API von Chrome. Verworfene Tabs:
-• Bleiben in Ihrer Tab-Leiste sichtbar
-• Behalten die Scroll-Position und Formulardaten
-• Laden sofort neu, wenn Sie darauf klicken
-• Geben Speicher frei, während sie inaktiv sind
+TabRest nutzt die in Chrome eingebaute Schnittstelle tabs.discard(). Entladene Tabs:
+• Bleiben in der Tab-Leiste sichtbar
+• Behalten Scrollposition und Formulardaten
+• Werden sofort neu geladen, wenn Sie darauf klicken
+• Belegen keinen Arbeitsspeicher, solange Sie sie nicht brauchen
 
 🔒 DATENSCHUTZ:
-• Standardmäßig keine Datenerfassung
-• Optionale anonyme Fehlerberichte (standardmäßig deaktiviert, vollständig transparent)
-• Wenn aktiviert: Fehler anonymisiert, PII (URLs, E-Mails, IPs) entfernt, max. 100 automatische Berichte/Tag, Deduplizierung + Sampling zur Rauschreduzierung
-• Alle Einstellungen lokal auf Ihrem Gerät gespeichert
+• Standardmäßig werden keine Daten erfasst
+• Anonyme Fehlerberichte sind freiwillig, standardmäßig deaktiviert und vollständig transparent
+• Wenn Sie sie aktivieren, werden URLs, E-Mail- und IP-Adressen vor dem Senden entfernt. Es werden höchstens 100 automatische Berichte pro Tag gesendet, mehrfach auftretende Fehler nur teilweise
+• Ihre Einstellungen bleiben in Ihrem Browser und werden nur dann zwischen Ihren Geräten synchronisiert, wenn Sie Chrome Sync verwenden
 • Das Popup kann einen Link zu einem anderen Projekt des Entwicklers zeigen. Einmal geschlossen, erscheint er nicht wieder
 • Open Source: https://github.com/lamngockhuong/tabrest
 
 🌐 WEBSITE: https://tabrest.ohnice.app
 
-Mit ❤️ für Tab-Sammler überall auf der Welt.
+Mit ❤️ gemacht für alle, die nie genug Tabs offen haben können.
 ```
 
 ## Data Usage / Datennutzung
