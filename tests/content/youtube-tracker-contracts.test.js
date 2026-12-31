@@ -148,25 +148,6 @@ describe("youtube-tracker-contracts: restore window (last 30s ignored)", () => {
   });
 });
 
-// --- waitForVideoReady semantics (youtube-tracker.js:48-62) -------------------
-// readyState >= 1 (HAVE_METADATA) means seeking is safe. Pin that boundary -
-// if the constant ever drifts, the contract test fails.
-function isVideoSeekable(readyState) {
-  return readyState >= 1;
-}
-
-describe("youtube-tracker-contracts: video seek-readiness gate", () => {
-  it.each([
-    [0, false], // HAVE_NOTHING
-    [1, true], // HAVE_METADATA - duration known, seeking ok
-    [2, true],
-    [3, true],
-    [4, true], // HAVE_ENOUGH_DATA
-  ])("readyState=%i → seekable=%p", (state, expected) => {
-    expect(isVideoSeekable(state)).toBe(expected);
-  });
-});
-
 // --- error bridge load-once guard (youtube-tracker.js:136-138) ----------------
 describe("youtube-tracker-contracts: error bridge load-once guard", () => {
   it("second load is a noop (no duplicate listeners)", () => {

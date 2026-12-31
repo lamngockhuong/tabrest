@@ -92,6 +92,7 @@ import {
   syncAllTabs,
 } from "./tab-tracker.js";
 import {
+  clearLeftoverFaviconRing,
   closeDuplicateTabs,
   discardAllTabsOnStartup,
   discardCurrentTab,
@@ -444,6 +445,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   // GitHub's issue body) made prior to the first popup open go undetected.
   if (changeInfo.status === "complete" && tab?.url?.startsWith("http")) {
     eagerInjectFormChecker(tabId, tab.url);
+    clearLeftoverFaviconRing(tab);
   }
 });
 

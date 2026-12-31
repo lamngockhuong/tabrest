@@ -20,7 +20,9 @@ import {
 let store;
 beforeEach(() => {
   store = {};
-  chrome.storage.local.get.mockImplementation(async (key) => ({ [key]: store[key] }));
+  chrome.storage.local.get.mockImplementation(async (key) =>
+    structuredClone({ [key]: store[key] }),
+  );
   chrome.storage.local.set.mockImplementation(async (items) => {
     Object.assign(store, structuredClone(items));
   });
@@ -142,6 +144,17 @@ describe("page-state-store: YouTube timestamps", () => {
     expect(await takeYouTubeTimestamp(watch("old"))).toBeNull();
     expect(Object.keys(store[YOUTUBE_TIMESTAMPS_KEY])).toEqual(["recent"]);
     expect(await takeYouTubeTimestamp(watch("recent"))).toEqual({ timestamp: 95, duration: 600 });
+  });
+
+  it("loses no change when several tabs save and take at once", async () => {
+    await saveYouTubeTimestamp(watch("one"), { timestamp: 95, duration: 600 });
+    await saveYouTubeTimestamp(watch("two"), { timestamp: 95, duration: 600 });
+    await Promise.all([
+      takeYouTubeTimestamp(watch("one")),
+      takeYouTubeTimestamp(watch("two")),
+      saveYouTubeTimestamp(watch("three"), { timestamp: 95, duration: 600 }),
+    ]);
+    expect(Object.keys(store[YOUTUBE_TIMESTAMPS_KEY])).toEqual(["three"]);
   });
 
   it("youTubeVideoId reads only the v parameter", () => {

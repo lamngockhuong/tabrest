@@ -222,6 +222,8 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Toggle `Save YouTube timestamp` ON.
 - [ ] Play a YouTube video to 1:00 then unload the tab.
 - [ ] Reload the discarded tab → playback resumes ≥ 0:55.
+- [ ] Same on a slow network (DevTools throttling, video loads after more than 5 s) → still resumes; closing the tab before the video loads keeps its entry in `youtube_timestamps`.
+- [ ] Click the progress bar while the video still loads → it starts where you clicked, not at the saved position.
 - [ ] Visit > 7 days later → cache expired (manual: unload the tab again, then, before reopening it, set `savedAt` back in `youtube_timestamps`, `chrome.storage.local`).
 
 ## 23. Scroll Position Restore
@@ -247,6 +249,7 @@ Configurable at `chrome://extensions/shortcuts`.
 - [ ] Discarded tab title prefix shows configured glyph (default `💤`); custom glyph (max 4 chars) saves and applies after the host permission prompt.
 - [ ] Toggle prefix OFF → titles unchanged on next discard.
 - [ ] Toggle `Mark unloaded tabs with a favicon ring` ON → the favicon of an unloaded tab gets a dashed ring; OFF → no ring on next discard.
+- [ ] Wake a ringed tab of a site with no icon, whose server answers `/favicon.ico` with an HTML page → the ring is gone after about 1 s.
 - [ ] Popup header RAM percentage updates every ~5 s.
 
 ## 26. Memory Estimate Tooltip
