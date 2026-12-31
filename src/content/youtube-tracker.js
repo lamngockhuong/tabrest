@@ -14,7 +14,7 @@ function getCurrentPlayback() {
 
 const watchedVideoId = () => new URLSearchParams(window.location.search).get("v");
 
-const SEEK_KEY_RE = /^(Arrow(Left|Right)|Home|End|[0-9jl])$/i;
+const SEEK_KEY_RE = /^(Arrow(Left|Right)|[0-9jl])$/i;
 const TEXT_FIELDS = "input, textarea, [contenteditable]";
 
 // A link to another time of the video being watched, such as a chapter
@@ -24,17 +24,29 @@ function isTimeLink(link) {
   return params.has("t") && params.get("v") === watchedVideoId();
 }
 
+// True for a key press that moves the video, wherever YouTube listens for it
+function isSeekKey({ key, target, altKey, ctrlKey, metaKey }) {
+  if (target?.closest?.(TEXT_FIELDS)) return false;
+  if (altKey || ctrlKey || metaKey) {
+    // Previous or next chapter: Option+arrow on a Mac, Ctrl+arrow elsewhere
+    const isMac = navigator.userAgent.includes("Macintosh");
+    const chapterModifier = isMac ? altKey && !ctrlKey : ctrlKey && !altKey;
+    return chapterModifier && !metaKey && /^Arrow(Left|Right)$/.test(key);
+  }
+  // Outside the player these two scroll the page
+  if (key === "Home" || key === "End") return !!target?.closest?.("#movie_player");
+  return SEEK_KEY_RE.test(key);
+}
+
 // True for a click or key press the user makes to choose a place in the video
 function isUserSeek(event) {
   if (!event.isTrusted) return false;
-  if (event.altKey || event.ctrlKey || event.metaKey) return false;
-  if (event.type === "pointerdown") {
-    // Other buttons and Shift open a menu, a tab or a window
-    if (event.button !== 0 || event.shiftKey) return false;
-    const { target } = event;
-    return !!target?.closest?.(".ytp-progress-bar") || isTimeLink(target?.closest?.("a[href]"));
-  }
-  return SEEK_KEY_RE.test(event.key) && !event.target?.closest?.(TEXT_FIELDS);
+  if (event.type === "keydown") return isSeekKey(event);
+  // Other buttons and modifier keys open a menu, a tab or a window
+  if (event.button !== 0) return false;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+  const { target } = event;
+  return !!target?.closest?.(".ytp-progress-bar") || isTimeLink(target?.closest?.("a[href]"));
 }
 
 // Seek to the saved position once the video can seek, however long that takes.
@@ -49,6 +61,14 @@ function restoreTimestamp() {
     userSeeked ||= isUserSeek(event);
   };
 
+  // YouTube changes videos without a page load. Once the user has left this one,
+  // coming back is a new visit that may start at a place they chose.
+  let left = false;
+  const hasLeft = () => {
+    left ||= watchedVideoId() !== videoId;
+    return left;
+  };
+
   // Media events do not bubble, but they can be captured on the document. That
   // also covers a video element added later.
   const onMetadata = async () => {
@@ -57,10 +77,10 @@ function restoreTimestamp() {
     document.removeEventListener("loadedmetadata", onMetadata, true);
 
     try {
-      if (watchedVideoId() !== videoId) return;
+      if (hasLeft()) return;
       const response = await chrome.runtime.sendMessage({ action: "takeYouTubeTimestamp" });
       const saved = response?.playback;
-      if (!saved || userSeeked || watchedVideoId() !== videoId) return;
+      if (!saved || userSeeked || hasLeft()) return;
 
       // Only restore if not near end (last 30s)
       if (saved.timestamp < saved.duration - 30) {
@@ -71,11 +91,13 @@ function restoreTimestamp() {
     } finally {
       document.removeEventListener("pointerdown", onInput, true);
       document.removeEventListener("keydown", onInput, true);
+      window.navigation?.removeEventListener("currententrychange", hasLeft);
     }
   };
 
   document.addEventListener("pointerdown", onInput, true);
   document.addEventListener("keydown", onInput, true);
+  window.navigation?.addEventListener("currententrychange", hasLeft);
   document.addEventListener("loadedmetadata", onMetadata, true);
   onMetadata();
 }

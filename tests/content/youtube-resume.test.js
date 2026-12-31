@@ -11,8 +11,12 @@ const SOURCE = readFileSync(
 
 const flush = () => vi.advanceTimersByTimeAsync(0);
 
-function openWatchPage({ video = { readyState: 0, currentTime: 0 }, saved } = {}) {
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/160.0.0.0";
+const WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/160.0.0.0";
+
+function openWatchPage({ video = { readyState: 0, currentTime: 0 }, saved, userAgent } = {}) {
   const listeners = {};
+  const navigation = new EventTarget();
   const page = {
     video,
     // What the service worker holds: handed over once, like the real store
@@ -21,6 +25,11 @@ function openWatchPage({ video = { readyState: 0, currentTime: 0 }, saved } = {}
     fire(type, event = {}) {
       for (const fn of [...(listeners[type] || [])]) fn({ type, isTrusted: true, ...event });
       return flush();
+    },
+    // Move to another address without a page load, like YouTube does
+    goTo(search) {
+      location.search = search;
+      navigation.dispatchEvent(new Event("currententrychange"));
     },
     loadMetadata() {
       page.video.readyState = 1;
@@ -46,7 +55,7 @@ function openWatchPage({ video = { readyState: 0, currentTime: 0 }, saved } = {}
         element.ownListeners = {};
       },
     };
-  const window = { location, addEventListener: vi.fn() };
+  const window = { location, navigation, addEventListener: vi.fn() };
   const document = {
     readyState: "interactive",
     body: {},
@@ -74,11 +83,12 @@ function openWatchPage({ video = { readyState: 0, currentTime: 0 }, saved } = {}
   };
   page.sendMessage = runtime.sendMessage;
   page.listenerCount = () => Object.values(listeners).flat().length;
-  new Function("window", "document", "chrome", "MutationObserver", SOURCE)(
+  new Function("window", "document", "chrome", "MutationObserver", "navigator", SOURCE)(
     window,
     document,
     { runtime },
     MutationObserver,
+    { userAgent: userAgent ?? MAC },
   );
   return page;
 }
@@ -133,12 +143,28 @@ describe("YouTube resume on a slow page", () => {
 
   it("leaves another video alone and keeps the position of the first", async () => {
     const page = openWatchPage({ saved });
-    page.location.search = "?v=second";
+    page.goTo("?v=second");
     await page.loadMetadata();
-    page.location.search = "?v=first";
+    page.goTo("?v=first");
     await page.loadMetadata();
     expect(page.seekedTo).toBeUndefined();
     expect(page.stored).toEqual(saved);
+  });
+
+  it("gives up for good once the user leaves the video, even if they come back", async () => {
+    const page = openWatchPage({ saved });
+    page.goTo("?v=second");
+    page.goTo("?v=first&t=90s");
+    await page.loadMetadata();
+    expect(page.seekedTo).toBeUndefined();
+    expect(page.stored).toEqual(saved);
+  });
+
+  it("still seeks when only another part of the address changes", async () => {
+    const page = openWatchPage({ saved });
+    page.goTo("?v=first&list=PL1");
+    await page.loadMetadata();
+    expect(page.seekedTo).toBe(200);
   });
 
   const element = (...matching) => ({
@@ -153,7 +179,7 @@ describe("YouTube resume on a slow page", () => {
     [
       "opens another video",
       (page) => {
-        page.location.search = "?v=second";
+        page.goTo("?v=second");
       },
     ],
   ])("does not seek when the user %s before the answer arrives", async (_name, act) => {
@@ -176,8 +202,21 @@ describe("YouTube resume on a slow page", () => {
     ["a time link", "pointerdown", { button: 0, target: chapter }],
     ["an arrow key", "keydown", { key: "ArrowRight", target: element() }],
     ["a number key", "keydown", { key: "5", target: element() }],
-  ])("does not pull the user back after they used %s", async (_name, type, event) => {
-    const page = openWatchPage({ saved });
+    ["Home in the player", "keydown", { key: "Home", target: element("#movie_player") }],
+    ["End in the player", "keydown", { key: "End", target: element("#movie_player") }],
+    [
+      "the chapter keys on a Mac",
+      "keydown",
+      { key: "ArrowRight", altKey: true, target: element() },
+    ],
+    [
+      "the chapter keys on Windows",
+      "keydown",
+      { key: "ArrowLeft", ctrlKey: true, target: element() },
+      WINDOWS,
+    ],
+  ])("does not pull the user back after they used %s", async (_name, type, event, userAgent) => {
+    const page = openWatchPage({ saved, userAgent });
     await page.fire(type, event);
     await page.loadMetadata();
     expect(page.seekedTo).toBeUndefined();
@@ -195,11 +234,34 @@ describe("YouTube resume on a slow page", () => {
     ],
     ["a time link to another video", "pointerdown", { button: 0, target: otherVideo }],
     ["typing in the search box", "keydown", { key: "5", target: element("input") }],
-    ["a browser shortcut", "keydown", { key: "ArrowLeft", altKey: true, target: element() }],
+    [
+      "the browser's back key on Windows",
+      "keydown",
+      { key: "ArrowLeft", altKey: true, target: element() },
+      WINDOWS,
+    ],
+    [
+      "the browser's back key on a Mac",
+      "keydown",
+      { key: "ArrowLeft", metaKey: true, target: element() },
+    ],
+    [
+      "a browser shortcut with a number",
+      "keydown",
+      { key: "5", ctrlKey: true, target: element() },
+      WINDOWS,
+    ],
+    ["Home outside the player", "keydown", { key: "Home", target: element() }],
+    ["End outside the player", "keydown", { key: "End", target: element() }],
+    [
+      "the chapter keys in a text field",
+      "keydown",
+      { key: "ArrowLeft", altKey: true, target: element("input") },
+    ],
     ["the play key", "keydown", { key: "k", target: element() }],
     ["a key press made by the page", "keydown", { key: "5", isTrusted: false, target: element() }],
-  ])("still seeks after %s", async (_name, type, event) => {
-    const page = openWatchPage({ saved });
+  ])("still seeks after %s", async (_name, type, event, userAgent) => {
+    const page = openWatchPage({ saved, userAgent });
     await page.fire(type, event);
     await page.loadMetadata();
     expect(page.seekedTo).toBe(200);
