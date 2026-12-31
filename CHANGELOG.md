@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.10.0](https://github.com/lamngockhuong/tabrest/compare/v0.9.3...v0.10.0) (2026-12-31)
+
+
+### Features
+
+* **popup:** show the review prompt or an author's project in one pinned slot ([#201](https://github.com/lamngockhuong/tabrest/issues/201)) ([6cf877e](https://github.com/lamngockhuong/tabrest/commit/6cf877e37de013906128f8ce11bfda7c7ed54cf3))
+* **website:** redesign the site with an interactive tab demo ([#203](https://github.com/lamngockhuong/tabrest/issues/203)) ([2c16c40](https://github.com/lamngockhuong/tabrest/commit/2c16c40de8bbea17213ab1027d7e4249aae30948))
+
+
+### Bug Fixes
+
+* make translations read naturally in all languages ([#199](https://github.com/lamngockhuong/tabrest/issues/199)) ([f23acd7](https://github.com/lamngockhuong/tabrest/commit/f23acd7f24d503339ba66bab9df94ee61fa71699))
+* YouTube resume on slow videos, left-over favicon ring and onboarding count ([#205](https://github.com/lamngockhuong/tabrest/issues/205)) ([beb8a06](https://github.com/lamngockhuong/tabrest/commit/beb8a06d5f6c86d601032bb40e7601edaca83217))
+
 ## [0.9.3](https://github.com/lamngockhuong/tabrest/compare/v0.9.2...v0.9.3) (2026-12-28)
 
 
