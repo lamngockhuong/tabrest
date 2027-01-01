@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@tailwindcss/typography>postcss-selector-parser': 7.2.1
-  css-select>domutils: 4.1.2
+  css-select>domutils: 4.2.0
 
 importers:
 
@@ -968,6 +968,10 @@ packages:
 
   domutils@4.1.2:
     resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
+    engines: {node: '>=20.19.0'}
+
+  domutils@4.2.0:
+    resolution: {integrity: sha512-Qn7nF7AvLmxdpows1a5QaFqXUxmOBalMx6zi/ieaDaef+ogJ/TCFxudPAdZSZEOVtGB19uDzwGqjNXfL9QObWg==}
     engines: {node: '>=20.19.0'}
 
   dset@3.1.4:
@@ -2375,7 +2379,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 7.0.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.2.0
       nth-check: 2.1.1
 
   css-tree@2.2.1:
@@ -2431,6 +2435,12 @@ snapshots:
       domelementtype: 3.0.0
 
   domutils@4.1.2:
+    dependencies:
+      dom-serializer: 3.2.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+
+  domutils@4.2.0:
     dependencies:
       dom-serializer: 3.2.0
       domelementtype: 3.0.0
