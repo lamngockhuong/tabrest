@@ -12,7 +12,7 @@
     "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/bricolage-grotesque": "6.0.2",
     "@fontsource-variable/hanken-grotesk": "6.0.1",
-    "astro": "7.5.3",
+    "astro": "7.5.8",
     "marked": "18.4.4",
     "sanitize-html": "2.19.0"
   },
